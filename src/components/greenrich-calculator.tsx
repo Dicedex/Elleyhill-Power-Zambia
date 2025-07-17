@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useForm, FormProvider, useFieldArray, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { v4 as uuidv4 } from "uuid";
+import { useReactToPrint } from "react-to-print";
 
 import { calculatorSchema, type CalculatorValues, type Appliance, type CalculationResults } from "@/lib/schemas";
 import { calculateAll } from "@/lib/calculations";
@@ -325,11 +326,7 @@ export function GreenrichCalculator() {
                                 </Button>
                             </DialogTrigger>
                             <DialogContent className="max-w-4xl print:shadow-none print:border-none print:!bg-white">
-                                <SummaryReport values={form.getValues()} results={results} />
-                                <div className="flex justify-end gap-2 print:hidden">
-                                     <Button variant="outline" onClick={() => setSummaryDialogOpen(false)}>Close</Button>
-                                    <Button onClick={() => window.print()}>Print / Save as PDF</Button>
-                                </div>
+                                <SummaryReport values={form.getValues()} results={results} onClose={() => setSummaryDialogOpen(false)} />
                             </DialogContent>
                         </Dialog>
                     </div>
@@ -345,9 +342,14 @@ export function GreenrichCalculator() {
   );
 }
 
-
-const SummaryReport = ({ values, results }: { values: CalculatorValues, results: CalculationResults | null }) => {
+const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues, results: CalculationResults | null, onClose: () => void }) => {
     const [copied, setCopied] = useState(false);
+    const componentRef = useRef(null);
+
+    const handlePrint = useReactToPrint({
+        content: () => componentRef.current,
+        documentTitle: "Greenrich Solar Power Summary",
+    });
 
     const copyToClipboard = () => {
         const text = JSON.stringify({ summary: { values, results } }, null, 2);
@@ -357,78 +359,86 @@ const SummaryReport = ({ values, results }: { values: CalculatorValues, results:
     }
     
     return (
-        <div className="print:text-black">
-            <DialogHeader className="print:text-black">
-                <DialogTitle className="font-headline text-3xl flex items-center gap-2 print:text-black"><Icons.logo className="h-8 w-8 text-primary print:text-green-600"/>Greenrich Solar Power Summary</DialogTitle>
-                <DialogDescription className="print:text-gray-600">
-                    A detailed breakdown of your power needs and our recommended solution. Generated on {new Date().toLocaleDateString()}.
-                </DialogDescription>
-            </DialogHeader>
-            <div className="max-h-[70vh] overflow-y-auto p-1 pr-4 mt-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-6">
-                {/* Column 1: Inputs */}
-                <div className="space-y-6">
-                    <div>
-                        <h3 className="font-headline text-lg border-b pb-2 mb-2">Your Appliances</h3>
-                        <ul className="space-y-1 text-sm">
-                            {values.appliances.map(app => (
-                                <li key={app.id} className="flex justify-between">
-                                    <span>{app.quantity}x {app.name}</span>
-                                    <span className="text-muted-foreground print:text-gray-500">{app.wattage} W</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                     <div>
-                        <h3 className="font-headline text-lg border-b pb-2 mb-2">Configuration</h3>
-                        <ul className="space-y-1 text-sm">
-                            <li className="flex justify-between"><span>Backup Duration</span><span className="font-medium">{values.backupDuration} hours</span></li>
-                            <li className="flex justify-between"><span>System Voltage</span><span className="font-medium">{values.systemVoltage} V</span></li>
-                            <li className="flex justify-between"><span>Application Type</span><span className="font-medium capitalize">{values.applicationType}</span></li>
-                        </ul>
-                    </div>
-                </div>
-                 {/* Column 2: Results */}
-                 <div className="space-y-6">
-                    <div>
-                        <h3 className="font-headline text-lg border-b pb-2 mb-2">System Recommendation</h3>
-                        <div className="p-4 rounded-lg bg-primary/10 border border-primary/20 print:bg-green-50 print:border-green-200">
-                             <ul className="space-y-2 text-sm">
-                                <li className="flex justify-between text-base">
-                                    <span className="font-semibold">Total Load</span>
-                                    <span className="font-bold font-headline">{results?.totalLoad.toFixed(0)} W</span>
-                                </li>
-                                <Separator className="my-2 bg-primary/20"/>
-                                <li className="flex justify-between">
-                                    <span>Recommended Inverter</span>
-                                    <span className="font-medium">{results?.inverterSizeKVA.toFixed(2)} kVA</span>
-                                </li>
-                                <Separator className="my-2 bg-primary/20"/>
-                                <li className="flex justify-between">
-                                    <span>Battery Bank Size</span>
-                                    <span className="font-medium">{results?.batteryBankKWh.toFixed(2)} kWh / {results?.batteryBankAh.toFixed(0)} Ah</span>
-                                </li>
-                                <li className="flex justify-between">
-                                    <span>Total Batteries Required</span>
-                                    <span className="font-medium">{results?.totalBatteries} ({results?.batteryConfiguration})</span>
-                                </li>
+        <div>
+            <div ref={componentRef} className="print:text-black p-6">
+                <DialogHeader className="print:text-black">
+                    <DialogTitle className="font-headline text-3xl flex items-center gap-2 print:text-black"><Icons.logo className="h-8 w-8 text-primary print:text-green-600"/>Greenrich Solar Power Summary</DialogTitle>
+                    <DialogDescription className="print:text-gray-600">
+                        A detailed breakdown of your power needs and our recommended solution. Generated on {new Date().toLocaleDateString()}.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="max-h-[60vh] overflow-y-auto p-1 pr-4 mt-4 print:max-h-full print:overflow-y-visible">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-6">
+                    {/* Column 1: Inputs */}
+                    <div className="space-y-6">
+                        <div>
+                            <h3 className="font-headline text-lg border-b pb-2 mb-2">Your Appliances</h3>
+                            <ul className="space-y-1 text-sm">
+                                {values.appliances.map(app => (
+                                    <li key={app.id} className="flex justify-between">
+                                        <span>{app.quantity}x {app.name}</span>
+                                        <span className="text-muted-foreground print:text-gray-500">{app.wattage} W</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                         <div>
+                            <h3 className="font-headline text-lg border-b pb-2 mb-2">Configuration</h3>
+                            <ul className="space-y-1 text-sm">
+                                <li className="flex justify-between"><span>Backup Duration</span><span className="font-medium">{values.backupDuration} hours</span></li>
+                                <li className="flex justify-between"><span>System Voltage</span><span className="font-medium">{values.systemVoltage} V</span></li>
+                                <li className="flex justify-between"><span>Application Type</span><span className="font-medium capitalize">{values.applicationType}</span></li>
                             </ul>
                         </div>
                     </div>
-                 </div>
+                     {/* Column 2: Results */}
+                     <div className="space-y-6">
+                        <div>
+                            <h3 className="font-headline text-lg border-b pb-2 mb-2">System Recommendation</h3>
+                            <div className="p-4 rounded-lg bg-primary/10 border border-primary/20 print:bg-green-50 print:border-green-200">
+                                 <ul className="space-y-2 text-sm">
+                                    <li className="flex justify-between text-base">
+                                        <span className="font-semibold">Total Load</span>
+                                        <span className="font-bold font-headline">{results?.totalLoad.toFixed(0)} W</span>
+                                    </li>
+                                    <Separator className="my-2 bg-primary/20"/>
+                                    <li className="flex justify-between">
+                                        <span>Recommended Inverter</span>
+                                        <span className="font-medium">{results?.inverterSizeKVA.toFixed(2)} kVA</span>
+                                    </li>
+                                    <Separator className="my-2 bg-primary/20"/>
+                                    <li className="flex justify-between">
+                                        <span>Battery Bank Size</span>
+                                        <span className="font-medium">{results?.batteryBankKWh.toFixed(2)} kWh / {results?.batteryBankAh.toFixed(0)} Ah</span>
+                                    </li>
+                                    <li className="flex justify-between">
+                                        <span>Total Batteries Required</span>
+                                        <span className="font-medium">{results?.totalBatteries} ({results?.batteryConfiguration})</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+                <Alert className="print:hidden">
+                    <Copy className="h-4 w-4" />
+                    <AlertTitle>Share or Save</AlertTitle>
+                    <AlertDescription className="flex justify-between items-center">
+                        You can copy the raw data of this summary to your clipboard.
+                        <Button variant="outline" size="sm" onClick={copyToClipboard}>
+                            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                            <span className="ml-2">{copied ? "Copied!" : "Copy JSON"}</span>
+                        </Button>
+                    </AlertDescription>
+                </Alert>
+                </div>
             </div>
-            <Alert className="print:hidden">
-                <Copy className="h-4 w-4" />
-                <AlertTitle>Share or Save</AlertTitle>
-                <AlertDescription className="flex justify-between items-center">
-                    You can copy the raw data of this summary to your clipboard.
-                    <Button variant="outline" size="sm" onClick={copyToClipboard}>
-                        {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                        <span className="ml-2">{copied ? "Copied!" : "Copy JSON"}</span>
-                    </Button>
-                </AlertDescription>
-            </Alert>
+            <div className="flex justify-end gap-2 p-6 pt-0 print:hidden">
+                 <Button variant="outline" onClick={onClose}>Close</Button>
+                <Button onClick={handlePrint}>Print / Save as PDF</Button>
             </div>
         </div>
     )
 }
+
+    
