@@ -1,3 +1,5 @@
+"use client";
+
 import { GreenrichCalculator } from "@/components/greenrich-calculator";
 import { Icons } from "@/components/icons";
 
