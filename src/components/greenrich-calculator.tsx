@@ -12,14 +12,14 @@ import html2canvas from "html2canvas";
 
 import { calculatorSchema, type CalculatorValues, type Appliance, type CalculationResults } from "@/lib/schemas";
 import { calculateAll } from "@/lib/calculations";
-import { APPLIANCES, type ApplianceData } from "@/data/appliances";
+import { APPLIANCE_DATA, type ApplianceData } from "@/data/appliances";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Combobox } from "@/components/ui/combobox";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipProvider, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
@@ -53,6 +53,8 @@ export function GreenrichCalculator() {
 
   const [results, setResults] = useState<CalculationResults | null>(null);
   const [summaryDialogOpen, setSummaryDialogOpen] = useState(false);
+  
+  const applicationType = form.watch("applicationType");
 
   useEffect(() => {
     const subscription = form.watch((value) => {
@@ -72,10 +74,10 @@ export function GreenrichCalculator() {
     return () => subscription.unsubscribe();
   }, [form]);
 
-  const applianceOptions = APPLIANCES.map(app => ({ value: app.name, label: `${app.name} (~${app.wattage}W)` }));
+  const applianceOptions = APPLIANCE_DATA[applicationType].map(app => ({ value: app.name, label: `${app.name} (~${app.wattage}W)` }));
 
   const handleApplianceSelect = (name: string, index: number) => {
-    const selectedAppliance = APPLIANCES.find(app => app.name === name);
+    const selectedAppliance = APPLIANCE_DATA[applicationType].find(app => app.name === name);
     if (selectedAppliance) {
       form.setValue(`appliances.${index}.name`, selectedAppliance.name);
       form.setValue(`appliances.${index}.wattage`, selectedAppliance.wattage);
