@@ -20,6 +20,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
+import { Icons } from "@/components/icons";
 
 import { Plus, Trash2, Info, Power, Battery, Sun, Zap, HelpCircle, FileDown, RotateCcw, Copy, Check, Lightbulb, Tv, Wind, Refrigerator } from "lucide-react";
 
