@@ -6,7 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { v4 as uuidv4 } from "uuid";
-import { useReactToPrint } from "react-to-print";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
 
 import { calculatorSchema, type CalculatorValues, type Appliance, type CalculationResults } from "@/lib/schemas";
 import { calculateAll } from "@/lib/calculations";
@@ -325,7 +326,7 @@ export function GreenrichCalculator() {
                                 <FileDown className="mr-2 h-4 w-4" /> View Summary
                                 </Button>
                             </DialogTrigger>
-                            <DialogContent className="max-w-4xl print:shadow-none print:border-none print:!bg-white">
+                            <DialogContent className="max-w-4xl">
                                 <SummaryReport values={form.getValues()} results={results} onClose={() => setSummaryDialogOpen(false)} />
                             </DialogContent>
                         </Dialog>
@@ -343,23 +344,44 @@ export function GreenrichCalculator() {
 }
 
 const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues, results: CalculationResults | null, onClose: () => void }) => {
-    const componentRef = useRef(null);
+    const reportRef = useRef<HTMLDivElement>(null);
+    const [isGenerating, setIsGenerating] = useState(false);
 
-    const handlePrint = useReactToPrint({
-        content: () => componentRef.current,
-        documentTitle: "Greenrich Solar Power Summary",
-    });
+    const handleDownloadPdf = async () => {
+        const element = reportRef.current;
+        if (!element) return;
+        
+        setIsGenerating(true);
+        
+        try {
+            const canvas = await html2canvas(element, { 
+                scale: 2,
+                backgroundColor: '#ffffff', // Ensure background is white
+            });
+            const imgData = canvas.toDataURL('image/png');
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+            pdf.save("greenrich-solar-summary.pdf");
+        } catch(error) {
+            console.error("Error generating PDF:", error);
+            // Optionally, show a toast notification for the error
+        } finally {
+            setIsGenerating(false);
+        }
+    };
 
     return (
         <div>
-            <div ref={componentRef} className="print:text-black p-6">
-                <DialogHeader className="print:text-black">
-                    <DialogTitle className="font-headline text-3xl flex items-center gap-2 print:text-black"><Icons.logo className="h-8 w-8 text-primary print:text-green-600"/>Greenrich Solar Power Summary</DialogTitle>
-                    <DialogDescription className="print:text-gray-600">
+            <div ref={reportRef} className="p-6 bg-white text-black">
+                <DialogHeader>
+                    <DialogTitle className="font-headline text-3xl flex items-center gap-2"><Icons.logo className="h-8 w-8 text-primary"/>Greenrich Solar Power Summary</DialogTitle>
+                    <DialogDescription>
                         A detailed breakdown of your power needs and our recommended solution. Generated on {new Date().toLocaleDateString()}.
                     </DialogDescription>
                 </DialogHeader>
-                <div className="max-h-[60vh] overflow-y-auto p-1 pr-4 mt-4 print:max-h-full print:overflow-y-visible">
+                <div className="max-h-[60vh] overflow-y-auto p-1 pr-4 mt-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-6">
                     {/* Column 1: Inputs */}
                     <div className="space-y-6">
@@ -369,7 +391,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                                 {values.appliances.map(app => (
                                     <li key={app.id} className="flex justify-between">
                                         <span>{app.quantity}x {app.name}</span>
-                                        <span className="text-muted-foreground print:text-gray-500">{app.wattage} W</span>
+                                        <span className="text-gray-500">{app.wattage} W</span>
                                     </li>
                                 ))}
                             </ul>
@@ -387,18 +409,18 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                      <div className="space-y-6">
                         <div>
                             <h3 className="font-headline text-lg border-b pb-2 mb-2">System Recommendation</h3>
-                            <div className="p-4 rounded-lg bg-primary/10 border border-primary/20 print:bg-green-50 print:border-green-200">
+                            <div className="p-4 rounded-lg bg-green-50 border border-green-200">
                                  <ul className="space-y-2 text-sm">
                                     <li className="flex justify-between text-base">
                                         <span className="font-semibold">Total Load</span>
                                         <span className="font-bold font-headline">{results?.totalLoad.toFixed(0)} W</span>
                                     </li>
-                                    <Separator className="my-2 bg-primary/20"/>
+                                    <Separator className="my-2 bg-green-200"/>
                                     <li className="flex justify-between">
                                         <span>Recommended Inverter</span>
                                         <span className="font-medium">{results?.inverterSizeKVA.toFixed(2)} kVA</span>
                                     </li>
-                                    <Separator className="my-2 bg-primary/20"/>
+                                    <Separator className="my-2 bg-green-200"/>
                                     <li className="flex justify-between">
                                         <span>Battery Bank Size</span>
                                         <span className="font-medium">{results?.batteryBankKWh.toFixed(2)} kWh / {results?.batteryBankAh.toFixed(0)} Ah</span>
@@ -414,9 +436,11 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                 </div>
                 </div>
             </div>
-            <div className="flex justify-end gap-2 p-6 pt-0 print:hidden">
+            <div className="flex justify-end gap-2 p-6 pt-0">
                  <Button variant="outline" onClick={onClose}>Close</Button>
-                <Button onClick={handlePrint}>Print / Save as PDF</Button>
+                <Button onClick={handleDownloadPdf} disabled={isGenerating}>
+                    {isGenerating ? 'Generating...' : 'Save as PDF'}
+                </Button>
             </div>
         </div>
     )
