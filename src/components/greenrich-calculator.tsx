@@ -9,6 +9,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { v4 as uuidv4 } from "uuid";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
+import { PieChart, Pie, Cell, Tooltip as RechartsTooltip, Legend } from "recharts";
+
 
 import { calculatorSchema, type CalculatorValues, type Appliance, type CalculationResults } from "@/lib/schemas";
 import { calculateAll } from "@/lib/calculations";
@@ -24,6 +26,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
 import { Icons } from "@/components/icons";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "@/components/ui/chart";
+
 
 import { Plus, Trash2, Info, Power, Battery, Sun, Zap, HelpCircle, FileDown, RotateCcw, Copy, Check, Lightbulb, Tv, Wind, Refrigerator, Building, Home } from "lucide-react";
 
@@ -442,10 +446,16 @@ export function GreenrichCalculator() {
   );
 }
 
+const CHART_COLORS = [
+  "#8FBC8F", "#EEDC82", "#F08080", "#ADD8E6", "#FFA07A", 
+  "#98FB98", "#B0E0E6", "#FFB6C1", "#DDA0DD", "#87CEFA"
+];
+
+
 const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues, results: CalculationResults | null, onClose: () => void }) => {
     const reportRef = useRef<HTMLDivElement>(null);
     const [isGenerating, setIsGenerating] = useState(false);
-
+    
     if (!results) {
         return (
              <DialogHeader>
@@ -456,6 +466,20 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
             </DialogHeader>
         )
     }
+
+    const chartData = values.appliances
+        .filter(app => app.wattage > 0 && app.quantity > 0)
+        .map(app => ({
+            name: app.name,
+            value: app.wattage * app.quantity
+        }));
+    
+    const chartConfig = Object.fromEntries(
+        chartData.map((entry, index) => [
+            entry.name,
+            { label: entry.name, color: CHART_COLORS[index % CHART_COLORS.length] }
+        ])
+    );
 
     const handleDownloadPdf = async () => {
         const element = reportRef.current;
@@ -566,6 +590,40 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                         </div>
                      </div>
                 </div>
+                 {chartData.length > 0 && (
+                        <div className="mt-8">
+                             <h3 className="font-headline text-xl border-b pb-2 mb-4">Power Distribution</h3>
+                            <div className="w-full h-[250px]">
+                                 <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+                                    <PieChart>
+                                        <RechartsTooltip 
+                                            cursor={false}
+                                            content={({ active, payload }) => {
+                                                if (active && payload && payload.length) {
+                                                    const total = chartData.reduce((sum, entry) => sum + entry.value, 0);
+                                                    const data = payload[0].payload;
+                                                    const percentage = total > 0 ? ((data.value / total) * 100).toFixed(1) : 0;
+                                                    return (
+                                                        <div className="p-2 text-sm bg-white rounded-lg shadow-lg border">
+                                                            <p className="font-bold">{data.name}</p>
+                                                            <p>{`Load: ${data.value}W (${percentage}%)`}</p>
+                                                        </div>
+                                                    );
+                                                }
+                                                return null;
+                                            }}
+                                        />
+                                        <Pie data={chartData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} stroke="hsl(var(--background))" strokeWidth={2}>
+                                            {chartData.map((entry, index) => (
+                                                <Cell key={`cell-${index}`} fill={chartConfig[entry.name]?.color} />
+                                            ))}
+                                        </Pie>
+                                        <ChartLegend content={<ChartLegendContent nameKey="name" />} />
+                                    </PieChart>
+                                </ChartContainer>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
             <div className="flex justify-end gap-2 p-6 pt-4 bg-gray-50 border-t">
