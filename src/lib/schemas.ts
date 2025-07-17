@@ -21,12 +21,10 @@ export type CalculatorValues = z.infer<typeof calculatorSchema>;
 
 export type CalculationResults = {
     totalLoad: number;
-    inverterSizeKVA: number;
+    inverterSizeKW: number;
     powerFactor: number;
     batteryBankKWh: number;
     batteryBankAh: number;
     systemVoltage: number;
     depthOfDischarge: number;
-    totalBatteries: number;
-    batteryConfiguration: string;
 }

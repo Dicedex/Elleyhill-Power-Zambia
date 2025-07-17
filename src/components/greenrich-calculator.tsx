@@ -257,13 +257,13 @@ export function GreenrichCalculator() {
                         <div className="flex justify-between items-center p-3 border rounded-lg">
                             <div className="flex items-center gap-2">
                                 <Zap className="h-4 w-4 text-muted-foreground"/>
-                                <p>Rating (kVA)</p>
+                                <p>Rating (kW)</p>
                                 <Tooltip>
                                     <TooltipTrigger asChild><Info className="h-3 w-3" /></TooltipTrigger>
                                     <TooltipContent><p>Recommended inverter size, including a 25% <br/> safety margin for load spikes.</p></TooltipContent>
                                 </Tooltip>
                             </div>
-                            <p className="font-semibold">{getResultValue(results?.inverterSizeKVA, 'kVA')}</p>
+                            <p className="font-semibold">{getResultValue(results?.inverterSizeKW, 'kW')}</p>
                         </div>
                         <div className="flex justify-between items-center p-3 border rounded-lg">
                            <div className="flex items-center gap-2">
@@ -296,18 +296,7 @@ export function GreenrichCalculator() {
                             </div>
                             <p className="font-semibold">{getResultValue(results?.batteryBankAh, 'Ah', 0)}</p>
                         </div>
-                        <div className="flex justify-between items-center p-3 border rounded-lg">
-                            <div className="flex items-center gap-2">
-                                <Battery className="h-4 w-4 text-muted-foreground"/>
-                                <p>Total Batteries</p>
-                                 <Tooltip>
-                                    <TooltipTrigger asChild><Info className="h-3 w-3" /></TooltipTrigger>
-                                    <TooltipContent><p>Assuming 200Ah, 12V batteries. <br/> {results?.batteryConfiguration}</p></TooltipContent>
-                                </Tooltip>
-                            </div>
-                            <p className="font-semibold">{getResultValue(results?.totalBatteries, '', 0)}</p>
-                        </div>
-                        <div className="flex justify-between items-center p-3 border rounded-lg">
+                        <div className="flex justify-between items-center p-3 border rounded-lg col-span-full">
                              <div className="flex items-center gap-2">
                                 <HelpCircle className="h-4 w-4 text-muted-foreground"/>
                                 <p>Depth of Discharge</p>
@@ -418,16 +407,12 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                                     <Separator className="my-2 bg-green-200"/>
                                     <li className="flex justify-between">
                                         <span>Recommended Inverter</span>
-                                        <span className="font-medium">{results?.inverterSizeKVA.toFixed(2)} kVA</span>
+                                        <span className="font-medium">{results?.inverterSizeKW.toFixed(2)} kW</span>
                                     </li>
                                     <Separator className="my-2 bg-green-200"/>
                                     <li className="flex justify-between">
                                         <span>Battery Bank Size</span>
                                         <span className="font-medium">{results?.batteryBankKWh.toFixed(2)} kWh / {results?.batteryBankAh.toFixed(0)} Ah</span>
-                                    </li>
-                                    <li className="flex justify-between">
-                                        <span>Total Batteries Required</span>
-                                        <span className="font-medium">{results?.totalBatteries} ({results?.batteryConfiguration})</span>
                                     </li>
                                 </ul>
                             </div>
