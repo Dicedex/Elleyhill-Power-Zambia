@@ -27,7 +27,7 @@ export default function Home(props: {}) {
       <footer className="container py-6 md:px-8 md:py-0">
           <div className="flex flex-col items-center justify-center gap-4 py-10 md:h-24 md:flex-row">
             <p className="text-balance text-center text-sm leading-loose text-muted-foreground">
-              Developed by <a href="https://webco-2003.wep.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">Webco</a>. © 2024 All rights reserved.
+              Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">Webco</a>. © 2024 All rights reserved.
             </p>
           </div>
         </footer>
