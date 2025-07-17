@@ -12,7 +12,8 @@ export const calculatorSchema = z.object({
   applicationType: z.enum(["household", "company", "industrial"]),
   systemVoltage: z.enum(["12", "24", "48"]),
   backupDuration: z.number({invalid_type_error: "Must be a number"}).min(1, "Backup duration must be at least 1 hour."),
-  solarPanelSize: z.number().min(0).optional(),
+  peakSunlightHours: z.number({invalid_type_error: "Must be a number"}).min(1, "Sunlight hours must be at least 1."),
+  singlePanelWattage: z.number({invalid_type_error: "Must be a number"}).min(1, "Panel wattage must be at least 1."),
 });
 
 export type Appliance = z.infer<typeof applianceSchema>;
@@ -26,4 +27,6 @@ export type CalculationResults = {
     batteryBankAh: number;
     systemVoltage: number;
     depthOfDischarge: number;
+    solarArraySizeKW: number;
+    numberOfPanels: number;
 }

@@ -36,7 +36,8 @@ const getDefaultValues = (applicationType: "household" | "company" | "industrial
   applicationType: applicationType,
   systemVoltage: "24",
   backupDuration: 4,
-  solarPanelSize: undefined
+  peakSunlightHours: 5,
+  singlePanelWattage: 330,
 });
 
 
@@ -63,9 +64,12 @@ export function GreenrichCalculator() {
     if (applicationType !== currentApplicationType) {
         setCurrentApplicationType(applicationType);
         const newDefaultValues = getDefaultValues(applicationType);
+        form.reset(newDefaultValues);
+        // We use replace here to ensure the field array is also updated visually.
         replace(newDefaultValues.appliances);
+        setResults(calculateAll(newDefaultValues));
     }
-  }, [applicationType, currentApplicationType, replace]);
+  }, [applicationType, currentApplicationType, form, replace]);
 
 
   useEffect(() => {
@@ -78,6 +82,7 @@ export function GreenrichCalculator() {
       }
     });
 
+    // Initial calculation on component mount
     const initialParsedValues = calculatorSchema.safeParse(form.getValues());
     if (initialParsedValues.success) {
         setResults(calculateAll(initialParsedValues.data));
@@ -97,7 +102,9 @@ export function GreenrichCalculator() {
   };
 
   const resetForm = () => {
-    form.reset(getDefaultValues(applicationType));
+    const newDefaultValues = getDefaultValues(applicationType)
+    form.reset(newDefaultValues);
+    setResults(calculateAll(newDefaultValues));
   }
 
   const getResultValue = (value: number | undefined, suffix: string = '', precision: number = 2) => {
@@ -266,7 +273,7 @@ export function GreenrichCalculator() {
                                 <TooltipContent><p>The operational voltage of your battery bank. <br/> Higher voltage is generally more efficient.</p></TooltipContent>
                             </Tooltip>
                             </FormLabel>
-                            <Select onValueChange={field.onChange} value={field.value}>
+                            <Select onValueChange={field.onChange} value={String(field.value)}>
                             <FormControl>
                                 <SelectTrigger>
                                 <SelectValue placeholder="Select voltage" />
@@ -278,6 +285,42 @@ export function GreenrichCalculator() {
                                 <SelectItem value="48">48V</SelectItem>
                             </SelectContent>
                             </Select>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="peakSunlightHours"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel className="flex items-center">Peak Sunlight Hours
+                            <Tooltip>
+                                <TooltipTrigger asChild><Info className="h-3 w-3 ml-1" /></TooltipTrigger>
+                                <TooltipContent><p>Average daily hours of direct sunlight <br/> your location receives.</p></TooltipContent>
+                            </Tooltip>
+                            </FormLabel>
+                            <FormControl>
+                                <Input type="number" {...field} onChange={e => field.onChange(Number(e.target.value))} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                     <FormField
+                        control={form.control}
+                        name="singlePanelWattage"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel className="flex items-center">Single Panel Wattage (W)
+                            <Tooltip>
+                                <TooltipTrigger asChild><Info className="h-3 w-3 ml-1" /></TooltipTrigger>
+                                <TooltipContent><p>The power rating of one individual <br/> solar panel you plan to use.</p></TooltipContent>
+                            </Tooltip>
+                            </FormLabel>
+                            <FormControl>
+                                <Input type="number" {...field} onChange={e => field.onChange(Number(e.target.value))} />
+                            </FormControl>
                             <FormMessage />
                         </FormItem>
                         )}
@@ -307,12 +350,12 @@ export function GreenrichCalculator() {
 
                     <Separator />
                     
-                    <p className="font-headline text-lg">Inverter Recommendation</p>
-                    <div className="grid grid-cols-2 gap-4 text-sm">
-                        <div className="flex justify-between items-center p-3 border rounded-lg">
+                    <p className="font-headline text-lg">Inverter & Battery</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div className="flex justify-between items-center p-3 border rounded-lg col-span-full">
                             <div className="flex items-center gap-2">
                                 <Zap className="h-4 w-4 text-muted-foreground"/>
-                                <p>Rating (kW)</p>
+                                <p>Inverter Rating</p>
                                 <Tooltip>
                                     <TooltipTrigger asChild><Info className="h-3 w-3" /></TooltipTrigger>
                                     <TooltipContent><p>Recommended inverter size, including a 25% <br/> safety margin for load spikes.</p></TooltipContent>
@@ -321,23 +364,6 @@ export function GreenrichCalculator() {
                             <p className="font-semibold">{getResultValue(results?.inverterSizeKW, 'kW')}</p>
                         </div>
                         <div className="flex justify-between items-center p-3 border rounded-lg">
-                           <div className="flex items-center gap-2">
-                                <HelpCircle className="h-4 w-4 text-muted-foreground"/>
-                                <p>Power Factor</p>
-                                <Tooltip>
-                                    <TooltipTrigger asChild><Info className="h-3 w-3" /></TooltipTrigger>
-                                    <TooltipContent><p>The ratio of real power to apparent power. <br/> A standard value for system sizing.</p></TooltipContent>
-                                </Tooltip>
-                            </div>
-                            <p className="font-semibold">{results?.powerFactor || '0.8'}</p>
-                        </div>
-                    </div>
-                    
-                    <Separator />
-
-                    <p className="font-headline text-lg">Battery Bank Recommendation</p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                       <div className="flex justify-between items-center p-3 border rounded-lg">
                             <div className="flex items-center gap-2">
                                 <Battery className="h-4 w-4 text-muted-foreground"/>
                                 <p>Bank Size (kWh)</p>
@@ -359,16 +385,33 @@ export function GreenrichCalculator() {
                             </div>
                             <p className="font-semibold">{getResultValue(results?.batteryBankAh, 'Ah', 0)}</p>
                         </div>
-                        <div className="flex justify-between items-center p-3 border rounded-lg col-span-full">
-                             <div className="flex items-center gap-2">
-                                <HelpCircle className="h-4 w-4 text-muted-foreground"/>
-                                <p>Depth of Discharge</p>
+                    </div>
+                    
+                    <Separator />
+
+                    <p className="font-headline text-lg">Solar Panel Recommendation</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                       <div className="flex justify-between items-center p-3 border rounded-lg">
+                            <div className="flex items-center gap-2">
+                                <Sun className="h-4 w-4 text-muted-foreground"/>
+                                <p>Array Size</p>
                                 <Tooltip>
                                     <TooltipTrigger asChild><Info className="h-3 w-3" /></TooltipTrigger>
-                                    <TooltipContent><p>The percentage of the battery's capacity that <br/> can be safely used. 80% is a common value.</p></TooltipContent>
+                                    <TooltipContent><p>Total power output needed from your <br/> solar panels to charge the batteries daily.</p></TooltipContent>
                                 </Tooltip>
                             </div>
-                            <p className="font-semibold">{(results?.depthOfDischarge || 0.8) * 100}%</p>
+                            <p className="font-semibold">{getResultValue(results?.solarArraySizeKW, 'kW')}</p>
+                        </div>
+                        <div className="flex justify-between items-center p-3 border rounded-lg">
+                            <div className="flex items-center gap-2">
+                                <Sun className="h-4 w-4 text-muted-foreground"/>
+                                <p>Number of Panels</p>
+                                <Tooltip>
+                                    <TooltipTrigger asChild><Info className="h-3 w-3" /></TooltipTrigger>
+                                    <TooltipContent><p>Estimated number of panels based on your <br/> specified single panel wattage.</p></TooltipContent>
+                                </Tooltip>
+                            </div>
+                            <p className="font-semibold">{getResultValue(results?.numberOfPanels, '', 0)}</p>
                         </div>
                     </div>
 
@@ -403,6 +446,17 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
     const reportRef = useRef<HTMLDivElement>(null);
     const [isGenerating, setIsGenerating] = useState(false);
 
+    if (!results) {
+        return (
+             <DialogHeader>
+                <DialogTitle className="font-headline text-3xl">Generating Summary...</DialogTitle>
+                <DialogDescription>
+                    Please fill out the form to generate your summary.
+                </DialogDescription>
+            </DialogHeader>
+        )
+    }
+
     const handleDownloadPdf = async () => {
         const element = reportRef.current;
         if (!element) return;
@@ -430,68 +484,94 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
 
     return (
         <div>
-            <div ref={reportRef} className="p-6 bg-white text-black">
-                <DialogHeader>
+            <div ref={reportRef} className="p-8 bg-white text-black">
+                <DialogHeader className="mb-8 border-b pb-4">
                     <DialogTitle className="font-headline text-3xl flex items-center gap-2">Greenrich Solar Power Summary</DialogTitle>
                     <DialogDescription>
                         A detailed breakdown of your power needs and our recommended solution. Generated on {new Date().toLocaleDateString()}.
                     </DialogDescription>
                 </DialogHeader>
-                <div className="max-h-[60vh] overflow-y-auto p-1 pr-4 mt-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-6">
+                <div className="max-h-[60vh] overflow-y-auto px-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {/* Column 1: Inputs */}
                     <div className="space-y-6">
                         <div>
-                            <h3 className="font-headline text-lg border-b pb-2 mb-2">Your Appliances</h3>
-                            <ul className="space-y-1 text-sm">
+                            <h3 className="font-headline text-xl border-b pb-2 mb-3">Your Configuration</h3>
+                            <ul className="space-y-2 text-sm">
+                                <li className="flex justify-between"><span>Application Type:</span><span className="font-medium capitalize">{values.applicationType}</span></li>
+                                <li className="flex justify-between"><span>System Voltage:</span><span className="font-medium">{values.systemVoltage} V</span></li>
+                                <li className="flex justify-between"><span>Backup Duration:</span><span className="font-medium">{values.backupDuration} hours</span></li>
+                                <li className="flex justify-between"><span>Peak Sunlight:</span><span className="font-medium">{values.peakSunlightHours} hours/day</span></li>
+                                <li className="flex justify-between"><span>Panel Wattage:</span><span className="font-medium">{values.singlePanelWattage} W</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 className="font-headline text-xl border-b pb-2 mb-3">Your Appliances</h3>
+                            <ul className="space-y-1 text-sm text-gray-700">
                                 {values.appliances.map(app => (
-                                    <li key={app.id} className="flex justify-between">
+                                    <li key={app.id} className="flex justify-between border-b border-gray-100 py-1">
                                         <span>{app.quantity}x {app.name}</span>
-                                        <span className="text-gray-500">{app.wattage} W</span>
+                                        <span>{app.quantity * app.wattage} W</span>
                                     </li>
                                 ))}
                             </ul>
-                        </div>
-                         <div>
-                            <h3 className="font-headline text-lg border-b pb-2 mb-2">Configuration</h3>
-                            <ul className="space-y-1 text-sm">
-                                <li className="flex justify-between"><span>Backup Duration</span><span className="font-medium">{values.backupDuration} hours</span></li>
-                                <li className="flex justify-between"><span>System Voltage</span><span className="font-medium">{values.systemVoltage} V</span></li>
-                                <li className="flex justify-between"><span>Application Type</span><span className="font-medium capitalize">{values.applicationType}</span></li>
-                            </ul>
+                             <div className="flex justify-between font-bold text-base mt-2 pt-2 border-t border-gray-300">
+                                <span>Total Load:</span>
+                                <span>{results.totalLoad.toFixed(0)} W</span>
+                            </div>
                         </div>
                     </div>
                      {/* Column 2: Results */}
                      <div className="space-y-6">
                         <div>
-                            <h3 className="font-headline text-lg border-b pb-2 mb-2">System Recommendation</h3>
-                            <div className="p-4 rounded-lg bg-green-50 border border-green-200">
-                                 <ul className="space-y-2 text-sm">
-                                    <li className="flex justify-between text-base">
-                                        <span className="font-semibold">Total Load</span>
-                                        <span className="font-bold font-headline">{results?.totalLoad.toFixed(0)} W</span>
-                                    </li>
-                                    <Separator className="my-2 bg-green-200"/>
+                            <h3 className="font-headline text-xl border-b pb-2 mb-3">System Recommendation</h3>
+                            <div className="p-4 rounded-lg bg-green-50 border border-green-200 space-y-3">
+                                <h4 className="font-bold text-green-800">Inverter & Battery</h4>
+                                <ul className="space-y-2 text-sm">
                                     <li className="flex justify-between">
-                                        <span>Recommended Inverter</span>
-                                        <span className="font-medium">{results?.inverterSizeKW.toFixed(2)} kW</span>
+                                        <span>Recommended Inverter:</span>
+                                        <span className="font-medium">{results.inverterSizeKW.toFixed(2)} kW</span>
                                     </li>
-                                    <Separator className="my-2 bg-green-200"/>
                                     <li className="flex justify-between">
-                                        <span>Battery Bank Size</span>
-                                        <span className="font-medium">{results?.batteryBankKWh.toFixed(2)} kWh / {results?.batteryBankAh.toFixed(0)} Ah</span>
+                                        <span>Battery Bank Size (kWh):</span>
+                                        <span className="font-medium">{results.batteryBankKWh.toFixed(2)} kWh</span>
+                                    </li>
+                                     <li className="flex justify-between">
+                                        <span>Battery Bank Size (Ah):</span>
+                                        <span className="font-medium">{results.batteryBankAh.toFixed(0)} Ah</span>
                                     </li>
                                 </ul>
+                                <Separator className="my-2 bg-green-200"/>
+                                <h4 className="font-bold text-green-800">Solar Panels</h4>
+                                 <ul className="space-y-2 text-sm">
+                                    <li className="flex justify-between">
+                                        <span>Required Array Size:</span>
+                                        <span className="font-medium">{results.solarArraySizeKW.toFixed(2)} kW</span>
+                                    </li>
+                                    <li className="flex justify-between">
+                                        <span>Number of Panels:</span>
+                                        <span className="font-medium">{results.numberOfPanels} panels</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 className="font-headline text-xl border-b pb-2 mb-3">Important Notes</h3>
+                             <div className="text-xs text-gray-600 space-y-2 p-3 bg-gray-50 rounded-lg">
+                                <p>• Inverter size includes a <strong>25%</strong> safety margin for reliability.</p>
+                                <p>• Battery calculations assume a Depth of Discharge (DoD) of <strong>{results.depthOfDischarge * 100}%</strong>.</p>
+                                <p>• Solar panel estimates are based on your provided peak sunlight hours and account for typical system efficiency losses.</p>
+                                <p>• This is an estimate. Consult a qualified solar professional for a detailed site assessment and system design.</p>
                             </div>
                         </div>
                      </div>
                 </div>
                 </div>
             </div>
-            <div className="flex justify-end gap-2 p-6 pt-0">
+            <div className="flex justify-end gap-2 p-6 pt-4 bg-gray-50 border-t">
                  <Button variant="outline" onClick={onClose}>Close</Button>
-                <Button onClick={handleDownloadPdf} disabled={isGenerating}>
-                    {isGenerating ? 'Generating...' : 'Save as PDF'}
+                <Button onClick={handleDownloadPdf} disabled={isGenerating} className="bg-accent text-accent-foreground hover:bg-accent/90">
+                    {isGenerating ? (<><Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> Generating...</>) : (<><FileDown className="mr-2 h-4 w-4" /> Save as PDF</>)}
                 </Button>
             </div>
         </div>
