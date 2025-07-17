@@ -269,6 +269,10 @@ export function GreenrichCalculator() {
                            <div className="flex items-center gap-2">
                                 <HelpCircle className="h-4 w-4 text-muted-foreground"/>
                                 <p>Power Factor</p>
+                                <Tooltip>
+                                    <TooltipTrigger asChild><Info className="h-3 w-3" /></TooltipTrigger>
+                                    <TooltipContent><p>The ratio of real power to apparent power. <br/> A standard value for system sizing.</p></TooltipContent>
+                                </Tooltip>
                             </div>
                             <p className="font-semibold">{results?.powerFactor || '0.8'}</p>
                         </div>
@@ -300,6 +304,10 @@ export function GreenrichCalculator() {
                              <div className="flex items-center gap-2">
                                 <HelpCircle className="h-4 w-4 text-muted-foreground"/>
                                 <p>Depth of Discharge</p>
+                                <Tooltip>
+                                    <TooltipTrigger asChild><Info className="h-3 w-3" /></TooltipTrigger>
+                                    <TooltipContent><p>The percentage of the battery's capacity that <br/> can be safely used. 80% is a common value.</p></TooltipContent>
+                                </Tooltip>
                             </div>
                             <p className="font-semibold">{(results?.depthOfDischarge || 0.8) * 100}%</p>
                         </div>
