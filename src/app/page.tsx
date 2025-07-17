@@ -47,7 +47,7 @@ export default function Home(props: {
                 </a>
                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <MapPin className="h-4 w-4" />
-                    <span>123 Solar Way, Sunville, CA 98765</span>
+                    <span>Chrislex warehouse unit 6, Roma Park Commercial (Off Zambezi Rd), Lusaka</span>
                 </div>
             </div>
           </div>
