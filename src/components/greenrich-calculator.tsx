@@ -343,7 +343,6 @@ export function GreenrichCalculator() {
 }
 
 const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues, results: CalculationResults | null, onClose: () => void }) => {
-    const [copied, setCopied] = useState(false);
     const componentRef = useRef(null);
 
     const handlePrint = useReactToPrint({
@@ -351,13 +350,6 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         documentTitle: "Greenrich Solar Power Summary",
     });
 
-    const copyToClipboard = () => {
-        const text = JSON.stringify({ summary: { values, results } }, null, 2);
-        navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    }
-    
     return (
         <div>
             <div ref={componentRef} className="print:text-black p-6">
@@ -420,17 +412,6 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                         </div>
                      </div>
                 </div>
-                <Alert className="print:hidden">
-                    <Copy className="h-4 w-4" />
-                    <AlertTitle>Share or Save</AlertTitle>
-                    <AlertDescription className="flex justify-between items-center">
-                        You can copy the raw data of this summary to your clipboard.
-                        <Button variant="outline" size="sm" onClick={copyToClipboard}>
-                            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                            <span className="ml-2">{copied ? "Copied!" : "Copy JSON"}</span>
-                        </Button>
-                    </AlertDescription>
-                </Alert>
                 </div>
             </div>
             <div className="flex justify-end gap-2 p-6 pt-0 print:hidden">
@@ -440,5 +421,3 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </div>
     )
 }
-
-    
