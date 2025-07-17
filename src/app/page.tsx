@@ -43,7 +43,7 @@ export default function Home(props: {
                 </a>
                 <a href="tel:+260974041745" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
                     <Phone className="h-4 w-4" />
-                    <span>+260974041745</span>
+                    <span>+260 9740 41745</span>
                 </a>
                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <MapPin className="h-4 w-4" />
