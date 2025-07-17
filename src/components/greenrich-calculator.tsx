@@ -235,7 +235,7 @@ export function GreenrichCalculator() {
             <div className="lg:col-span-2 space-y-8">
               <Card className="sticky top-20">
                 <CardHeader>
-                  <CardTitle className="font-headline text-2xl flex items-center gap-2"><FileDown className="text-primary"/>Your Solar Estimate</CardTitle>
+                  <CardTitle className="font-headline text-2xl flex items-center gap-2"><FileDown className="text-primary"/>Your Solar System Estimate</CardTitle>
                   <CardDescription>Here's what we recommend based on your inputs.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-5">
