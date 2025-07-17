@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useRef } from "react";
@@ -404,7 +405,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         <div>
             <div ref={reportRef} className="p-6 bg-white text-black">
                 <DialogHeader>
-                    <DialogTitle className="font-headline text-3xl flex items-center gap-2"><Icons.logo className="h-8 w-8 text-primary"/>Greenrich Solar Power Summary</DialogTitle>
+                    <DialogTitle className="font-headline text-3xl flex items-center gap-2">Greenrich Solar Power Summary</DialogTitle>
                     <DialogDescription>
                         A detailed breakdown of your power needs and our recommended solution. Generated on {new Date().toLocaleDateString()}.
                     </DialogDescription>
