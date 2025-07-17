@@ -27,26 +27,29 @@ import { Icons } from "@/components/icons";
 
 import { Plus, Trash2, Info, Power, Battery, Sun, Zap, HelpCircle, FileDown, RotateCcw, Copy, Check, Lightbulb, Tv, Wind, Refrigerator, Building, Home } from "lucide-react";
 
-const defaultValues: CalculatorValues = {
+const getDefaultValues = (applicationType: "household" | "company" | "industrial"): CalculatorValues => ({
   appliances: [
-    { id: uuidv4(), name: "LED Bulb", wattage: 10, quantity: 4, hours: 6 },
-    { id: uuidv4(), name: "Refrigerator", wattage: 150, quantity: 1, hours: 8 },
-    { id: uuidv4(), name: "Television", wattage: 100, quantity: 1, hours: 4 },
+    { id: uuidv4(), name: "LED Bulb", wattage: 10, quantity: 4 },
+    { id: uuidv4(), name: "Refrigerator (Single Door)", wattage: 150, quantity: 1 },
+    { id: uuidv4(), name: "Television (LED)", wattage: 100, quantity: 1 },
   ],
-  applicationType: "household",
+  applicationType: applicationType,
   systemVoltage: "24",
   backupDuration: 4,
   solarPanelSize: undefined
-};
+});
+
 
 export function GreenrichCalculator() {
+  const [currentApplicationType, setCurrentApplicationType] = useState<"household" | "company" | "industrial">("household");
+
   const form = useForm<CalculatorValues>({
     resolver: zodResolver(calculatorSchema),
-    defaultValues,
+    defaultValues: getDefaultValues(currentApplicationType),
     mode: "onChange",
   });
 
-  const { fields, append, remove } = useFieldArray({
+  const { fields, append, remove, replace } = useFieldArray({
     control: form.control,
     name: "appliances",
   });
@@ -55,6 +58,15 @@ export function GreenrichCalculator() {
   const [summaryDialogOpen, setSummaryDialogOpen] = useState(false);
   
   const applicationType = form.watch("applicationType");
+
+  useEffect(() => {
+    if (applicationType !== currentApplicationType) {
+        setCurrentApplicationType(applicationType);
+        const newDefaultValues = getDefaultValues(applicationType);
+        replace(newDefaultValues.appliances);
+    }
+  }, [applicationType, currentApplicationType, replace]);
+
 
   useEffect(() => {
     const subscription = form.watch((value) => {
@@ -79,13 +91,13 @@ export function GreenrichCalculator() {
   const handleApplianceSelect = (name: string, index: number) => {
     const selectedAppliance = APPLIANCE_DATA[applicationType].find(app => app.name === name);
     if (selectedAppliance) {
-      form.setValue(`appliances.${index}.name`, selectedAppliance.name);
-      form.setValue(`appliances.${index}.wattage`, selectedAppliance.wattage);
+      form.setValue(`appliances.${index}.name`, selectedAppliance.name, { shouldValidate: true });
+      form.setValue(`appliances.${index}.wattage`, selectedAppliance.wattage, { shouldValidate: true });
     }
   };
 
   const resetForm = () => {
-    form.reset(defaultValues);
+    form.reset(getDefaultValues(applicationType));
   }
 
   const getResultValue = (value: number | undefined, suffix: string = '', precision: number = 2) => {
@@ -118,7 +130,7 @@ export function GreenrichCalculator() {
                                     <TooltipContent><p>Select the primary use for your solar setup.</p></TooltipContent>
                                 </Tooltip>
                             </FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={field.onChange} value={field.value}>
                                 <FormControl>
                                     <SelectTrigger>
                                     <SelectValue placeholder="Select type" />
@@ -213,7 +225,7 @@ export function GreenrichCalculator() {
                       ))}
                     </AnimatePresence>
                   </div>
-                  <Button type="button" onClick={() => append({ id: uuidv4(), name: "", wattage: 0, quantity: 1, hours: 1 })} className="mt-6">
+                  <Button type="button" onClick={() => append({ id: uuidv4(), name: "", wattage: 0, quantity: 1 })} className="mt-6">
                     <Plus className="mr-2 h-4 w-4" /> Add Appliance
                   </Button>
                 </CardContent>
@@ -254,7 +266,7 @@ export function GreenrichCalculator() {
                                 <TooltipContent><p>The operational voltage of your battery bank. <br/> Higher voltage is generally more efficient.</p></TooltipContent>
                             </Tooltip>
                             </FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={field.onChange} value={field.value}>
                             <FormControl>
                                 <SelectTrigger>
                                 <SelectValue placeholder="Select voltage" />
@@ -485,5 +497,3 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </div>
     )
 }
-
-    

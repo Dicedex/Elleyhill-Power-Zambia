@@ -5,7 +5,6 @@ export const applianceSchema = z.object({
   name: z.string().min(1, "Appliance name is required."),
   wattage: z.number({invalid_type_error: "Must be a number"}).min(1, "Wattage must be at least 1."),
   quantity: z.number({invalid_type_error: "Must be a number"}).min(1, "Quantity must be at least 1."),
-  hours: z.number().min(0).max(24).optional(),
 });
 
 export const calculatorSchema = z.object({

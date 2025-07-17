@@ -46,7 +46,7 @@ export function Combobox({
 }: ComboboxProps) {
   const [open, setOpen] = React.useState(false)
 
-  const selectedOption = options.find((option) => option.value.toLowerCase() === value?.toLowerCase());
+  const selectedOption = options.find((option) => option.value === value);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -74,17 +74,15 @@ export function Combobox({
                   key={option.value}
                   value={option.value}
                   onSelect={(currentValue) => {
-                     const selectedValue = options.find(o => o.value.toLowerCase() === currentValue.toLowerCase())?.value;
-                    if (selectedValue) {
-                      onChange(selectedValue === value ? "" : selectedValue);
-                    }
+                    const selectedValue = options.find(o => o.value.toLowerCase() === currentValue.toLowerCase())?.value || "";
+                    onChange(selectedValue === value ? "" : selectedValue);
                     setOpen(false)
                   }}
                 >
                   <Check
                     className={cn(
                       "mr-2 h-4 w-4",
-                      value?.toLowerCase() === option.value.toLowerCase() ? "opacity-100" : "opacity-0"
+                      value === option.value ? "opacity-100" : "opacity-0"
                     )}
                   />
                   {option.label}
