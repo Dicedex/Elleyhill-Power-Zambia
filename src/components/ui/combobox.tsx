@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -45,6 +46,8 @@ export function Combobox({
 }: ComboboxProps) {
   const [open, setOpen] = React.useState(false)
 
+  const selectedOption = options.find((option) => option.value.toLowerCase() === value?.toLowerCase());
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -54,8 +57,8 @@ export function Combobox({
           aria-expanded={open}
           className={cn("w-full justify-between font-normal", className)}
         >
-          {value
-            ? options.find((option) => option.value === value)?.label
+          {selectedOption
+            ? selectedOption.label
             : placeholder}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
@@ -71,14 +74,17 @@ export function Combobox({
                   key={option.value}
                   value={option.value}
                   onSelect={(currentValue) => {
-                    onChange(currentValue === value ? "" : currentValue)
+                     const selectedValue = options.find(o => o.value.toLowerCase() === currentValue.toLowerCase())?.value;
+                    if (selectedValue) {
+                      onChange(selectedValue === value ? "" : selectedValue);
+                    }
                     setOpen(false)
                   }}
                 >
                   <Check
                     className={cn(
                       "mr-2 h-4 w-4",
-                      value === option.value ? "opacity-100" : "opacity-0"
+                      value?.toLowerCase() === option.value.toLowerCase() ? "opacity-100" : "opacity-0"
                     )}
                   />
                   {option.label}
