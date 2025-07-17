@@ -2,9 +2,8 @@
 "use client";
 
 import { GreenrichCalculator } from "@/components/greenrich-calculator";
-import { Icons } from "@/components/icons";
 
-export default function Home() {
+export default function Home(props: {}) {
   return (
     <div className="min-h-screen w-full">
       <header className="sticky top-0 z-10 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
