@@ -24,7 +24,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
 import { Icons } from "@/components/icons";
 
-import { Plus, Trash2, Info, Power, Battery, Sun, Zap, HelpCircle, FileDown, RotateCcw, Copy, Check, Lightbulb, Tv, Wind, Refrigerator } from "lucide-react";
+import { Plus, Trash2, Info, Power, Battery, Sun, Zap, HelpCircle, FileDown, RotateCcw, Copy, Check, Lightbulb, Tv, Wind, Refrigerator, Building, Home } from "lucide-react";
 
 const defaultValues: CalculatorValues = {
   appliances: [
@@ -181,7 +181,34 @@ export function GreenrichCalculator() {
                   <CardTitle className="font-headline text-2xl flex items-center gap-2"><Zap className="text-primary"/>System Configuration</CardTitle>
                   <CardDescription>Tell us about your power needs and system preferences.</CardDescription>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                   <FormField
+                        control={form.control}
+                        name="applicationType"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel className="flex items-center">Application Type
+                                <Tooltip>
+                                    <TooltipTrigger asChild><Info className="h-3 w-3 ml-1" /></TooltipTrigger>
+                                    <TooltipContent><p>Select the primary use for your solar setup.</p></TooltipContent>
+                                </Tooltip>
+                            </FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger>
+                                    <SelectValue placeholder="Select type" />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    <SelectItem value="household"><div className="flex items-center gap-2"><Home className="h-4 w-4"/> Household</div></SelectItem>
+                                    <SelectItem value="company"><div className="flex items-center gap-2"><Building className="h-4 w-4"/> Company</div></SelectItem>
+                                    <SelectItem value="industrial"><div className="flex items-center gap-2"><Wind className="h-4 w-4"/> Industrial</div></SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
                    <FormField
                         control={form.control}
                         name="backupDuration"
@@ -297,6 +324,10 @@ export function GreenrichCalculator() {
                             <div className="flex items-center gap-2">
                                 <Battery className="h-4 w-4 text-muted-foreground"/>
                                 <p>Bank Size (Ah)</p>
+                                <Tooltip>
+                                    <TooltipTrigger asChild><Info className="h-3 w-3" /></TooltipTrigger>
+                                    <TooltipContent><p>Total Ampere-hour capacity needed for your <br/> selected system voltage.</p></TooltipContent>
+                                </Tooltip>
                             </div>
                             <p className="font-semibold">{getResultValue(results?.batteryBankAh, 'Ah', 0)}</p>
                         </div>
@@ -438,5 +469,3 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </div>
     )
 }
-
-    
