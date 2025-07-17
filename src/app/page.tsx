@@ -41,9 +41,9 @@ export default function Home(props: {
                     <Mail className="h-4 w-4" />
                     <span>contact@greenrich.com</span>
                 </a>
-                <a href="tel:+1234567890" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+                <a href="tel:+260974041745" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
                     <Phone className="h-4 w-4" />
-                    <span>+1 (234) 567-890</span>
+                    <span>+260974041745</span>
                 </a>
                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <MapPin className="h-4 w-4" />
