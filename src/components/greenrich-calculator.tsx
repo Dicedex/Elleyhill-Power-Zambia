@@ -99,6 +99,46 @@ export function GreenrichCalculator() {
     <TooltipProvider>
       <FormProvider {...form}>
         <div className="space-y-8">
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center gap-2"><Lightbulb className="text-primary"/>Start Here: Select Your Use Case</CardTitle>
+                <CardDescription>Choose the type of environment where you'll be using your solar power system. This will tailor the appliance list to your needs.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <div className="max-w-sm">
+                    <FormField
+                        control={form.control}
+                        name="applicationType"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel className="flex items-center">Application Type
+                                <Tooltip>
+                                    <TooltipTrigger asChild><Info className="h-3 w-3 ml-1" /></TooltipTrigger>
+                                    <TooltipContent><p>Select the primary use for your solar setup.</p></TooltipContent>
+                                </Tooltip>
+                            </FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger>
+                                    <SelectValue placeholder="Select type" />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    <SelectItem value="household"><div className="flex items-center gap-2"><Home className="h-4 w-4"/> Household</div></SelectItem>
+                                    <SelectItem value="company"><div className="flex items-center gap-2"><Building className="h-4 w-4"/> Company</div></SelectItem>
+                                    <SelectItem value="industrial"><div className="flex items-center gap-2"><Wind className="h-4 w-4"/> Industrial</div></SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                </div>
+            </CardContent>
+        </Card>
+
+
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
             {/* Left column */}
             <div className="lg:col-span-3 space-y-8">
@@ -184,34 +224,7 @@ export function GreenrichCalculator() {
                   <CardTitle className="font-headline text-2xl flex items-center gap-2"><Zap className="text-primary"/>System Configuration</CardTitle>
                   <CardDescription>Tell us about your power needs and system preferences.</CardDescription>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                   <FormField
-                        control={form.control}
-                        name="applicationType"
-                        render={({ field }) => (
-                        <FormItem>
-                            <FormLabel className="flex items-center">Application Type
-                                <Tooltip>
-                                    <TooltipTrigger asChild><Info className="h-3 w-3 ml-1" /></TooltipTrigger>
-                                    <TooltipContent><p>Select the primary use for your solar setup.</p></TooltipContent>
-                                </Tooltip>
-                            </FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <FormControl>
-                                    <SelectTrigger>
-                                    <SelectValue placeholder="Select type" />
-                                    </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                    <SelectItem value="household"><div className="flex items-center gap-2"><Home className="h-4 w-4"/> Household</div></SelectItem>
-                                    <SelectItem value="company"><div className="flex items-center gap-2"><Building className="h-4 w-4"/> Company</div></SelectItem>
-                                    <SelectItem value="industrial"><div className="flex items-center gap-2"><Wind className="h-4 w-4"/> Industrial</div></SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <FormMessage />
-                        </FormItem>
-                        )}
-                    />
+                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
                    <FormField
                         control={form.control}
                         name="backupDuration"
@@ -472,3 +485,5 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </div>
     )
 }
+
+    
