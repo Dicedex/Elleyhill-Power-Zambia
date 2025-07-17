@@ -2,10 +2,13 @@
 "use client";
 
 import { GreenrichCalculator } from "@/components/greenrich-calculator";
+import { Mail, MapPin, Phone } from "lucide-react";
 
-export default function Home(props: {}) {
+export default function Home(props: {
+  searchParams: { [key: string]: string | string[] | undefined };
+}) {
   return (
-    <div className="min-h-screen w-full">
+    <div className="min-h-screen w-full flex flex-col">
       <header className="sticky top-0 z-10 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center">
           <div className="mr-4 flex items-center">
@@ -13,7 +16,7 @@ export default function Home(props: {}) {
           </div>
         </div>
       </header>
-      <main className="container mx-auto py-8 px-4">
+      <main className="container mx-auto py-8 px-4 flex-grow">
         <section className="text-center mb-12">
           <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter">
             Your Solar Power Journey Starts Here
@@ -24,11 +27,29 @@ export default function Home(props: {}) {
         </section>
         <GreenrichCalculator />
       </main>
-      <footer className="container py-6 md:px-8 md:py-0">
-          <div className="flex flex-col items-center justify-center gap-4 py-10 md:h-24 md:flex-row">
-            <p className="text-balance text-center text-sm leading-loose text-muted-foreground">
-              Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">Webco</a>. © 2024 All rights reserved.
-            </p>
+      <footer className="container py-6 md:px-8 md:py-0 border-t">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8 py-10">
+            <div className="text-center md:text-left">
+              <p className="text-balance text-sm leading-loose text-muted-foreground">
+                Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">Webco</a>.
+              </p>
+               <p className="text-balance text-xs text-muted-foreground">© 2024 Greenrich. All rights reserved.</p>
+            </div>
+            <div className="flex flex-col items-center md:items-end gap-2">
+                <h4 className="font-semibold text-sm">Contact Information</h4>
+                <a href="mailto:contact@greenrich.com" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+                    <Mail className="h-4 w-4" />
+                    <span>contact@greenrich.com</span>
+                </a>
+                <a href="tel:+1234567890" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+                    <Phone className="h-4 w-4" />
+                    <span>+1 (234) 567-890</span>
+                </a>
+                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <MapPin className="h-4 w-4" />
+                    <span>123 Solar Way, Sunville, CA 98765</span>
+                </div>
+            </div>
           </div>
         </footer>
     </div>
