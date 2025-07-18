@@ -98,9 +98,9 @@ export function GreenrichCalculator() {
   const applianceOptions = APPLIANCE_DATA[applicationType].map(app => ({ value: app.name, label: `${app.name} (~${app.wattage}W)` }));
 
   const handleApplianceSelect = (name: string, index: number) => {
+    form.setValue(`appliances.${index}.name`, name, { shouldValidate: true });
     const selectedAppliance = APPLIANCE_DATA[applicationType].find(app => app.name === name);
     if (selectedAppliance) {
-      form.setValue(`appliances.${index}.name`, selectedAppliance.name, { shouldValidate: true });
       form.setValue(`appliances.${index}.wattage`, selectedAppliance.wattage, { shouldValidate: true });
     }
   };
@@ -195,7 +195,8 @@ export function GreenrichCalculator() {
                                             options={applianceOptions}
                                             value={field.value}
                                             onChange={(value) => handleApplianceSelect(value, index)}
-                                            placeholder="Search appliances..."
+                                            placeholder="Search or type custom..."
+                                            emptyPlaceholder="No appliance found."
                                         />
                                     </FormControl>
                                     <FormMessage />
