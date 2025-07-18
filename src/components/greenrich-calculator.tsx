@@ -20,7 +20,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Combobox } from "@/components/ui/combobox";
 import { Tooltip, TooltipProvider, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -69,7 +68,6 @@ export function GreenrichCalculator() {
         setCurrentApplicationType(applicationType);
         const newDefaultValues = getDefaultValues(applicationType);
         form.reset(newDefaultValues);
-        // We use replace here to ensure the field array is also updated visually.
         replace(newDefaultValues.appliances);
         setResults(calculateAll(newDefaultValues));
     }
@@ -86,7 +84,6 @@ export function GreenrichCalculator() {
       }
     });
 
-    // Initial calculation on component mount
     const initialParsedValues = calculatorSchema.safeParse(form.getValues());
     if (initialParsedValues.success) {
         setResults(calculateAll(initialParsedValues.data));
@@ -95,15 +92,20 @@ export function GreenrichCalculator() {
     return () => subscription.unsubscribe();
   }, [form]);
 
-  const applianceOptions = APPLIANCE_DATA[applicationType].map(app => ({ value: app.name, label: `${app.name} (~${app.wattage}W)` }));
+  const applianceOptions = APPLIANCE_DATA[applicationType];
 
   const handleApplianceSelect = (name: string, index: number) => {
     form.setValue(`appliances.${index}.name`, name, { shouldValidate: true });
-    const selectedAppliance = APPLIANCE_DATA[applicationType].find(app => app.name === name);
+    const selectedAppliance = applianceOptions.find(app => app.name === name);
     if (selectedAppliance) {
       form.setValue(`appliances.${index}.wattage`, selectedAppliance.wattage, { shouldValidate: true });
     }
   };
+  
+  const addCustomAppliance = (index: number) => {
+    form.setValue(`appliances.${index}.name`, 'Custom Appliance');
+    form.setValue(`appliances.${index}.wattage`, 100);
+  }
 
   const resetForm = () => {
     const newDefaultValues = getDefaultValues(applicationType)
@@ -163,12 +165,11 @@ export function GreenrichCalculator() {
 
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            {/* Left column */}
             <div className="lg:col-span-3 space-y-8">
               <Card>
                 <CardHeader>
                   <CardTitle className="font-headline text-2xl flex items-center gap-2"><Lightbulb className="text-primary"/>Your Appliances</CardTitle>
-                  <CardDescription>Add the appliances you want to power. You can search from a list or add a custom one.</CardDescription>
+                  <CardDescription>Add the appliances you want to power. You can select from the list or add a custom one.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -190,15 +191,23 @@ export function GreenrichCalculator() {
                                 render={({ field }) => (
                                 <FormItem className="md:col-span-2">
                                     <FormLabel>Appliance</FormLabel>
-                                    <FormControl>
-                                        <Combobox
-                                            options={applianceOptions}
-                                            value={field.value}
-                                            onChange={(value) => handleApplianceSelect(value, index)}
-                                            placeholder="Search or type custom..."
-                                            emptyPlaceholder="No appliance found."
-                                        />
-                                    </FormControl>
+                                    <Select onValueChange={(value) => handleApplianceSelect(value, index)} value={field.value}>
+                                        <FormControl>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Select an appliance" />
+                                            </SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                            {applianceOptions.map(app => (
+                                                <SelectItem key={app.name} value={app.name}>
+                                                    {app.name} (~{app.wattage}W)
+                                                </SelectItem>
+                                            ))}
+                                             <SelectItem value="Custom Appliance" onClick={() => addCustomAppliance(index)}>
+                                                <span className="flex items-center"><Plus className="mr-2 h-4 w-4"/>Add Custom Appliance</span>
+                                            </SelectItem>
+                                        </SelectContent>
+                                    </Select>
                                     <FormMessage />
                                 </FormItem>
                                 )}
@@ -491,7 +500,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         try {
             const canvas = await html2canvas(element, { 
                 scale: 2,
-                backgroundColor: '#ffffff', // Ensure background is white
+                backgroundColor: '#ffffff',
             });
             const imgData = canvas.toDataURL('image/png');
             const pdf = new jsPDF('p', 'mm', 'a4');
@@ -501,7 +510,6 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
             pdf.save("greenrich-solar-summary.pdf");
         } catch(error) {
             console.error("Error generating PDF:", error);
-            // Optionally, show a toast notification for the error
         } finally {
             setIsGenerating(false);
         }
@@ -584,7 +592,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                             <h3 className="font-headline text-xl border-b pb-2 mb-3">Important Notes</h3>
                              <div className="text-xs text-gray-600 space-y-2 p-3 bg-gray-50 rounded-lg">
                                 <p>• Inverter size includes a <strong>25%</strong> safety margin for reliability.</p>
-                                <p>• Battery calculations assume a Depth of Discharge (DoD) of <strong>{results.depthOfDischarge * 100}%</strong>.</p>
+                                <p>• Battery calculations assume a Depth of Discharge (DoD).</p>
                                 <p>• Solar panel estimates are based on your provided peak sunlight hours and account for typical system efficiency losses.</p>
                                 <p>• This is an estimate. Consult a qualified solar professional for a detailed site assessment and system design.</p>
                             </div>
