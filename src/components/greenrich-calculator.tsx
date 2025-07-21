@@ -506,11 +506,6 @@ export function GreenrichCalculator() {
   );
 }
 
-const CHART_COLORS = [
-  "#8FBC8F", "#EEDC82", "#F08080", "#ADD8E6", "#FFA07A", 
-  "#98FB98", "#B0E0E6", "#FFB6C1", "#DDA0DD", "#87CEFA"
-];
-
 
 const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues, results: CalculationResults | null, onClose: () => void }) => {
     const reportRef = useRef<HTMLDivElement>(null);
@@ -535,13 +530,6 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         }))
         .sort((a, b) => a.value - b.value);
     
-    const chartConfig = {
-        value: {
-            label: "Wattage (W)",
-            color: CHART_COLORS[0],
-        }
-    };
-
     const handleDownloadPdf = async () => {
         const element = reportRef.current;
         if (!element) return;
@@ -674,20 +662,20 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                                             tick={{ width: 150, textAnchor: 'start' }}
                                         />
                                         <RechartsTooltip
-                                            cursor={{ fill: 'rgba(206, 206, 206, 0.2)' }}
+                                            cursor={{ fill: 'rgba(143, 188, 143, 0.2)' }}
                                             content={({ active, payload }) => {
                                                 if (active && payload && payload.length) {
                                                     return (
                                                         <div className="p-2 text-sm bg-white rounded-lg shadow-lg border">
                                                             <p className="font-bold">{`${payload[0].payload.name}`}</p>
-                                                            <p className="text-muted-foreground">{`Load: ${payload[0].value}W`}</p>
+                                                            <p className="text-gray-600">{`Load: ${payload[0].value}W`}</p>
                                                         </div>
                                                     );
                                                 }
                                                 return null;
                                             }}
                                         />
-                                        <Bar dataKey="value" fill={chartConfig.value.color} radius={[0, 4, 4, 0]} />
+                                        <Bar dataKey="value" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
                                     </BarChart>
                                 </ResponsiveContainer>
                             </div>
@@ -720,9 +708,3 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </>
     )
 }
-
-    
-
-    
-
-    
