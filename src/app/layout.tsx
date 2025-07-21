@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Greenrich Calculator',
-  description: 'Calculate your solar power needs with Greenrich',
+  title: 'Elleyhill Calculator',
+  description: 'Calculate your solar power needs with Elleyhill',
   icons: {
     icon: '/favicon.png',
   },

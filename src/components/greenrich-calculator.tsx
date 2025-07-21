@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useRef } from "react";
@@ -46,7 +45,7 @@ const getDefaultValues = (applicationType: "household" | "company" | "industrial
 });
 
 
-export function GreenrichCalculator() {
+export function ElleyhillCalculator() {
   const [currentApplicationType, setCurrentApplicationType] = useState<"household" | "company" | "industrial">("household");
   const [popoverOpenState, setPopoverOpenState] = useState<Record<number, boolean>>({});
 
@@ -537,7 +536,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
             const pdfWidth = pdf.internal.pageSize.getWidth();
             const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
             pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-            pdf.save("greenrich-solar-summary.pdf");
+            pdf.save("elleyhill-solar-summary.pdf");
         } catch(error) {
             console.error("Error generating PDF:", error);
         } finally {
@@ -548,7 +547,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
     return (
         <>
             <DialogHeader className="p-6 pb-4 border-b flex-shrink-0">
-                <DialogTitle className="font-headline text-2xl md:text-3xl">Greenrich Solar Power Summary</DialogTitle>
+                <DialogTitle className="font-headline text-2xl md:text-3xl">Elleyhill Solar Power Summary</DialogTitle>
                 <DialogDescription>
                     A detailed breakdown of your power needs and our recommended solution. Generated on {new Date().toLocaleDateString()}.
                 </DialogDescription>
@@ -630,10 +629,10 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                         </div>
                     </div>
                     <div className="pt-6 mt-6 border-t border-gray-200 text-center text-xs text-gray-500">
-                        <h4 className="font-bold text-base text-black mb-2">Contact Greenrich for a Quote</h4>
+                        <h4 className="font-bold text-base text-black mb-2">Contact Elleyhill for a Quote</h4>
                         <p className="flex items-center justify-center gap-2">
                             <Mail className="h-3 w-3" />
-                            <span>admin@greenrich.co.za</span>
+                            <span>admin@elleyhill.co.za</span>
                         </p>
                         <p className="flex items-center justify-center gap-2">
                             <Phone className="h-3 w-3" />
@@ -643,7 +642,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                             <MapPin className="h-3 w-3" />
                             <span>Chrislex warehouse unit 6, Roma Park Commercial (Off Zambezi Rd), Lusaka</span>
                         </p>
-                        <p className="mt-4 text-balance">Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 text-primary">Webco</a>. © 2024 Greenrich. All rights reserved.</p>
+                        <p className="mt-4 text-balance">Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 text-primary">Webco</a>. © 2024 Elleyhill. All rights reserved.</p>
                     </div>
                 </div>
             </div>
@@ -656,5 +655,3 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </>
     )
 }
-
-    
