@@ -489,7 +489,7 @@ export function GreenrichCalculator() {
                                 <FileDown className="mr-2 h-4 w-4" /> View Summary
                                 </Button>
                             </DialogTrigger>
-                            <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
+                            <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col p-0">
                                 <SummaryReport values={form.getValues()} results={results} onClose={() => setSummaryDialogOpen(false)} />
                             </DialogContent>
                         </Dialog>
@@ -518,7 +518,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
     
     if (!results) {
         return (
-             <DialogHeader>
+             <DialogHeader className="p-6">
                 <DialogTitle className="font-headline text-3xl">Generating Summary...</DialogTitle>
                 <DialogDescription>
                     Please fill out the form to generate your summary.
@@ -568,14 +568,14 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
 
     return (
         <>
-            <DialogHeader className="mb-4 border-b pb-4 flex-shrink-0">
+            <DialogHeader className="p-6 pb-4 border-b flex-shrink-0">
                 <DialogTitle className="font-headline text-2xl md:text-3xl">Greenrich Solar Power Summary</DialogTitle>
                 <DialogDescription>
                     A detailed breakdown of your power needs and our recommended solution. Generated on {new Date().toLocaleDateString()}.
                 </DialogDescription>
             </DialogHeader>
-            <div className="flex-grow overflow-y-auto pr-4 -mr-4">
-                <div ref={reportRef} className="p-1 bg-white text-black">
+            <div className="flex-grow overflow-y-auto">
+                <div ref={reportRef} className="p-6 bg-white text-black">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         {/* Column 1: Inputs */}
                         <div className="space-y-6">
@@ -702,7 +702,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                     </div>
                 </div>
             </div>
-            <div className="flex-shrink-0 flex justify-end gap-2 p-6 pt-4 bg-background">
+            <div className="flex-shrink-0 flex justify-end gap-2 p-6 border-t bg-background">
                  <Button variant="outline" onClick={onClose}>Close</Button>
                 <Button onClick={handleDownloadPdf} disabled={isGenerating} className="bg-accent text-accent-foreground hover:bg-accent/90">
                     {isGenerating ? (<><Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> Generating...</>) : (<><FileDown className="mr-2 h-4 w-4" /> Save as PDF</>)}
@@ -711,5 +711,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </>
     )
 }
+
+    
 
     
