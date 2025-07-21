@@ -9,7 +9,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { v4 as uuidv4 } from "uuid";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from "recharts";
 
 
 import { calculatorSchema, type CalculatorValues, type Appliance, type CalculationResults } from "@/lib/schemas";
@@ -522,14 +521,6 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         )
     }
 
-    const chartData = values.appliances
-        .filter(app => app.wattage > 0 && app.quantity > 0)
-        .map(app => ({
-            name: app.name,
-            value: app.wattage * app.quantity
-        }))
-        .sort((a, b) => a.value - b.value);
-    
     const handleDownloadPdf = async () => {
         const element = reportRef.current;
         if (!element) return;
@@ -638,49 +629,6 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                             </div>
                         </div>
                     </div>
-                    {chartData.length > 0 && (
-                        <div className="mt-8">
-                            <h3 className="font-headline text-xl border-b pb-2 mb-4">Power Distribution</h3>
-                            <div className="w-full h-[300px] md:h-[400px]">
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <BarChart
-                                        layout="vertical"
-                                        data={chartData}
-                                        margin={{
-                                            top: 5, right: 30, left: 20, bottom: 5,
-                                        }}
-                                    >
-                                        <CartesianGrid strokeDasharray="3 3" />
-                                        <XAxis type="number" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                                        <YAxis
-                                            dataKey="name"
-                                            type="category"
-                                            stroke="#888888"
-                                            fontSize={12}
-                                            tickLine={false}
-                                            axisLine={false}
-                                            tick={{ width: 150, textAnchor: 'start' }}
-                                        />
-                                        <RechartsTooltip
-                                            cursor={{ fill: 'rgba(143, 188, 143, 0.2)' }}
-                                            content={({ active, payload }) => {
-                                                if (active && payload && payload.length) {
-                                                    return (
-                                                        <div className="p-2 text-sm bg-white rounded-lg shadow-lg border">
-                                                            <p className="font-bold">{`${payload[0].payload.name}`}</p>
-                                                            <p className="text-gray-600">{`Load: ${payload[0].value}W`}</p>
-                                                        </div>
-                                                    );
-                                                }
-                                                return null;
-                                            }}
-                                        />
-                                        <Bar dataKey="value" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
-                                    </BarChart>
-                                </ResponsiveContainer>
-                            </div>
-                        </div>
-                    )}
                     <div className="pt-6 mt-6 border-t border-gray-200 text-center text-xs text-gray-500">
                         <h4 className="font-bold text-base text-black mb-2">Contact Greenrich for a Quote</h4>
                         <p className="flex items-center justify-center gap-2">
@@ -708,3 +656,5 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </>
     )
 }
+
+    
