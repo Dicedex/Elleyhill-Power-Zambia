@@ -523,7 +523,8 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         .map(app => ({
             name: app.name,
             value: app.wattage * app.quantity
-        }));
+        }))
+        .sort((a, b) => b.value - a.value);
     
     const chartConfig = Object.fromEntries(
         chartData.map((entry, index) => [
