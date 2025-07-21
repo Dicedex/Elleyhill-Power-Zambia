@@ -574,85 +574,85 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                     </DialogDescription>
                 </DialogHeader>
                 <div className="max-h-[60vh] overflow-y-auto px-2">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {/* Column 1: Inputs */}
-                    <div className="space-y-6">
-                        <div>
-                            <h3 className="font-headline text-xl border-b pb-2 mb-3">Your Configuration</h3>
-                            <ul className="space-y-2 text-sm">
-                                <li className="flex justify-between"><span>Application Type:</span><span className="font-medium capitalize">{values.applicationType}</span></li>
-                                <li className="flex justify-between"><span>System Voltage:</span><span className="font-medium">{values.systemVoltage} V</span></li>
-                                <li className="flex justify-between"><span>Backup Duration:</span><span className="font-medium">{values.backupDuration} hours</span></li>
-                                <li className="flex justify-between"><span>Peak Sunlight:</span><span className="font-medium">{values.peakSunlightHours} hours/day</span></li>
-                                <li className="flex justify-between"><span>Panel Wattage:</span><span className="font-medium">{values.singlePanelWattage} W</span></li>
-                            </ul>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {/* Column 1: Inputs */}
+                        <div className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-xl border-b pb-2 mb-3">Your Configuration</h3>
+                                <ul className="space-y-2 text-sm">
+                                    <li className="flex justify-between"><span>Application Type:</span><span className="font-medium capitalize">{values.applicationType}</span></li>
+                                    <li className="flex justify-between"><span>System Voltage:</span><span className="font-medium">{values.systemVoltage} V</span></li>
+                                    <li className="flex justify-between"><span>Backup Duration:</span><span className="font-medium">{values.backupDuration} hours</span></li>
+                                    <li className="flex justify-between"><span>Peak Sunlight:</span><span className="font-medium">{values.peakSunlightHours} hours/day</span></li>
+                                    <li className="flex justify-between"><span>Panel Wattage:</span><span className="font-medium">{values.singlePanelWattage} W</span></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-xl border-b pb-2 mb-3">Your Appliances</h3>
+                                <ul className="space-y-1 text-sm text-gray-700">
+                                    {values.appliances.map(app => (
+                                        <li key={app.id} className="flex justify-between border-b border-gray-100 py-1">
+                                            <span>{app.quantity}x {app.name}</span>
+                                            <span>{app.quantity * app.wattage} W</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <div className="flex justify-between font-bold text-base mt-2 pt-2 border-t border-gray-300">
+                                    <span>Total Load:</span>
+                                    <span>{results.totalLoad.toFixed(0)} W</span>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <h3 className="font-headline text-xl border-b pb-2 mb-3">Your Appliances</h3>
-                            <ul className="space-y-1 text-sm text-gray-700">
-                                {values.appliances.map(app => (
-                                    <li key={app.id} className="flex justify-between border-b border-gray-100 py-1">
-                                        <span>{app.quantity}x {app.name}</span>
-                                        <span>{app.quantity * app.wattage} W</span>
-                                    </li>
-                                ))}
-                            </ul>
-                             <div className="flex justify-between font-bold text-base mt-2 pt-2 border-t border-gray-300">
-                                <span>Total Load:</span>
-                                <span>{results.totalLoad.toFixed(0)} W</span>
+                        {/* Column 2: Results */}
+                        <div className="space-y-6">
+                            <div>
+                                <h3 className="font-headline text-xl border-b pb-2 mb-3">System Recommendation</h3>
+                                <div className="p-4 rounded-lg bg-green-50 border border-green-200 space-y-3">
+                                    <h4 className="font-bold text-green-800">Inverter & Battery</h4>
+                                    <ul className="space-y-2 text-sm">
+                                        <li className="flex justify-between">
+                                            <span>Recommended Inverter:</span>
+                                            <span className="font-medium">{results.inverterSizeKW.toFixed(2)} kW</span>
+                                        </li>
+                                        <li className="flex justify-between">
+                                            <span>Battery Bank Size (kWh):</span>
+                                            <span className="font-medium">{results.batteryBankKWh.toFixed(2)} kWh</span>
+                                        </li>
+                                        <li className="flex justify-between">
+                                            <span>Battery Bank Size (Ah):</span>
+                                            <span className="font-medium">{results.batteryBankAh.toFixed(0)} Ah</span>
+                                        </li>
+                                    </ul>
+                                    <Separator className="my-2 bg-green-200"/>
+                                    <h4 className="font-bold text-green-800">Solar Panels</h4>
+                                    <ul className="space-y-2 text-sm">
+                                        <li className="flex justify-between">
+                                            <span>Required Array Size:</span>
+                                            <span className="font-medium">{results.solarArraySizeKW.toFixed(2)} kW</span>
+                                        </li>
+                                        <li className="flex justify-between">
+                                            <span>Number of Panels:</span>
+                                            <span className="font-medium">{results.numberOfPanels} panels</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-xl border-b pb-2 mb-3">Important Notes</h3>
+                                <div className="text-xs text-gray-600 space-y-2 p-3 bg-gray-50 rounded-lg">
+                                    <p>• Inverter size includes a <strong>25%</strong> safety margin for reliability.</p>
+                                    <p>• Battery calculations assume a Depth of Discharge (DoD).</p>
+                                    <p>• Solar panel estimates are based on your provided peak sunlight hours and account for typical system efficiency losses.</p>
+                                    <p>• This is an estimate. Consult a qualified solar professional for a detailed site assessment and system design.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                     {/* Column 2: Results */}
-                     <div className="space-y-6">
-                        <div>
-                            <h3 className="font-headline text-xl border-b pb-2 mb-3">System Recommendation</h3>
-                            <div className="p-4 rounded-lg bg-green-50 border border-green-200 space-y-3">
-                                <h4 className="font-bold text-green-800">Inverter & Battery</h4>
-                                <ul className="space-y-2 text-sm">
-                                    <li className="flex justify-between">
-                                        <span>Recommended Inverter:</span>
-                                        <span className="font-medium">{results.inverterSizeKW.toFixed(2)} kW</span>
-                                    </li>
-                                    <li className="flex justify-between">
-                                        <span>Battery Bank Size (kWh):</span>
-                                        <span className="font-medium">{results.batteryBankKWh.toFixed(2)} kWh</span>
-                                    </li>
-                                     <li className="flex justify-between">
-                                        <span>Battery Bank Size (Ah):</span>
-                                        <span className="font-medium">{results.batteryBankAh.toFixed(0)} Ah</span>
-                                    </li>
-                                </ul>
-                                <Separator className="my-2 bg-green-200"/>
-                                <h4 className="font-bold text-green-800">Solar Panels</h4>
-                                 <ul className="space-y-2 text-sm">
-                                    <li className="flex justify-between">
-                                        <span>Required Array Size:</span>
-                                        <span className="font-medium">{results.solarArraySizeKW.toFixed(2)} kW</span>
-                                    </li>
-                                    <li className="flex justify-between">
-                                        <span>Number of Panels:</span>
-                                        <span className="font-medium">{results.numberOfPanels} panels</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 className="font-headline text-xl border-b pb-2 mb-3">Important Notes</h3>
-                             <div className="text-xs text-gray-600 space-y-2 p-3 bg-gray-50 rounded-lg">
-                                <p>• Inverter size includes a <strong>25%</strong> safety margin for reliability.</p>
-                                <p>• Battery calculations assume a Depth of Discharge (DoD).</p>
-                                <p>• Solar panel estimates are based on your provided peak sunlight hours and account for typical system efficiency losses.</p>
-                                <p>• This is an estimate. Consult a qualified solar professional for a detailed site assessment and system design.</p>
-                            </div>
-                        </div>
-                     </div>
-                </div>
-                 {chartData.length > 0 && (
+                    {chartData.length > 0 && (
                         <div className="mt-8">
-                             <h3 className="font-headline text-xl border-b pb-2 mb-4">Power Distribution</h3>
+                            <h3 className="font-headline text-xl border-b pb-2 mb-4">Power Distribution</h3>
                             <div className="w-full h-[250px]">
-                                 <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+                                <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
                                     <PieChart>
                                         <RechartsTooltip 
                                             cursor={false}
@@ -682,27 +682,27 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                             </div>
                         </div>
                     )}
-
-                    <div className="mt-8 pt-6 border-t border-gray-200 text-center text-xs text-gray-500">
-                        <h4 className="font-bold text-base text-black mb-2">Contact Greenrich for a Quote</h4>
-                        <p className="flex items-center justify-center gap-2">
-                            <Mail className="h-3 w-3" />
-                            <span>admin@greenrich.co.za</span>
-                        </p>
-                        <p className="flex items-center justify-center gap-2">
-                            <Phone className="h-3 w-3" />
-                            <span>+260 9740 41745</span>
-                        </p>
-                         <p className="flex items-center justify-center gap-2 mt-1">
-                            <MapPin className="h-3 w-3" />
-                            <span>Chrislex warehouse unit 6, Roma Park Commercial (Off Zambezi Rd), Lusaka</span>
-                        </p>
-                        <p className="mt-4 text-balance">Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 text-primary">Webco</a>. © 2024 Greenrich. All rights reserved.</p>
-                    </div>
-
                 </div>
             </div>
-            <div className="flex justify-end gap-2 p-6 pt-4 bg-gray-50 border-t">
+             <div className="p-8 bg-white text-black -mt-8">
+                <div className="pt-6 border-t border-gray-200 text-center text-xs text-gray-500">
+                    <h4 className="font-bold text-base text-black mb-2">Contact Greenrich for a Quote</h4>
+                    <p className="flex items-center justify-center gap-2">
+                        <Mail className="h-3 w-3" />
+                        <span>admin@greenrich.co.za</span>
+                    </p>
+                    <p className="flex items-center justify-center gap-2">
+                        <Phone className="h-3 w-3" />
+                        <span>+260 9740 41745</span>
+                    </p>
+                    <p className="flex items-center justify-center gap-2 mt-1">
+                        <MapPin className="h-3 w-3" />
+                        <span>Chrislex warehouse unit 6, Roma Park Commercial (Off Zambezi Rd), Lusaka</span>
+                    </p>
+                    <p className="mt-4 text-balance">Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 text-primary">Webco</a>. © 2024 Greenrich. All rights reserved.</p>
+                </div>
+            </div>
+            <div className="flex justify-end gap-2 p-6 pt-0 bg-white">
                  <Button variant="outline" onClick={onClose}>Close</Button>
                 <Button onClick={handleDownloadPdf} disabled={isGenerating} className="bg-accent text-accent-foreground hover:bg-accent/90">
                     {isGenerating ? (<><Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> Generating...</>) : (<><FileDown className="mr-2 h-4 w-4" /> Save as PDF</>)}
@@ -716,3 +716,6 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
 
     
 
+
+
+    
