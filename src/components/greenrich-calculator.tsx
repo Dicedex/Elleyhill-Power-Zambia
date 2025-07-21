@@ -26,9 +26,12 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
 import { Icons } from "@/components/icons";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "@/components/ui/chart";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { cn } from "@/lib/utils";
 
 
-import { Plus, Trash2, Info, Power, Battery, Sun, Zap, HelpCircle, FileDown, RotateCcw, Copy, Check, Lightbulb, Tv, Wind, Refrigerator, Building, Home } from "lucide-react";
+import { Plus, Trash2, Info, Power, Battery, Sun, Zap, HelpCircle, FileDown, RotateCcw, Copy, Check, Lightbulb, Tv, Wind, Refrigerator, Building, Home, ChevronsUpDown } from "lucide-react";
 
 const getDefaultValues = (applicationType: "household" | "company" | "industrial"): CalculatorValues => ({
   appliances: [
@@ -189,26 +192,64 @@ export function GreenrichCalculator() {
                                 control={form.control}
                                 name={`appliances.${index}.name`}
                                 render={({ field }) => (
-                                <FormItem className="md:col-span-2">
-                                    <FormLabel>Appliance</FormLabel>
-                                    <Select onValueChange={(value) => handleApplianceSelect(value, index)} value={field.value}>
-                                        <FormControl>
-                                            <SelectTrigger>
-                                                <SelectValue placeholder="Select an appliance" />
-                                            </SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                            {applianceOptions.map(app => (
-                                                <SelectItem key={app.name} value={app.name}>
-                                                    {app.name} (~{app.wattage}W)
-                                                </SelectItem>
+                                <FormItem className="flex flex-col md:col-span-2">
+                                  <FormLabel>Appliance</FormLabel>
+                                  <Popover>
+                                    <PopoverTrigger asChild>
+                                      <FormControl>
+                                        <Button
+                                          variant="outline"
+                                          role="combobox"
+                                          className={cn(
+                                            "w-full justify-between",
+                                            !field.value && "text-muted-foreground"
+                                          )}
+                                        >
+                                          {field.value
+                                            ? applianceOptions.find(
+                                                (app) => app.name === field.value
+                                              )?.name
+                                            : "Select an appliance"}
+                                          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                        </Button>
+                                      </FormControl>
+                                    </PopoverTrigger>
+                                    <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+                                      <Command>
+                                        <CommandInput placeholder="Search appliance..." />
+                                        <CommandList>
+                                          <CommandEmpty>No appliance found.</CommandEmpty>
+                                          <CommandGroup>
+                                            {applianceOptions.map((app) => (
+                                              <CommandItem
+                                                value={app.name}
+                                                key={app.name}
+                                                onSelect={() => {
+                                                  handleApplianceSelect(app.name, index);
+                                                }}
+                                              >
+                                                <Check
+                                                  className={cn(
+                                                    "mr-2 h-4 w-4",
+                                                    app.name === field.value
+                                                      ? "opacity-100"
+                                                      : "opacity-0"
+                                                  )}
+                                                />
+                                                {app.name} (~{app.wattage}W)
+                                              </CommandItem>
                                             ))}
-                                             <SelectItem value="Custom Appliance" onClick={() => addCustomAppliance(index)}>
-                                                <span className="flex items-center"><Plus className="mr-2 h-4 w-4"/>Add Custom Appliance</span>
-                                            </SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                    <FormMessage />
+                                            <CommandItem
+                                                onSelect={() => addCustomAppliance(index)}>
+                                                <Plus className="mr-2 h-4 w-4"/>
+                                                Add Custom Appliance
+                                            </CommandItem>
+                                          </CommandGroup>
+                                        </CommandList>
+                                      </Command>
+                                    </PopoverContent>
+                                  </Popover>
+                                  <FormMessage />
                                 </FormItem>
                                 )}
                             />
@@ -644,3 +685,5 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </div>
     )
 }
+
+    
