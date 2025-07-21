@@ -5,6 +5,9 @@ import { Toaster } from "@/components/ui/toaster"
 export const metadata: Metadata = {
   title: 'Greenrich Calculator',
   description: 'Calculate your solar power needs with Greenrich',
+  icons: {
+    icon: '/favicon.png',
+  },
 };
 
 export default function RootLayout({
