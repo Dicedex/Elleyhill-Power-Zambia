@@ -194,7 +194,7 @@ export function GreenrichCalculator() {
                           transition={{ duration: 0.3 }}
                           className="flex items-start gap-2 p-3 bg-background rounded-lg border"
                         >
-                          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 flex-grow">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-grow">
                              <FormField
                                 control={form.control}
                                 name={`appliances.${index}.name`}
@@ -212,11 +212,13 @@ export function GreenrichCalculator() {
                                             !field.value && "text-muted-foreground"
                                           )}
                                         >
+                                          <span className="truncate">
                                           {field.value
                                             ? applianceOptions.find(
                                                 (app) => app.name === field.value
-                                              )?.name
+                                              )?.name ?? field.value
                                             : "Select an appliance"}
+                                          </span>
                                           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                                         </Button>
                                       </FormControl>
@@ -477,7 +479,7 @@ export function GreenrichCalculator() {
                         </div>
                     </div>
 
-                    <div className="flex gap-2 pt-4">
+                    <div className="flex flex-col sm:flex-row gap-2 pt-4">
                         <Button onClick={resetForm} variant="outline" className="w-full">
                             <RotateCcw className="mr-2 h-4 w-4" /> Reset
                         </Button>
@@ -487,7 +489,7 @@ export function GreenrichCalculator() {
                                 <FileDown className="mr-2 h-4 w-4" /> View Summary
                                 </Button>
                             </DialogTrigger>
-                            <DialogContent className="max-w-4xl">
+                            <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
                                 <SummaryReport values={form.getValues()} results={results} onClose={() => setSummaryDialogOpen(false)} />
                             </DialogContent>
                         </Dialog>
@@ -565,15 +567,15 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
     };
 
     return (
-        <div>
-            <div ref={reportRef} className="p-8 bg-white text-black">
-                <DialogHeader className="mb-8 border-b pb-4">
-                    <DialogTitle className="font-headline text-3xl flex items-center gap-2">Greenrich Solar Power Summary</DialogTitle>
-                    <DialogDescription>
-                        A detailed breakdown of your power needs and our recommended solution. Generated on {new Date().toLocaleDateString()}.
-                    </DialogDescription>
-                </DialogHeader>
-                <div className="max-h-[60vh] overflow-y-auto px-2">
+        <>
+            <DialogHeader className="mb-4 border-b pb-4 flex-shrink-0">
+                <DialogTitle className="font-headline text-2xl md:text-3xl">Greenrich Solar Power Summary</DialogTitle>
+                <DialogDescription>
+                    A detailed breakdown of your power needs and our recommended solution. Generated on {new Date().toLocaleDateString()}.
+                </DialogDescription>
+            </DialogHeader>
+            <div className="flex-grow overflow-y-auto pr-4 -mr-4">
+                <div ref={reportRef} className="p-1 bg-white text-black">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         {/* Column 1: Inputs */}
                         <div className="space-y-6">
@@ -651,7 +653,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                     {chartData.length > 0 && (
                         <div className="mt-8">
                             <h3 className="font-headline text-xl border-b pb-2 mb-4">Power Distribution</h3>
-                            <div className="w-full h-[250px]">
+                            <div className="w-full h-[250px] md:h-[300px]">
                                 <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
                                     <PieChart>
                                         <RechartsTooltip 
@@ -682,40 +684,32 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                             </div>
                         </div>
                     )}
+                    <div className="pt-6 mt-6 border-t border-gray-200 text-center text-xs text-gray-500">
+                        <h4 className="font-bold text-base text-black mb-2">Contact Greenrich for a Quote</h4>
+                        <p className="flex items-center justify-center gap-2">
+                            <Mail className="h-3 w-3" />
+                            <span>admin@greenrich.co.za</span>
+                        </p>
+                        <p className="flex items-center justify-center gap-2">
+                            <Phone className="h-3 w-3" />
+                            <span>+260 9740 41745</span>
+                        </p>
+                        <p className="flex items-center justify-center gap-2 mt-1">
+                            <MapPin className="h-3 w-3" />
+                            <span>Chrislex warehouse unit 6, Roma Park Commercial (Off Zambezi Rd), Lusaka</span>
+                        </p>
+                        <p className="mt-4 text-balance">Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 text-primary">Webco</a>. © 2024 Greenrich. All rights reserved.</p>
+                    </div>
                 </div>
             </div>
-             <div className="p-8 bg-white text-black -mt-8">
-                <div className="pt-6 border-t border-gray-200 text-center text-xs text-gray-500">
-                    <h4 className="font-bold text-base text-black mb-2">Contact Greenrich for a Quote</h4>
-                    <p className="flex items-center justify-center gap-2">
-                        <Mail className="h-3 w-3" />
-                        <span>admin@greenrich.co.za</span>
-                    </p>
-                    <p className="flex items-center justify-center gap-2">
-                        <Phone className="h-3 w-3" />
-                        <span>+260 9740 41745</span>
-                    </p>
-                    <p className="flex items-center justify-center gap-2 mt-1">
-                        <MapPin className="h-3 w-3" />
-                        <span>Chrislex warehouse unit 6, Roma Park Commercial (Off Zambezi Rd), Lusaka</span>
-                    </p>
-                    <p className="mt-4 text-balance">Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 text-primary">Webco</a>. © 2024 Greenrich. All rights reserved.</p>
-                </div>
-            </div>
-            <div className="flex justify-end gap-2 p-6 pt-0 bg-white">
+            <div className="flex-shrink-0 flex justify-end gap-2 p-6 pt-4 bg-background">
                  <Button variant="outline" onClick={onClose}>Close</Button>
                 <Button onClick={handleDownloadPdf} disabled={isGenerating} className="bg-accent text-accent-foreground hover:bg-accent/90">
                     {isGenerating ? (<><Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> Generating...</>) : (<><FileDown className="mr-2 h-4 w-4" /> Save as PDF</>)}
                 </Button>
             </div>
-        </div>
+        </>
     )
 }
-
-    
-
-    
-
-
 
     
