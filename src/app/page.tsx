@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { GreenrichCalculator } from "@/components/greenrich-calculator";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, Lightbulb } from "lucide-react";
 
 export default function Home(props: {
   searchParams: { [key: string]: string | string[] | undefined };
@@ -13,7 +13,7 @@ export default function Home(props: {
       <header className="sticky top-0 z-10 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center">
           <div className="mr-4 flex items-center gap-2">
-            <Image src="/images/logo.png" alt="Greenrich Logo" width={32} height={32} />
+            <Lightbulb className="h-8 w-8 text-primary" />
             <span className="font-headline text-xl font-bold">Greenrich Calculator</span>
           </div>
         </div>
