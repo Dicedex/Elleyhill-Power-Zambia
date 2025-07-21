@@ -9,7 +9,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { v4 as uuidv4 } from "uuid";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
-import { PieChart, Pie, Cell, Tooltip as RechartsTooltip, Legend } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from "recharts";
 
 
 import { calculatorSchema, type CalculatorValues, type Appliance, type CalculationResults } from "@/lib/schemas";
@@ -533,14 +533,14 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
             name: app.name,
             value: app.wattage * app.quantity
         }))
-        .sort((a, b) => b.value - a.value);
+        .sort((a, b) => a.value - b.value);
     
-    const chartConfig = Object.fromEntries(
-        chartData.map((entry, index) => [
-            entry.name,
-            { label: entry.name, color: CHART_COLORS[index % CHART_COLORS.length] }
-        ])
-    );
+    const chartConfig = {
+        value: {
+            label: "Wattage (W)",
+            color: CHART_COLORS[0],
+        }
+    };
 
     const handleDownloadPdf = async () => {
         const element = reportRef.current;
@@ -653,34 +653,43 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                     {chartData.length > 0 && (
                         <div className="mt-8">
                             <h3 className="font-headline text-xl border-b pb-2 mb-4">Power Distribution</h3>
-                            <div className="w-full h-[250px] md:h-[300px]">
-                                <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-                                    <PieChart>
-                                        <RechartsTooltip 
-                                            cursor={false}
+                            <div className="w-full h-[300px] md:h-[400px]">
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <BarChart
+                                        layout="vertical"
+                                        data={chartData}
+                                        margin={{
+                                            top: 5, right: 30, left: 20, bottom: 5,
+                                        }}
+                                    >
+                                        <CartesianGrid strokeDasharray="3 3" />
+                                        <XAxis type="number" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                                        <YAxis
+                                            dataKey="name"
+                                            type="category"
+                                            stroke="#888888"
+                                            fontSize={12}
+                                            tickLine={false}
+                                            axisLine={false}
+                                            tick={{ width: 150, textAnchor: 'start' }}
+                                        />
+                                        <RechartsTooltip
+                                            cursor={{ fill: 'rgba(206, 206, 206, 0.2)' }}
                                             content={({ active, payload }) => {
                                                 if (active && payload && payload.length) {
-                                                    const total = chartData.reduce((sum, entry) => sum + entry.value, 0);
-                                                    const data = payload[0].payload;
-                                                    const percentage = total > 0 ? ((data.value / total) * 100).toFixed(1) : 0;
                                                     return (
                                                         <div className="p-2 text-sm bg-white rounded-lg shadow-lg border">
-                                                            <p className="font-bold">{data.name}</p>
-                                                            <p>{`Load: ${data.value}W (${percentage}%)`}</p>
+                                                            <p className="font-bold">{`${payload[0].payload.name}`}</p>
+                                                            <p className="text-muted-foreground">{`Load: ${payload[0].value}W`}</p>
                                                         </div>
                                                     );
                                                 }
                                                 return null;
                                             }}
                                         />
-                                        <Pie data={chartData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} stroke="hsl(var(--background))" strokeWidth={2}>
-                                            {chartData.map((entry, index) => (
-                                                <Cell key={`cell-${index}`} fill={chartConfig[entry.name]?.color} />
-                                            ))}
-                                        </Pie>
-                                        <ChartLegend content={<ChartLegendContent nameKey="name" />} />
-                                    </PieChart>
-                                </ChartContainer>
+                                        <Bar dataKey="value" fill={chartConfig.value.color} radius={[0, 4, 4, 0]} />
+                                    </BarChart>
+                                </ResponsiveContainer>
                             </div>
                         </div>
                     )}
@@ -711,6 +720,8 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </>
     )
 }
+
+    
 
     
 
