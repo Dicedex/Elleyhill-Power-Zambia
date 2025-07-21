@@ -49,6 +49,7 @@ const getDefaultValues = (applicationType: "household" | "company" | "industrial
 
 export function GreenrichCalculator() {
   const [currentApplicationType, setCurrentApplicationType] = useState<"household" | "company" | "industrial">("household");
+  const [popoverOpenState, setPopoverOpenState] = useState<Record<number, boolean>>({});
 
   const form = useForm<CalculatorValues>({
     resolver: zodResolver(calculatorSchema),
@@ -97,17 +98,23 @@ export function GreenrichCalculator() {
 
   const applianceOptions = APPLIANCE_DATA[applicationType];
 
+  const handlePopoverOpenChange = (index: number, open: boolean) => {
+    setPopoverOpenState(prev => ({ ...prev, [index]: open }));
+  };
+
   const handleApplianceSelect = (name: string, index: number) => {
     form.setValue(`appliances.${index}.name`, name, { shouldValidate: true });
     const selectedAppliance = applianceOptions.find(app => app.name === name);
     if (selectedAppliance) {
       form.setValue(`appliances.${index}.wattage`, selectedAppliance.wattage, { shouldValidate: true });
     }
+    handlePopoverOpenChange(index, false);
   };
   
   const addCustomAppliance = (index: number) => {
     form.setValue(`appliances.${index}.name`, 'Custom Appliance');
     form.setValue(`appliances.${index}.wattage`, 100);
+    handlePopoverOpenChange(index, false);
   }
 
   const resetForm = () => {
@@ -194,7 +201,7 @@ export function GreenrichCalculator() {
                                 render={({ field }) => (
                                 <FormItem className="flex flex-col md:col-span-2">
                                   <FormLabel>Appliance</FormLabel>
-                                  <Popover>
+                                  <Popover open={popoverOpenState[index]} onOpenChange={(open) => handlePopoverOpenChange(index, open)}>
                                     <PopoverTrigger asChild>
                                       <FormControl>
                                         <Button
@@ -708,3 +715,4 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
     
 
     
+
