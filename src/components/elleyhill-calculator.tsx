@@ -18,15 +18,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tooltip, TooltipProvider, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
 import { Icons } from "@/components/icons";
 import { BarChart, Bar, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer, CartesianGrid } from "recharts";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+
 import { cn } from "@/lib/utils";
 
 
@@ -48,8 +47,7 @@ const getDefaultValues = (applicationType: "household" | "company" | "industrial
 
 export function ElleyhillCalculator() {
   const [currentApplicationType, setCurrentApplicationType] = useState<"household" | "company" | "industrial">("household");
-  const [popoverOpenState, setPopoverOpenState] = useState<Record<number, boolean>>({});
-
+  
   const form = useForm<CalculatorValues>({
     resolver: zodResolver(calculatorSchema),
     defaultValues: getDefaultValues(currentApplicationType),
@@ -97,23 +95,17 @@ export function ElleyhillCalculator() {
 
   const applianceOptions = APPLIANCE_DATA[applicationType];
 
-  const handlePopoverOpenChange = (index: number, open: boolean) => {
-    setPopoverOpenState(prev => ({ ...prev, [index]: open }));
-  };
-
   const handleApplianceSelect = (name: string, index: number) => {
     form.setValue(`appliances.${index}.name`, name, { shouldValidate: true });
     const selectedAppliance = applianceOptions.find(app => app.name === name);
     if (selectedAppliance) {
       form.setValue(`appliances.${index}.wattage`, selectedAppliance.wattage, { shouldValidate: true });
     }
-    handlePopoverOpenChange(index, false);
   };
   
   const addCustomAppliance = (index: number) => {
     form.setValue(`appliances.${index}.name`, 'Custom Appliance');
     form.setValue(`appliances.${index}.wattage`, 100);
-    handlePopoverOpenChange(index, false);
   }
 
   const resetForm = () => {
@@ -200,63 +192,37 @@ export function ElleyhillCalculator() {
                                 render={({ field }) => (
                                 <FormItem className="flex flex-col md:col-span-2">
                                   <FormLabel>Appliance</FormLabel>
-                                  <Popover open={popoverOpenState[index]} onOpenChange={(open) => handlePopoverOpenChange(index, open)}>
-                                    <PopoverTrigger asChild>
-                                      <FormControl>
-                                        <Button
-                                          variant="outline"
-                                          role="combobox"
-                                          className={cn(
-                                            "w-full justify-between",
-                                            !field.value && "text-muted-foreground"
-                                          )}
-                                        >
-                                          <span className="truncate">
-                                          {field.value
-                                            ? applianceOptions.find(
-                                                (app) => app.name === field.value
-                                              )?.name ?? field.value
-                                            : "Select an appliance"}
-                                          </span>
-                                          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                                        </Button>
-                                      </FormControl>
-                                    </PopoverTrigger>
-                                    <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
-                                      <Command>
-                                        <CommandList>
-                                          <CommandEmpty>No appliance found.</CommandEmpty>
-                                          <CommandGroup>
+                                  <Select
+                                    onValueChange={(value) => {
+                                        if (value === "custom") {
+                                            addCustomAppliance(index);
+                                        } else {
+                                            handleApplianceSelect(value, index);
+                                        }
+                                    }}
+                                    value={field.value}
+                                    >
+                                    <FormControl>
+                                        <SelectTrigger>
+                                            <SelectValue placeholder="Select an appliance" />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        <SelectGroup>
                                             {applianceOptions.map((app) => (
-                                              <CommandItem
-                                                value={app.name}
-                                                key={app.name}
-                                                onSelect={() => {
-                                                  handleApplianceSelect(app.name, index);
-                                                }}
-                                              >
-                                                <Check
-                                                  className={cn(
-                                                    "mr-2 h-4 w-4",
-                                                    app.name === field.value
-                                                      ? "opacity-100"
-                                                      : "opacity-0"
-                                                  )}
-                                                />
-                                                {app.name} (~{app.wattage}W)
-                                              </CommandItem>
+                                                <SelectItem key={app.name} value={app.name}>
+                                                    {app.name} (~{app.wattage}W)
+                                                </SelectItem>
                                             ))}
-                                            <CommandItem
-                                                value="Custom Appliance"
-                                                onSelect={() => addCustomAppliance(index)}>
-                                                <Plus className="mr-2 h-4 w-4"/>
-                                                Add Custom Appliance
-                                            </CommandItem>
-                                          </CommandGroup>
-                                        </CommandList>
-                                      </Command>
-                                    </PopoverContent>
-                                  </Popover>
+                                            <SelectItem value="custom">
+                                                <div className="flex items-center gap-2">
+                                                    <Plus className="h-4 w-4"/>
+                                                    <span>Add Custom Appliance</span>
+                                                </div>
+                                            </SelectItem>
+                                        </SelectGroup>
+                                    </SelectContent>
+                                  </Select>
                                   <FormMessage />
                                 </FormItem>
                                 )}
@@ -697,7 +663,3 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </>
     )
 }
-
-    
-
-    
