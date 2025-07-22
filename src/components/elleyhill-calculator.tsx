@@ -37,10 +37,10 @@ const getDefaultValues = (applicationType: "household" | "company" | "industrial
     { id: uuidv4(), name: "Television (LED)", wattage: 100, quantity: 1 },
   ],
   applicationType: applicationType,
-  systemVoltage: "24",
+  systemVoltage: "48",
   backupDuration: 4,
   peakSunlightHours: 5,
-  singlePanelWattage: 330,
+  singlePanelWattage: 545,
 });
 
 
