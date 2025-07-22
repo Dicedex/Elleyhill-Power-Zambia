@@ -24,7 +24,6 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
 import { Icons } from "@/components/icons";
-import { BarChart, Bar, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 import { cn } from "@/lib/utils";
 
@@ -511,15 +510,6 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         }
     };
     
-    const chartData = values.appliances
-        .filter(app => app.wattage > 0 && app.quantity > 0)
-        .map(app => ({
-            name: app.name,
-            wattage: app.wattage * app.quantity,
-            fill: `hsl(var(--primary))`,
-        }))
-        .sort((a,b) => b.wattage - a.wattage);
-
     return (
         <>
             <DialogHeader className="p-6 pb-4 border-b flex-shrink-0">
@@ -604,38 +594,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
                             </div>
                         </div>
                     </div>
-                     <div className="pt-6 mt-6 border-t border-gray-200">
-                        <h3 className="font-headline text-xl mb-4 text-center">Power Distribution</h3>
-                         <div className="w-full h-80">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <BarChart layout="vertical" data={chartData} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
-                                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                                    <XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                                    <YAxis 
-                                        type="category" 
-                                        dataKey="name"
-                                        stroke="hsl(var(--muted-foreground))" 
-                                        fontSize={12} 
-                                        tickLine={false} 
-                                        axisLine={false}
-                                        width={120}
-                                        tickFormatter={(value) => value.length > 15 ? `${value.substring(0, 15)}...` : value}
-                                    />
-                                    <RechartsTooltip 
-                                        cursor={{ fill: "hsl(var(--accent) / 0.3)" }}
-                                        contentStyle={{
-                                            background: "hsl(var(--background))",
-                                            border: "1px solid hsl(var(--border))",
-                                            borderRadius: "var(--radius)",
-                                        }}
-                                        labelStyle={{ color: "hsl(var(--foreground))" }}
-                                    />
-                                    <Bar dataKey="wattage" name="Wattage" unit="W" radius={[0, 4, 4, 0]} />
-                                </BarChart>
-                            </ResponsiveContainer>
-                        </div>
-                    </div>
-
+                    
                     <div className="pt-6 mt-6 border-t border-gray-200 text-center text-xs text-gray-500">
                         <h4 className="font-bold text-base text-black mb-2">Contact Elleyhill for a Quote</h4>
                         <p className="flex items-center justify-center gap-2">
