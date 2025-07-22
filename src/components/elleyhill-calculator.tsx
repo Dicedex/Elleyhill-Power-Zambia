@@ -224,7 +224,6 @@ export function ElleyhillCalculator() {
                                     </PopoverTrigger>
                                     <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
                                       <Command>
-                                        <CommandInput placeholder="Search appliance..." />
                                         <CommandList>
                                           <CommandEmpty>No appliance found.</CommandEmpty>
                                           <CommandGroup>
@@ -316,8 +315,8 @@ export function ElleyhillCalculator() {
                             <FormLabel className="flex items-center">Backup Duration (Hours)
                             <Tooltip>
                                 <TooltipTrigger asChild><Info className="h-3 w-3 ml-1" /></TooltipTrigger>
-                                <TooltipContent><p>How long you want to power your appliances <br/> when there's no other power source.</p></TooltipContent>
-                            </Tooltip>
+                                    <TooltipContent><p>How long you want to power your appliances <br/> when there's no other power source.</p></TooltipContent>
+                                </Tooltip>
                             </FormLabel>
                             <FormControl>
                                 <Input type="number" {...field} onChange={e => field.onChange(Number(e.target.value))} />
@@ -698,5 +697,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
         </>
     )
 }
+
+    
 
     
