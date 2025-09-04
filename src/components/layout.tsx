@@ -43,7 +43,7 @@ export function SiteFooter() {
           <div className="container py-12">
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div>
-                    <h4 className="font-semibold text-lg mb-4">Elleyhill</h4>
+                    <h4 className="font-semibold text-lg mb-4">Elleyhill Power Zambia</h4>
                     <p className="text-sm text-muted-foreground">
                         Powering a Brighter, Greener Future with top-tier solar solutions.
                     </p>
