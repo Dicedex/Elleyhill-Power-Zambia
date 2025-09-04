@@ -163,7 +163,7 @@ export default function Home(props: {
                 Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">Webco</a>.
               </p>
                {/* Copyright text */}
-               <p className="text-balance text-xs text-muted-foreground">© 2024 Elleyhill. All rights reserved.</p>
+               <p className="text-balance text-xs text-muted-foreground">© 2024 Elleyhill Power Zambia. All rights reserved.</p>
             </div>
             {/* Contact information section */}
             <div className="flex flex-col items-center md:items-end gap-2">
