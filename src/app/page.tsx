@@ -2,6 +2,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ElleyhillCalculator } from "@/components/elleyhill-calculator";
 import { Mail, MapPin, Phone, ArrowRight, Sun, Battery, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,14 +18,30 @@ export default function Home(props: {
       {/* Header section with sticky positioning, border, and background blur */}
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         {/* Container for header content with centered items */}
-        <div className="container flex h-16 items-center">
+        <div className="container flex h-16 items-center justify-between">
           {/* Logo and potential site title section */}
           <div className="mr-4 flex items-center gap-2">
             {/* Elleyhill Logo image */}
-            <Image src="/images/logo.png" alt="Elleyhill Logo" width={180} height={180} />
-            {/* Placeholder for a text span, currently empty */}
-            <span className="font-headline text-xl font-bold"> </span>
+            <Link href="/">
+                <Image src="/images/logo.png" alt="Elleyhill Logo" width={180} height={180} />
+            </Link>
           </div>
+            <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
+                <Link href="/products" className="text-muted-foreground transition-colors hover:text-foreground">
+                Products
+                </Link>
+                <a href="#calculator" className="text-muted-foreground transition-colors hover:text-foreground">
+                Calculator
+                </a>
+                <a href="#about" className="text-muted-foreground transition-colors hover:text-foreground">
+                About
+                </a>
+            </nav>
+            <Button asChild>
+                <a href="#contact">
+                Contact Us <ArrowRight className="ml-2" />
+                </a>
+            </Button>
         </div>
       </header>
       
@@ -48,7 +65,7 @@ export default function Home(props: {
         </section>
 
         {/* About Us Section */}
-        <section className="py-16 md:py-24 bg-background">
+        <section id="about" className="py-16 md:py-24 bg-background">
           <div className="container grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="font-headline text-3xl md:text-4xl font-bold">About Elleyhill</h2>
@@ -121,6 +138,13 @@ export default function Home(props: {
                         </CardContent>
                     </Card>
                 </div>
+                 <div className="text-center mt-12">
+                    <Button size="lg" asChild>
+                        <Link href="/products">
+                            See All Products <ArrowRight className="ml-2" />
+                        </Link>
+                    </Button>
+                </div>
             </div>
         </section>
 
@@ -145,7 +169,7 @@ export default function Home(props: {
       </main>
 
       {/* Footer section with padding, border-top, and responsive styling */}
-      <footer className="container py-6 md:px-8 md:py-0 border-t">
+      <footer id="contact" className="container py-6 md:px-8 md:py-0 border-t">
           {/* Flex container for footer content, with responsive column/row flow */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-8 py-10">
             {/* Copyright and developer information section */}
