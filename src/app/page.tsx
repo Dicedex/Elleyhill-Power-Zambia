@@ -3,7 +3,9 @@
 
 import Image from "next/image";
 import { ElleyhillCalculator } from "@/components/elleyhill-calculator";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, ArrowRight, Sun, Battery, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 
 // Define the Home component which receives search parameters
 export default function Home(props: {
@@ -11,9 +13,9 @@ export default function Home(props: {
 }) {
   return (
     // Main container div with styling for minimum height and full width
-    <div className="min-h-screen w-full flex flex-col">
+    <div className="min-h-screen w-full flex flex-col bg-background">
       {/* Header section with sticky positioning, border, and background blur */}
-      <header className="sticky top-0 z-10 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         {/* Container for header content with centered items */}
         <div className="container flex h-16 items-center">
           {/* Logo and potential site title section */}
@@ -25,22 +27,131 @@ export default function Home(props: {
           </div>
         </div>
       </header>
-      {/* Main content area with padding, margin auto for centering, and flex-grow */}
-      <main className="container mx-auto py-8 px-4 flex-grow">
-        {/* Section for the main heading and description */}
-        <section className="text-center mb-12">
-          {/* Main heading for the page */}
-          <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter">
-            Your Solar Power Journey Starts Here
-          </h1>
-          {/* Description paragraph */}
-          <p className="max-w-3xl mx-auto mt-4 text-lg text-muted-foreground">
-            Easily estimate your solar energy requirements. Add your appliances, specify your needs, and get an instant, detailed report on the ideal inverter and battery setup for you.
-          </p>
+      
+      {/* Main content area with flex-grow */}
+      <main className="flex-grow">
+        {/* Hero Section */}
+        <section className="relative h-[60vh] flex items-center justify-center text-center text-white">
+          <Image
+            src="https://picsum.photos/1600/900"
+            alt="Solar panels on a roof"
+            fill
+            style={{ objectFit: 'cover' }}
+            className="absolute inset-0 -z-10 brightness-50"
+            data-ai-hint="solar panels"
+          />
+          <div className="container px-4">
+            <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
+              Powering a Brighter, Greener Future
+            </h1>
+            <p className="max-w-3xl mx-auto mt-4 text-lg md:text-xl">
+              Elleyhill provides top-tier solar solutions, from high-efficiency panels to robust battery systems, tailored for your home and business.
+            </p>
+            <div className="mt-8">
+              <Button size="lg" onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}>
+                Estimate Your Needs <ArrowRight className="ml-2" />
+              </Button>
+            </div>
+          </div>
         </section>
-        {/* Elleyhill Calculator component */}
-        <ElleyhillCalculator />
+
+        {/* About Us Section */}
+        <section className="py-16 md:py-24 bg-secondary">
+          <div className="container grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">About Elleyhill</h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                At Elleyhill, we are dedicated to providing reliable and sustainable energy solutions. With years of experience in the solar industry, we specialize in designing and installing high-quality solar power systems for residential, commercial, and industrial clients. Our mission is to empower our communities with clean energy, reducing both electricity costs and carbon footprints.
+              </p>
+              <p className="mt-4 text-muted-foreground">
+                We believe in quality and customer satisfaction, offering personalized service to ensure your solar journey is seamless and rewarding.
+              </p>
+            </div>
+            <div className="relative h-80 rounded-lg overflow-hidden shadow-lg">
+                <Image 
+                    src="https://picsum.photos/600/400"
+                    alt="Elleyhill team"
+                    fill
+                    style={{objectFit: 'cover'}}
+                    data-ai-hint="company team"
+                />
+            </div>
+          </div>
+        </section>
+
+        {/* Featured Products Section */}
+        <section className="py-16 md:py-24">
+            <div className="container">
+                <div className="text-center mb-12">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold">Featured Products</h2>
+                    <p className="max-w-2xl mx-auto mt-4 text-lg text-muted-foreground">
+                        Explore our range of high-performance solar products designed for efficiency and durability.
+                    </p>
+                </div>
+                <div className="grid md:grid-cols-3 gap-8">
+                    <Card>
+                        <CardHeader>
+                            <div className="flex justify-center mb-4">
+                                <Sun className="h-12 w-12 text-primary" />
+                            </div>
+                            <CardTitle className="text-center">Solar Panels</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <CardDescription className="text-center">
+                                Our Tier-1 solar panels offer maximum efficiency and a 25-year performance warranty, ensuring you get the most out of every ray of sunlight.
+                            </CardDescription>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader>
+                            <div className="flex justify-center mb-4">
+                                <Battery className="h-12 w-12 text-primary" />
+                            </div>
+                            <CardTitle className="text-center">Battery Storage</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <CardDescription className="text-center">
+                                Secure your energy independence with our advanced lithium-ion battery solutions. Store excess energy for use during outages or at night.
+                            </CardDescription>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader>
+                            <div className="flex justify-center mb-4">
+                                <Zap className="h-12 w-12 text-primary" />
+                            </div>
+                            <CardTitle className="text-center">Inverters</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <CardDescription className="text-center">
+                                High-efficiency inverters that form the heart of your solar system, converting DC power from your panels into usable AC power for your home or business.
+                            </CardDescription>
+                        </CardContent>
+                    </Card>
+                </div>
+            </div>
+        </section>
+
+        {/* Calculator Section */}
+        <section id="calculator" className="py-16 md:py-24 bg-secondary">
+          <div className="container mx-auto">
+            {/* Section for the main heading and description */}
+            <div className="text-center mb-12">
+              {/* Main heading for the page */}
+              <h2 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter">
+                Your Solar Power Journey Starts Here
+              </h2>
+              {/* Description paragraph */}
+              <p className="max-w-3xl mx-auto mt-4 text-lg text-muted-foreground">
+                Easily estimate your solar energy requirements. Add your appliances, specify your needs, and get an instant, detailed report on the ideal inverter and battery setup for you.
+              </p>
+            </div>
+            {/* Elleyhill Calculator component */}
+            <ElleyhillCalculator />
+          </div>
+        </section>
       </main>
+
       {/* Footer section with padding, border-top, and responsive styling */}
       <footer className="container py-6 md:px-8 md:py-0 border-t">
           {/* Flex container for footer content, with responsive column/row flow */}
