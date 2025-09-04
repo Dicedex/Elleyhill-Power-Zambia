@@ -48,7 +48,7 @@ export default function Home(props: {
         </section>
 
         {/* About Us Section */}
-        <section className="py-16 md:py-24 bg-secondary">
+        <section className="py-16 md:py-24 bg-background">
           <div className="container grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="font-headline text-3xl md:text-4xl font-bold">About Elleyhill</h2>
@@ -72,11 +72,11 @@ export default function Home(props: {
         </section>
 
         {/* Featured Products Section */}
-        <section className="py-16 md:py-24">
+        <section className="py-16 md:py-24 bg-secondary">
             <div className="container">
                 <div className="text-center mb-12">
                     <h2 className="font-headline text-3xl md:text-4xl font-bold">Featured Products</h2>
-                    <p className="max-w-2xl mx-auto mt-4 text-lg text-muted-foreground">
+                    <p className="max-w-2xl mx-auto mt-4 text-lg text-secondary-foreground">
                         Explore our range of high-performance solar products designed for efficiency and durability.
                     </p>
                 </div>
@@ -125,7 +125,7 @@ export default function Home(props: {
         </section>
 
         {/* Calculator Section */}
-        <section id="calculator" className="py-16 md:py-24 bg-secondary">
+        <section id="calculator" className="py-16 md:py-24 bg-background">
           <div className="container mx-auto">
             {/* Section for the main heading and description */}
             <div className="text-center mb-12">
