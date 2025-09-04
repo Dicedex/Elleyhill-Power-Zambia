@@ -31,15 +31,7 @@ export default function Home(props: {
       {/* Main content area with flex-grow */}
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative h-[60vh] flex items-center justify-center text-center text-white">
-          <Image
-            src="https://picsum.photos/1600/900"
-            alt="Solar panels on a roof"
-            fill
-            style={{ objectFit: 'cover' }}
-            className="absolute inset-0 -z-10 brightness-50"
-            data-ai-hint="solar panels"
-          />
+        <section className="relative h-[60vh] flex items-center justify-center text-center bg-accent text-accent-foreground">
           <div className="container px-4">
             <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
               Powering a Brighter, Greener Future
@@ -48,7 +40,7 @@ export default function Home(props: {
               Elleyhill provides top-tier solar solutions, from high-efficiency panels to robust battery systems, tailored for your home and business.
             </p>
             <div className="mt-8">
-              <Button size="lg" onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}>
+              <Button size="lg" variant="secondary" onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}>
                 Estimate Your Needs <ArrowRight className="ml-2" />
               </Button>
             </div>
