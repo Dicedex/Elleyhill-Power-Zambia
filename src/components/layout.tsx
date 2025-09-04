@@ -1,0 +1,105 @@
+
+import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Mail, MapPin, Phone, ArrowRight } from "lucide-react";
+
+export function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 items-center justify-between">
+        <div className="mr-4 flex items-center gap-2">
+          <Link href="/">
+              <Image src="/images/logo.png" alt="Elleyhill Logo" width={180} height={180} />
+          </Link>
+        </div>
+        <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
+            <Link href="/products" className="text-muted-foreground transition-colors hover:text-foreground">
+              Products
+            </Link>
+            <Link href="/#calculator" className="text-muted-foreground transition-colors hover:text-foreground">
+              Calculator
+            </Link>
+            <Link href="/#about" className="text-muted-foreground transition-colors hover:text-foreground">
+              About
+            </Link>
+        </nav>
+        <Button asChild>
+            <a href="/#contact">
+              Contact Us <ArrowRight className="ml-2" />
+            </a>
+        </Button>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+    return (
+        <footer id="contact" className="border-t bg-background">
+          <div className="container py-12">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h4 className="font-semibold text-lg mb-4">Elleyhill</h4>
+                    <p className="text-sm text-muted-foreground">
+                        Powering a Brighter, Greener Future with top-tier solar solutions.
+                    </p>
+                    <div className="mt-4 text-center md:text-left">
+                        <p className="text-balance text-xs text-muted-foreground">© 2024 Elleyhill Power Zambia. All rights reserved.</p>
+                        <p className="text-balance text-sm leading-loose text-muted-foreground">
+                            Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">Webco</a>.
+                        </p>
+                    </div>
+                </div>
+                 <div>
+                    <h4 className="font-semibold text-lg mb-4">Quick Links</h4>
+                     <ul className="space-y-2 text-sm">
+                        <li><Link href="/#about" className="text-muted-foreground hover:text-primary">About Us</Link></li>
+                        <li><Link href="/products" className="text-muted-foreground hover:text-primary">Products</Link></li>
+                        <li><Link href="/#calculator" className="text-muted-foreground hover:text-primary">Solar Calculator</Link></li>
+                        <li><Link href="/#contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 className="font-semibold text-lg mb-4">Legal & Support</h4>
+                    <ul className="space-y-2 text-sm">
+                        <li><Link href="/terms" className="text-muted-foreground hover:text-primary">Terms & Conditions</Link></li>
+                        <li><Link href="/privacy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
+                        <li><Link href="/warranty" className="text-muted-foreground hover:text-primary">Warranty Claims</Link></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 className="font-semibold text-lg mb-4">Contact Information</h4>
+                    <address className="not-italic text-sm space-y-2">
+                        <a href="mailto:admin@elleyhill.co.za" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                            <Mail className="h-4 w-4" />
+                            <span>admin@elleyhill.co.za</span>
+                        </a>
+                        <a href="tel:+260974041745" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                            <Phone className="h-4 w-4" />
+                            <span>+260 9740 41745</span>
+                        </a>
+                         <div className="flex items-start gap-2 text-muted-foreground">
+                            <MapPin className="h-4 w-4 mt-1 flex-shrink-0" />
+                            <span>Chrislex warehouse unit 6, Roma Park Commercial (Off Zambezi Rd), Lusaka</span>
+                        </div>
+                    </address>
+                </div>
+            </div>
+          </div>
+        </footer>
+    );
+}
+
+
+export function SiteLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <div className="min-h-screen w-full flex flex-col bg-background">
+            <SiteHeader />
+            <main className="flex-grow">
+                {children}
+            </main>
+            <SiteFooter />
+        </div>
+    );
+}
