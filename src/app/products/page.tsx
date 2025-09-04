@@ -1,11 +1,25 @@
 
+"use client";
+
 import Image from "next/image";
+import { useState }from "react";
 import { PRODUCTS } from "@/data/products";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SiteLayout } from "@/components/layout";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const productCategories = ["All", ...Array.from(new Set(PRODUCTS.map((p) => p.category)))];
+
 
 export default function ProductsPage() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredProducts = selectedCategory === "All" 
+    ? PRODUCTS 
+    : PRODUCTS.filter((product) => product.category === selectedCategory);
+
   return (
     <SiteLayout>
       <div className="py-16 md:py-24">
@@ -19,8 +33,21 @@ export default function ProductsPage() {
             </p>
           </div>
 
+          <div className="flex justify-center gap-2 mb-12 flex-wrap">
+            {productCategories.map((category) => (
+              <Button
+                key={category}
+                variant={selectedCategory === category ? "default" : "outline"}
+                onClick={() => setSelectedCategory(category)}
+                className="capitalize"
+              >
+                {category}
+              </Button>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {PRODUCTS.map((product) => (
+            {filteredProducts.map((product) => (
               <Card key={product.name} className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg">
                 <div className="relative h-56 w-full">
                   <Image
