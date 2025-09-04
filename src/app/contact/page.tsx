@@ -16,7 +16,7 @@ export default function ContactPage() {
   const [message, setMessage] = useState("");
 
   const handleSendMessage = () => {
-    const mailtoLink = `mailto:admin@elleyhill.co.za?subject=${encodeURIComponent(
+    const mailtoLink = `mailto:ezzy@greenrich.co.za?subject=${encodeURIComponent(
       `[Contact Form] ${subject}`
     )}&body=${encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
