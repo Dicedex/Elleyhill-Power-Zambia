@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useState } from "react";
 import { SiteLayout } from "@/components/layout";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -7,6 +10,21 @@ import { Button } from "@/components/ui/button";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 export default function ContactPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSendMessage = () => {
+    const mailtoLink = `mailto:admin@elleyhill.co.za?subject=${encodeURIComponent(
+      `[Contact Form] ${subject}`
+    )}&body=${encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    )}`;
+    window.location.href = mailtoLink;
+  };
+
+
   return (
     <SiteLayout>
       <div className="container py-16 md:py-24">
@@ -26,15 +44,15 @@ export default function ContactPage() {
               <CardDescription>Fill out the form below and we'll get back to you as soon as possible.</CardDescription>
             </CardHeader>
             <CardContent>
-              <form className="space-y-4">
+              <div className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <Input placeholder="Your Name" />
-                  <Input type="email" placeholder="Your Email" />
+                  <Input placeholder="Your Name" value={name} onChange={(e) => setName(e.target.value)} />
+                  <Input type="email" placeholder="Your Email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
-                <Input placeholder="Subject" />
-                <Textarea placeholder="Your Message" rows={6} />
-                <Button type="submit" size="lg" className="w-full">Send Message</Button>
-              </form>
+                <Input placeholder="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} />
+                <Textarea placeholder="Your Message" rows={6} value={message} onChange={(e) => setMessage(e.target.value)} />
+                <Button onClick={handleSendMessage} size="lg" className="w-full">Send Message</Button>
+              </div>
             </CardContent>
           </Card>
 
