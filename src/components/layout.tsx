@@ -23,11 +23,14 @@ export function SiteHeader() {
             <Link href="/#about" className="text-muted-foreground transition-colors hover:text-foreground">
               About
             </Link>
+             <Link href="/contact" className="text-muted-foreground transition-colors hover:text-foreground">
+              Contact
+            </Link>
         </nav>
         <Button asChild>
-            <a href="/#contact">
+            <Link href="/contact">
               Contact Us <ArrowRight className="ml-2" />
-            </a>
+            </Link>
         </Button>
       </div>
     </header>
@@ -57,7 +60,7 @@ export function SiteFooter() {
                         <li><Link href="/#about" className="text-muted-foreground hover:text-primary">About Us</Link></li>
                         <li><Link href="/products" className="text-muted-foreground hover:text-primary">Products</Link></li>
                         <li><Link href="/#calculator" className="text-muted-foreground hover:text-primary">Solar Calculator</Link></li>
-                        <li><Link href="/#contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
+                        <li><Link href="/contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
                     </ul>
                 </div>
                  <div>
