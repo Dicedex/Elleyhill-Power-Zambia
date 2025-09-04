@@ -31,7 +31,7 @@ export default function Home(props: {
       {/* Main content area with flex-grow */}
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative h-[60vh] flex items-center justify-center text-center bg-accent text-accent-foreground">
+        <section className="relative h-[60vh] flex items-center justify-center text-center bg-primary text-primary-foreground">
           <div className="container px-4">
             <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
               Powering a Brighter, Greener Future
