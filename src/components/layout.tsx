@@ -2,7 +2,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Mail, MapPin, Phone, ArrowRight } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Mail, MapPin, Phone, ArrowRight, Menu } from "lucide-react";
 
 export function SiteHeader() {
   return (
@@ -27,11 +28,39 @@ export function SiteHeader() {
               Contact
             </Link>
         </nav>
-        <Button asChild>
-            <Link href="/contact">
-              Contact Us <ArrowRight className="ml-2" />
-            </Link>
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button asChild className="hidden md:inline-flex">
+              <Link href="/contact">
+                Contact Us <ArrowRight className="ml-2" />
+              </Link>
+          </Button>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon" className="md:hidden">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Open main menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left">
+              <div className="flex flex-col gap-6 pt-10">
+                <Link href="/" className="flex items-center gap-2">
+                  <Image src="/images/logo.png" alt="Elleyhill Logo" width={150} height={150} />
+                </Link>
+                <nav className="flex flex-col gap-4">
+                  <Link href="/products" className="font-medium text-lg">Products</Link>
+                  <Link href="/#calculator" className="font-medium text-lg">Calculator</Link>
+                  <Link href="/#about" className="font-medium text-lg">About</Link>
+                  <Link href="/contact" className="font-medium text-lg">Contact</Link>
+                </nav>
+                <Button asChild>
+                    <Link href="/contact">
+                      Contact Us <ArrowRight className="ml-2" />
+                    </Link>
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );
