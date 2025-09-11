@@ -145,7 +145,7 @@ export const PRODUCTS: Product[] = [
     aiHint: "power station"
   },
   {
-    name: "Kapa Energies 1000 (Gel Battery)",
+    name: "Kapa Engeries 1000 (Gel Battery)",
     slug: "kapa-energies-1000-gel-battery",
     category: "Portable",
     description: "An affordable 1000W portable power station with a durable Gel battery.",
