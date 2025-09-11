@@ -26,6 +26,38 @@ export const PRODUCTS: Product[] = [
     aiHint: "solar battery"
   },
   {
+    name: "Greenrich UP5000 Lithium Battery",
+    category: "Batteries",
+    description: "Reliable and efficient 5kWh lithium battery from Greenrich, perfect for residential solar systems. Price: K19,394.00",
+    features: ["4.8kWh Nominal Energy", "51.2V System", "100Ah Capacity", "Long Cycle Life"],
+    image: "/images/products/greenrich-up5000.jpg",
+    aiHint: "solar battery"
+  },
+  {
+    name: "Greenrich WM5000 Wall Mounting Lithium Battery",
+    category: "Batteries",
+    description: "A space-saving wall-mountable 5kWh lithium battery. Sleek design and powerful performance. Price: K20,606.00",
+    features: ["4.8kWh Nominal Energy", "Wall-Mount Design", "Integrated BMS", "Parallel Connection up to 16 units"],
+    image: "/images/products/greenrich-wm5000.jpg",
+    aiHint: "wall battery"
+  },
+  {
+    name: "Greenrich UP6100 Lithium Battery",
+    category: "Batteries",
+    description: "A higher capacity 6.1kWh lithium battery for more demanding energy needs. Price: K23,939.00",
+    features: ["6.1kWh Nominal Energy", "51.2V System", "120Ah Capacity", "High-Performance Cells"],
+    image: "/images/products/greenrich-up6100.jpg",
+    aiHint: "solar battery"
+  },
+  {
+    name: "SSRE EU10K 10kWh Battery",
+    category: "Batteries",
+    description: "A high-capacity 10kWh battery from SSRE, ideal for larger homes and small businesses. Price: K37,878.00",
+    features: ["10.24kWh Nominal Energy", "51.2V System", "200Ah Capacity", "Robust and reliable"],
+    image: "/images/products/ssre-eu10k.jpg",
+    aiHint: "large battery"
+  },
+  {
     name: "Hybrid Solar Inverter",
     category: "Inverters",
     description: "The heart of your solar system. A high-efficiency hybrid inverter that converts DC power from your panels into usable AC power and manages battery charging.",
