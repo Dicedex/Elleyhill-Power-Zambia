@@ -6,8 +6,14 @@ import { PRODUCTS } from "@/data/products";
 import { SiteLayout } from "@/components/layout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight, CheckCircle, Package, ShieldCheck, FileText } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 export function generateStaticParams() {
   return PRODUCTS.map((product) => ({
@@ -25,7 +31,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   return (
     <SiteLayout>
       <div className="container py-16 md:py-24">
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-12 items-start">
           <div className="relative aspect-square rounded-lg overflow-hidden border">
             <Image
               src={product.image}
@@ -41,6 +47,18 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               <Badge variant="secondary" className="mb-2">{product.category}</Badge>
               <h1 className="font-headline text-3xl md:text-4xl font-bold">{product.name}</h1>
               <p className="mt-2 text-lg text-muted-foreground">{product.description}</p>
+            </div>
+
+            <div className="p-6 bg-muted/50 rounded-lg flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Price</p>
+                <p className="text-3xl font-bold text-primary">{product.price}</p>
+              </div>
+              <Button asChild size="lg">
+                <Link href="/contact">
+                  Get a Quote <ArrowRight className="ml-2" />
+                </Link>
+              </Button>
             </div>
 
             <Card>
@@ -59,18 +77,46 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               </CardContent>
             </Card>
 
-            <div className="p-6 bg-muted/50 rounded-lg flex items-center justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground">Price</p>
-                <p className="text-3xl font-bold text-primary">{product.price}</p>
-              </div>
-              <Button asChild size="lg">
-                <Link href="/contact">
-                  Get a Quote <ArrowRight className="ml-2" />
-                </Link>
-              </Button>
-            </div>
-
+            <Accordion type="single" collapsible className="w-full">
+              {product.longDescription && (
+                <AccordionItem value="description">
+                  <AccordionTrigger>
+                    <div className="flex items-center gap-2 font-semibold">
+                      <FileText className="h-5 w-5" /> Detailed Description
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="prose prose-sm max-w-none text-muted-foreground">
+                    {product.longDescription}
+                  </AccordionContent>
+                </AccordionItem>
+              )}
+              {product.whatsInTheBox && product.whatsInTheBox.length > 0 && (
+                <AccordionItem value="in-the-box">
+                  <AccordionTrigger>
+                    <div className="flex items-center gap-2 font-semibold">
+                      <Package className="h-5 w-5" /> What's in the Box
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                     <ul className="list-disc list-inside space-y-2 text-muted-foreground">
+                        {product.whatsInTheBox.map((item, index) => <li key={index}>{item}</li>)}
+                    </ul>
+                  </AccordionContent>
+                </AccordionItem>
+              )}
+               {product.warranty && (
+                <AccordionItem value="warranty">
+                  <AccordionTrigger>
+                    <div className="flex items-center gap-2 font-semibold">
+                      <ShieldCheck className="h-5 w-5" /> Warranty Information
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    {product.warranty}
+                  </AccordionContent>
+                </AccordionItem>
+              )}
+            </Accordion>
           </div>
         </div>
       </div>

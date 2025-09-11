@@ -4,8 +4,11 @@ export type Product = {
   slug: string;
   category: "Panels" | "Batteries" | "Inverters" | "Accessories" | "Portable";
   description: string;
+  longDescription?: string;
   price: string;
   features: string[];
+  whatsInTheBox?: string[];
+  warranty?: string;
   image: string;
   aiHint: string;
 };
@@ -16,8 +19,11 @@ export const PRODUCTS: Product[] = [
     slug: "545w-solar-panels",
     category: "Panels",
     description: "High-efficiency 545W solar panels to power your system.",
+    longDescription: "These monocrystalline solar panels offer superior performance and durability. With a high power output of 545W, they are an excellent choice for residential and commercial solar projects, ensuring you get the most energy from your available roof space. The robust design is engineered to withstand harsh weather conditions.",
     price: "K 2,200.00",
-    features: ["545W High Power Output", "Monocrystalline Cells", "25-Year Performance Warranty", "Durable and Weather-Resistant"],
+    features: ["545W High Power Output", "Monocrystalline Cells", "High Module Efficiency", "Durable and Weather-Resistant"],
+    whatsInTheBox: ["1 x 545W Solar Panel", "Product Manual"],
+    warranty: "25-Year Linear Performance Warranty, 12-Year Product Warranty.",
     image: "/images/products/solar-panels.jpg",
     aiHint: "solar panels"
   },
@@ -26,8 +32,11 @@ export const PRODUCTS: Product[] = [
     slug: "greenrich-up5000-lithium-battery",
     category: "Batteries",
     description: "Reliable and efficient 5kWh lithium battery from Greenrich, perfect for residential solar systems.",
+    longDescription: "The Greenrich UP5000 is a top-tier 48V LFP battery module. It's designed for reliability and a long service life, making it a perfect match for residential energy storage systems. Its modular design allows for easy expansion.",
     price: "K 19,394.00",
-    features: ["4.8kWh Nominal Energy", "51.2V System", "100Ah Capacity", "Long Cycle Life"],
+    features: ["4.8kWh Nominal Energy", "51.2V System", "100Ah Capacity", "Long Cycle Life (6000+ cycles)", "CAN/RS485 Communication"],
+    whatsInTheBox: ["1 x Greenrich UP5000 Battery Module", "1 x Inter-battery connection cable set", "1 x User Manual"],
+    warranty: "10-Year Manufacturer's Warranty.",
     image: "/images/products/greenrich-up5000.jpg",
     aiHint: "solar battery"
   },
@@ -38,6 +47,8 @@ export const PRODUCTS: Product[] = [
     description: "A space-saving wall-mountable 5kWh lithium battery. Sleek design and powerful performance.",
     price: "K 20,606.00",
     features: ["4.8kWh Nominal Energy", "Wall-Mount Design", "Integrated BMS", "Parallel Connection up to 16 units"],
+    whatsInTheBox: ["1 x Greenrich WM5000 Battery", "1 x Wall mounting bracket", "Communication Cables", "User Manual"],
+    warranty: "10-Year Manufacturer's Warranty.",
     image: "/images/products/greenrich-wm5000.jpg",
     aiHint: "wall battery"
   },
@@ -67,7 +78,9 @@ export const PRODUCTS: Product[] = [
     category: "Inverters",
     description: "A reliable 5kW off-grid inverter from Growatt, known for its robust performance.",
     price: "K 10,600.00",
-    features: ["5kW Power Output", "48V System", "High PV input voltage", "Built-in MPPT controller"],
+    features: ["5kW Power Output", "48V System", "High PV input voltage", "Built-in MPPT controller", "Parallel capability up to 6 units"],
+    whatsInTheBox: ["1 x Growatt SPF5000 Inverter", "1 x User Manual & Installation Guide", "Wi-Fi Dongle (optional)"],
+    warranty: "5-Year Standard Manufacturer Warranty.",
     image: "/images/products/growatt-spf5000.jpg",
     aiHint: "power inverter"
   },
