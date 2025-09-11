@@ -10,20 +10,12 @@ export type Product = {
 
 export const PRODUCTS: Product[] = [
   {
-    name: "High-Efficiency Solar Panels",
+    name: "545W Solar Panels",
     category: "Panels",
-    description: "Top-tier monocrystalline solar panels that offer maximum efficiency and a 25-year performance warranty, ensuring you get the most out of every ray of sunlight.",
-    features: ["Up to 23% Efficiency", "Durable Monocrystalline Cells", "25-Year Performance Warranty", "All-Weather Resistant"],
+    description: "High-efficiency 545W solar panels to power your system. Price: K2,200.00",
+    features: ["545W High Power Output", "Monocrystalline Cells", "25-Year Performance Warranty", "Durable and Weather-Resistant"],
     image: "/images/products/solar-panels.jpg",
     aiHint: "solar panels"
-  },
-  {
-    name: "Advanced Lithium-Ion Battery",
-    category: "Batteries",
-    description: "Secure your energy independence with our advanced lithium-ion (LiFePO4) battery solutions. Store excess energy for use during power outages or at night.",
-    features: ["10kWh Capacity", "10-Year Warranty", "High Depth of Discharge (DoD)", "Scalable & Modular Design"],
-    image: "/images/products/battery.jpg",
-    aiHint: "solar battery"
   },
   {
     name: "Greenrich UP5000 Lithium Battery",
@@ -58,14 +50,6 @@ export const PRODUCTS: Product[] = [
     aiHint: "large battery"
   },
   {
-    name: "Hybrid Solar Inverter",
-    category: "Inverters",
-    description: "The heart of your solar system. A high-efficiency hybrid inverter that converts DC power from your panels into usable AC power and manages battery charging.",
-    features: ["5kW to 15kW Models", "Pure Sine Wave Output", "Built-in MPPT Controller", "Grid-tie & Off-grid Capable"],
-    image: "/images/products/inverter.jpg",
-    aiHint: "power inverter"
-  },
-   {
     name: "Growatt SPF5000 Inverter",
     category: "Inverters",
     description: "A reliable 5kW off-grid inverter from Growatt, known for its robust performance. Price: K 10,600.00",
@@ -130,27 +114,155 @@ export const PRODUCTS: Product[] = [
     aiHint: "power station"
   },
   {
-    name: "Solar Mounting Racks",
+    name: "PV Combiner Box 5kW",
     category: "Accessories",
-    description: "Durable and versatile mounting systems for all roof types. Engineered for quick installation and to withstand harsh weather conditions.",
-    features: ["Anodized Aluminum", "Corrosion Resistant", "Adjustable Tilt Angles", "Compatible with all panel sizes"],
+    description: "Essential protection for a 5kW solar array. Price: K 5,603.18",
+    features: ["Suits 5kW systems", "Overcurrent & Surge Protection", "Weatherproof Enclosure", "Easy Installation"],
+    image: "/images/products/combiner-box.jpg",
+    aiHint: "electrical box"
+  },
+  {
+    name: "PV Combiner Box 6kW",
+    category: "Accessories",
+    description: "Essential protection for a 6kW solar array. Price: K 5,603.18",
+    features: ["Suits 6kW systems", "Overcurrent & Surge Protection", "Weatherproof Enclosure", "Easy Installation"],
+    image: "/images/products/combiner-box.jpg",
+    aiHint: "electrical box"
+  },
+  {
+    name: "PV Combiner Box 8kW",
+    category: "Accessories",
+    description: "Essential protection for an 8kW solar array. Price: K 5,603.18",
+    features: ["Suits 8kW systems", "Overcurrent & Surge Protection", "Weatherproof Enclosure", "Easy Installation"],
+    image: "/images/products/combiner-box.jpg",
+    aiHint: "electrical box"
+  },
+  {
+    name: "DB Combiner Box 5kW",
+    category: "Accessories",
+    description: "Distribution board combiner box for 5kW systems. Price: K 5,759.98",
+    features: ["Suits 5kW systems", "AC/DC Protection", "Circuit Breakers Included", "Organized Wiring"],
+    image: "/images/products/db-box.jpg",
+    aiHint: "circuit breaker"
+  },
+  {
+    name: "DB Combiner Box 6kW",
+    category: "Accessories",
+    description: "Distribution board combiner box for 6kW systems. Price: K 5,759.98",
+    features: ["Suits 6kW systems", "AC/DC Protection", "Circuit Breakers Included", "Organized Wiring"],
+    image: "/images/products/db-box.jpg",
+    aiHint: "circuit breaker"
+  },
+  {
+    name: "DB Combiner Box 8kW",
+    category: "Accessories",
+    description: "Distribution board combiner box for 8kW systems. Price: K 5,759.98",
+    features: ["Suits 8kW systems", "AC/DC Protection", "Circuit Breakers Included", "Organized Wiring"],
+    image: "/images/products/db-box.jpg",
+    aiHint: "circuit breaker"
+  },
+  {
+    name: "Battery Cable with Lug",
+    category: "Accessories",
+    description: "High-quality copper cable with pre-attached lugs for secure battery connections. Price: K 1,542.39",
+    features: ["Flexible Copper Wire", "Corrosion-Resistant Lugs", "Available in various lengths", "Ensures minimal power loss"],
+    image: "/images/products/battery-cable.jpg",
+    aiHint: "copper cable"
+  },
+  {
+    name: "Disconnect Box 160A 48VDC",
+    category: "Accessories",
+    description: "Safety disconnect switch for your 48V battery system. Price: K 1,679.99",
+    features: ["160A Rating", "48V DC Compatible", "Lockable Handle", "Essential Safety Device"],
+    image: "/images/products/disconnect-box.jpg",
+    aiHint: "switch box"
+  },
+  {
+    name: "Riken Fuse 160A",
+    category: "Accessories",
+    description: "Reliable 160A fuse for protecting your solar components. Price: K 169.60",
+    features: ["160A Current Rating", "High-quality construction", "Protects against overcurrents", "Essential for system safety"],
+    image: "/images/products/fuse.jpg",
+    aiHint: "electrical fuse"
+  },
+  {
+    name: "IBR / Corrugated Mounting Structure",
+    category: "Accessories",
+    description: "Mounting structure for 4 panels on IBR, Corrugated, or Harvey tile roofs. Price: K 2,815.99",
+    features: ["For 4 Panels", "Suits metal sheet roofs", "Durable Aluminum", "Weather Resistant"],
     image: "/images/products/mounting-racks.jpg",
     aiHint: "metal rack"
   },
   {
-    name: "Solar Monitoring System",
+    name: "Tile Roof Mounting Structure",
     category: "Accessories",
-    description: "Track your energy production and consumption in real-time. Our monitoring system provides detailed analytics on your desktop or mobile device.",
-    features: ["Real-time Data", "Mobile & Web App", "Performance Alerts", "Historical Data Analysis"],
-    image: "/images/products/monitoring-system.jpg",
-    aiHint: "dashboard analytics"
+    description: "Specialized mounting structure for 4 panels on tile roofs. Price: K 4,614.38",
+    features: ["For 4 Panels", "Designed for tile roofs", "Secure and Reliable", "Prevents roof damage"],
+    image: "/images/products/tile-roof-mount.jpg",
+    aiHint: "roof mount"
   },
   {
-    name: "PV Combiner Box",
+    name: "200M Black 6mm PV Cable",
     category: "Accessories",
-    description: "An essential safety component that combines the output of multiple strings of solar panels into a single circuit, with built-in fusing and circuit protection.",
-    features: ["Overcurrent Protection", "Surge Protection", "NEMA 4X Enclosure", "Supports up to 6 strings"],
-    image: "/images/products/combiner-box.jpg",
-    aiHint: "electrical box"
+    description: "200-meter roll of black 6mm solar PV cable. Price: K 5,605.20",
+    features: ["200m Length", "6mm Gauge", "UV Resistant", "Double Insulated"],
+    image: "/images/products/pv-cable-black.jpg",
+    aiHint: "black wire"
+  },
+  {
+    name: "200M Red 6mm PV Cable",
+    category: "Accessories",
+    description: "200-meter roll of red 6mm solar PV cable. Price: K 5,605.20",
+    features: ["200m Length", "6mm Gauge", "UV Resistant", "Double Insulated"],
+    image: "/images/products/pv-cable-red.jpg",
+    aiHint: "red wire"
+  },
+  {
+    name: "1M PV Cable - Red (Per Meter)",
+    category: "Accessories",
+    description: "Red 6mm solar PV cable sold by the meter. Price: K 35.00",
+    features: ["Sold Per Meter", "6mm Gauge", "UV Resistant", "For custom lengths"],
+    image: "/images/products/pv-cable-red.jpg",
+    aiHint: "red wire"
+  },
+  {
+    name: "1M PV Cable - Black (Per Meter)",
+    category: "Accessories",
+    description: "Black 6mm solar PV cable sold by the meter. Price: K 35.00",
+    features: ["Sold Per Meter", "6mm Gauge", "UV Resistant", "For custom lengths"],
+    image: "/images/products/pv-cable-black.jpg",
+    aiHint: "black wire"
+  },
+  {
+    name: "MC4 Male & Female Connector",
+    category: "Accessories",
+    description: "Standard MC4 connectors for secure, weatherproof PV cable connections. Price: K 35.20",
+    features: ["Male & Female Pair", "IP67 Waterproof", "Easy to install", "Universal compatibility"],
+    image: "/images/products/mc4-connector.jpg",
+    aiHint: "electrical connector"
+  },
+  {
+    name: "Eclipse Wall Mount Steel Bracket",
+    category: "Accessories",
+    description: "Sturdy steel wall mounting bracket for batteries or inverters. Price: K 480.00",
+    features: ["Heavy-duty Steel", "Wall Mountable", "Saves floor space", "Durable powder coating"],
+    image: "/images/products/wall-bracket.jpg",
+    aiHint: "metal bracket"
+  },
+  {
+    name: "SSRE Battery to Battery Cable",
+    category: "Accessories",
+    description: "Short cable for safely connecting SSRE batteries in parallel. Price: K 2,398.39",
+    features: ["For Battery Interconnection", "Proper Gauge", "Pre-crimped Lugs", "Ensures safe connection"],
+    image: "/images/products/battery-interconnect.jpg",
+    aiHint: "short cable"
+  },
+  {
+    name: "SSRE Cable Kit with lugs",
+    category: "Accessories",
+    description: "Complete cable kit for connecting your SSRE battery bank to an inverter. Price: K 3,013.20",
+    features: ["Complete Kit", "Inverter to Battery", "Includes Lugs", "Simplifies Installation"],
+    image: "/images/products/cable-kit.jpg",
+    aiHint: "cable kit"
   }
 ];
