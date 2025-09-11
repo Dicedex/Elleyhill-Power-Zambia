@@ -36,7 +36,7 @@ export const PRODUCTS: Product[] = [
   {
     name: "Greenrich WM5000 Wall Mounting Lithium Battery",
     category: "Batteries",
-    description: "A space-saving wall-mountable 5kWh lithium battery. Sleek design and powerful performance. Price: K20,606.00",
+    description: "A space-saving wall-mountable 5kWh lithium battery. Sleek design and powerful performance. Price: K 20,606.00",
     features: ["4.8kWh Nominal Energy", "Wall-Mount Design", "Integrated BMS", "Parallel Connection up to 16 units"],
     image: "/images/products/greenrich-wm5000.jpg",
     aiHint: "wall battery"
@@ -44,7 +44,7 @@ export const PRODUCTS: Product[] = [
   {
     name: "Greenrich UP6100 Lithium Battery",
     category: "Batteries",
-    description: "A higher capacity 6.1kWh lithium battery for more demanding energy needs. Price: K23,939.00",
+    description: "A higher capacity 6.1kWh lithium battery for more demanding energy needs. Price: K 23,939.00",
     features: ["6.1kWh Nominal Energy", "51.2V System", "120Ah Capacity", "High-Performance Cells"],
     image: "/images/products/greenrich-up6100.jpg",
     aiHint: "solar battery"
@@ -52,7 +52,7 @@ export const PRODUCTS: Product[] = [
   {
     name: "SSRE EU10K 10kWh Battery",
     category: "Batteries",
-    description: "A high-capacity 10kWh battery from SSRE, ideal for larger homes and small businesses. Price: K37,878.00",
+    description: "A high-capacity 10kWh battery from SSRE, ideal for larger homes and small businesses. Price: K 37,878.00",
     features: ["10.24kWh Nominal Energy", "51.2V System", "200Ah Capacity", "Robust and reliable"],
     image: "/images/products/ssre-eu10k.jpg",
     aiHint: "large battery"
@@ -64,6 +64,30 @@ export const PRODUCTS: Product[] = [
     features: ["5kW to 15kW Models", "Pure Sine Wave Output", "Built-in MPPT Controller", "Grid-tie & Off-grid Capable"],
     image: "/images/products/inverter.jpg",
     aiHint: "power inverter"
+  },
+   {
+    name: "Growatt SPF5000 Inverter",
+    category: "Inverters",
+    description: "A reliable 5kW off-grid inverter from Growatt, known for its robust performance. Price: K 10,600.00",
+    features: ["5kW Power Output", "48V System", "High PV input voltage", "Built-in MPPT controller"],
+    image: "/images/products/growatt-spf5000.jpg",
+    aiHint: "power inverter"
+  },
+  {
+    name: "Greenrich Hybrid Inverter 6kW",
+    category: "Inverters",
+    description: "A powerful 6kW hybrid inverter from Greenrich, perfect for residential and small commercial use. Price: K 26,000.00",
+    features: ["6kW Hybrid Inverter", "48V System", "Pure Sine Wave", "Parallel capability"],
+    image: "/images/products/greenrich-hybrid-6kw.jpg",
+    aiHint: "hybrid inverter"
+  },
+  {
+    name: "Greenrich Hybrid Inverter 8kW",
+    category: "Inverters",
+    description: "An 8kW hybrid inverter from Greenrich, offering high performance for larger systems. Price: K 39,500.00",
+    features: ["8kW Hybrid Inverter", "48V System", "Advanced MPPT tracking", "Grid-tie with backup"],
+    image: "/images/products/greenrich-hybrid-8kw.jpg",
+    aiHint: "large inverter"
   },
   {
     name: "Solar Mounting Racks",
@@ -88,5 +112,5 @@ export const PRODUCTS: Product[] = [
     features: ["Overcurrent Protection", "Surge Protection", "NEMA 4X Enclosure", "Supports up to 6 strings"],
     image: "/images/products/combiner-box.jpg",
     aiHint: "electrical box"
-  },
+  }
 ];
