@@ -3,7 +3,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState }from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { PRODUCTS } from "@/data/products";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -16,7 +17,14 @@ const productCategories = ["All", ...Array.from(new Set(PRODUCTS.map((p) => p.ca
 
 
 export default function ProductsPage() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get('category');
+  
+  const [selectedCategory, setSelectedCategory] = useState(categoryParam || "All");
+
+  useEffect(() => {
+    setSelectedCategory(categoryParam || "All");
+  }, [categoryParam]);
 
   const filteredProducts = selectedCategory === "All" 
     ? PRODUCTS 

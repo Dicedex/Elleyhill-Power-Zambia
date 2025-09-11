@@ -3,7 +3,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Mail, MapPin, Phone, ArrowRight, Menu } from "lucide-react";
+import { Mail, MapPin, Phone, ArrowRight, Menu, ChevronDown } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+import { PRODUCTS } from "@/data/products";
+
+const productCategories = [...Array.from(new Set(PRODUCTS.map((p) => p.category)))];
 
 export function SiteHeader() {
   return (
@@ -15,9 +30,21 @@ export function SiteHeader() {
           </Link>
         </div>
         <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
-            <Link href="/products" className="text-muted-foreground transition-colors hover:text-foreground">
-              Products
-            </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground focus:outline-none">
+                Products <ChevronDown className="h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem asChild>
+                    <Link href="/products">All Products</Link>
+                </DropdownMenuItem>
+                {productCategories.map((category) => (
+                  <DropdownMenuItem key={category} asChild>
+                    <Link href={`/products?category=${category}`}>{category}</Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Link href="/#calculator" className="text-muted-foreground transition-colors hover:text-foreground">
               Calculator
             </Link>
@@ -47,7 +74,19 @@ export function SiteHeader() {
                   <Image src="/images/logo.png" alt="Elleyhill Logo" width={150} height={150} />
                 </Link>
                 <nav className="flex flex-col gap-4">
-                  <Link href="/products" className="font-medium text-lg">Products</Link>
+                  <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="products" className="border-b-0">
+                      <AccordionTrigger className="font-medium text-lg py-2 hover:no-underline">Products</AccordionTrigger>
+                      <AccordionContent className="pl-4">
+                        <div className="flex flex-col gap-2 pt-2">
+                           <Link href="/products" className="text-muted-foreground">All Products</Link>
+                          {productCategories.map((category) => (
+                            <Link key={category} href={`/products?category=${category}`} className="text-muted-foreground">{category}</Link>
+                          ))}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
                   <Link href="/#calculator" className="font-medium text-lg">Calculator</Link>
                   <Link href="/#about" className="font-medium text-lg">About</Link>
                   <Link href="/contact" className="font-medium text-lg">Contact</Link>
