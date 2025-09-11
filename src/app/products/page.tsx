@@ -53,8 +53,9 @@ export default function ProductsPage() {
                   <Image
                     src={product.image}
                     alt={product.name}
-                    fill
-                    style={{ objectFit: 'cover' }}
+                    width={600}
+                    height={400}
+                    className="object-cover w-full h-full"
                     data-ai-hint={product.aiHint}
                   />
                 </div>
