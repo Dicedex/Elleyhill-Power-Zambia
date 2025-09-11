@@ -2,13 +2,15 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState }from "react";
 import { PRODUCTS } from "@/data/products";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SiteLayout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ArrowRight } from "lucide-react";
 
 const productCategories = ["All", ...Array.from(new Set(PRODUCTS.map((p) => p.category)))];
 
@@ -58,12 +60,12 @@ export default function ProductsPage() {
                     className="object-cover w-full h-full"
                     data-ai-hint={product.aiHint}
                   />
+                   <div className="absolute top-2 right-2">
+                     <Badge variant="secondary">{product.category}</Badge>
+                   </div>
                 </div>
                 <CardHeader>
-                  <div className="flex justify-between items-start">
                     <CardTitle>{product.name}</CardTitle>
-                    <Badge variant="secondary">{product.category}</Badge>
-                  </div>
                 </CardHeader>
                 <CardContent className="flex-grow flex flex-col">
                   <CardDescription className="flex-grow">{product.description}</CardDescription>
@@ -76,6 +78,17 @@ export default function ProductsPage() {
                     </ul>
                   </div>
                 </CardContent>
+                <CardFooter className="flex flex-col items-start gap-4 bg-muted/50 p-4 mt-auto">
+                    <div>
+                        <p className="text-sm text-muted-foreground">Price</p>
+                        <p className="text-2xl font-bold text-primary">{product.price}</p>
+                    </div>
+                    <Button asChild className="w-full">
+                        <Link href="/contact">
+                            Get a Quote <ArrowRight className="ml-2"/>
+                        </Link>
+                    </Button>
+                </CardFooter>
               </Card>
             ))}
           </div>
