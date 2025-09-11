@@ -30,6 +30,9 @@ export function SiteHeader() {
           </Link>
         </div>
         <nav className="hidden md:flex items-center gap-4 text-sm font-medium">
+            <Link href="/" className="text-muted-foreground transition-colors hover:text-foreground">
+              Home
+            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground focus:outline-none">
                 Products <ChevronDown className="h-4 w-4" />
@@ -74,6 +77,7 @@ export function SiteHeader() {
                   <Image src="/images/logo.png" alt="Elleyhill Logo" width={150} height={150} />
                 </Link>
                 <nav className="flex flex-col gap-4">
+                  <Link href="/" className="font-medium text-lg">Home</Link>
                   <Accordion type="single" collapsible className="w-full">
                     <AccordionItem value="products" className="border-b-0">
                       <AccordionTrigger className="font-medium text-lg py-2 hover:no-underline">Products</AccordionTrigger>
