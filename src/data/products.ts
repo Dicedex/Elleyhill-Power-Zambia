@@ -1,7 +1,7 @@
 
 export type Product = {
   name: string;
-  category: "Panels" | "Batteries" | "Inverters" | "Accessories";
+  category: "Panels" | "Batteries" | "Inverters" | "Accessories" | "Portable";
   description: string;
   features: string[];
   image: string;
@@ -88,6 +88,46 @@ export const PRODUCTS: Product[] = [
     features: ["8kW Hybrid Inverter", "48V System", "Advanced MPPT tracking", "Grid-tie with backup"],
     image: "/images/products/greenrich-hybrid-8kw.jpg",
     aiHint: "large inverter"
+  },
+  {
+    name: "KAPA Energie Q300 Portable Power Station",
+    category: "Portable",
+    description: "Compact and lightweight power station for camping, and emergencies. Price: K 4,303.43",
+    features: ["300W Output", "Multiple Charging Ports", "Solar Charging Ready", "Easy to carry"],
+    image: "/images/products/kapa-q300.jpg",
+    aiHint: "portable power"
+  },
+  {
+    name: "KAPA Energie Q600 Portable Power Station",
+    category: "Portable",
+    description: "A versatile and powerful portable power station for all your outdoor adventures. Price: K 7,620.66",
+    features: ["600W Output", "AC/DC/USB Ports", "LCD Display", "Fast Recharging"],
+    image: "/images/products/kapa-q600.jpg",
+    aiHint: "portable power"
+  },
+  {
+    name: "KAPA Energie Q2400 Portable Power Station",
+    category: "Portable",
+    description: "High-capacity power station to run demanding appliances and tools off-grid. Price: K 26,896.44",
+    features: ["2400W High Power Output", "Large Battery Capacity", "UPS Functionality", "Pure Sine Wave"],
+    image: "/images/products/kapa-q2400.jpg",
+    aiHint: "large powerstation"
+  },
+  {
+    name: "Kapa Energie-Li 1000",
+    category: "Portable",
+    description: "A reliable lithium-based portable power solution with a built-in inverter. Price: K 15,689.59",
+    features: ["1000W Inverter", "Lithium Battery", "Compact Design", "Solar Compatible"],
+    image: "/images/products/kapa-li-1000.jpg",
+    aiHint: "power station"
+  },
+  {
+    name: "Kapa Energies 1000 (Gel Battery)",
+    category: "Portable",
+    description: "An affordable 1000W portable power station with a durable Gel battery. Price: K 10,086.16",
+    features: ["1000W Inverter", "Deep Cycle Gel Battery", "Multiple Outputs", "Cost-Effective"],
+    image: "/images/products/kapa-gel-1000.jpg",
+    aiHint: "power station"
   },
   {
     name: "Solar Mounting Racks",
