@@ -1,6 +1,7 @@
 
 export type Product = {
   name: string;
+  slug: string;
   category: "Panels" | "Batteries" | "Inverters" | "Accessories" | "Portable";
   description: string;
   price: string;
@@ -12,6 +13,7 @@ export type Product = {
 export const PRODUCTS: Product[] = [
   {
     name: "545W Solar Panels",
+    slug: "545w-solar-panels",
     category: "Panels",
     description: "High-efficiency 545W solar panels to power your system.",
     price: "K 2,200.00",
@@ -21,6 +23,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Greenrich UP5000 Lithium Battery",
+    slug: "greenrich-up5000-lithium-battery",
     category: "Batteries",
     description: "Reliable and efficient 5kWh lithium battery from Greenrich, perfect for residential solar systems.",
     price: "K 19,394.00",
@@ -30,6 +33,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Greenrich WM5000 Wall Mounting Lithium Battery",
+    slug: "greenrich-wm5000-wall-mounting-lithium-battery",
     category: "Batteries",
     description: "A space-saving wall-mountable 5kWh lithium battery. Sleek design and powerful performance.",
     price: "K 20,606.00",
@@ -39,6 +43,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Greenrich UP6100 Lithium Battery",
+    slug: "greenrich-up6100-lithium-battery",
     category: "Batteries",
     description: "A higher capacity 6.1kWh lithium battery for more demanding energy needs.",
     price: "K 23,939.00",
@@ -48,6 +53,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "SSRE EU10K 10kWh Battery",
+    slug: "ssre-eu10k-10kwh-battery",
     category: "Batteries",
     description: "A high-capacity 10kWh battery from SSRE, ideal for larger homes and small businesses.",
     price: "K 37,878.00",
@@ -57,6 +63,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Growatt SPF5000 Inverter",
+    slug: "growatt-spf5000-inverter",
     category: "Inverters",
     description: "A reliable 5kW off-grid inverter from Growatt, known for its robust performance.",
     price: "K 10,600.00",
@@ -66,6 +73,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Greenrich Hybrid Inverter 6kW",
+    slug: "greenrich-hybrid-inverter-6kw",
     category: "Inverters",
     description: "A powerful 6kW hybrid inverter from Greenrich, perfect for residential and small commercial use.",
     price: "K 26,000.00",
@@ -75,6 +83,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Greenrich Hybrid Inverter 8kW",
+    slug: "greenrich-hybrid-inverter-8kw",
     category: "Inverters",
     description: "An 8kW hybrid inverter from Greenrich, offering high performance for larger systems.",
     price: "K 39,500.00",
@@ -84,6 +93,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "KAPA Energie Q300 Portable Power Station",
+    slug: "kapa-energie-q300-portable-power-station",
     category: "Portable",
     description: "Compact and lightweight power station for camping, and emergencies.",
     price: "K 4,303.43",
@@ -93,6 +103,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "KAPA Energie Q600 Portable Power Station",
+    slug: "kapa-energie-q600-portable-power-station",
     category: "Portable",
     description: "A versatile and powerful portable power station for all your outdoor adventures.",
     price: "K 7,620.66",
@@ -102,6 +113,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "KAPA Energie Q2400 Portable Power Station",
+    slug: "kapa-energie-q2400-portable-power-station",
     category: "Portable",
     description: "High-capacity power station to run demanding appliances and tools off-grid.",
     price: "K 26,896.44",
@@ -111,6 +123,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Kapa Energie-Li 1000",
+    slug: "kapa-energie-li-1000",
     category: "Portable",
     description: "A reliable lithium-based portable power solution with a built-in inverter.",
     price: "K 15,689.59",
@@ -120,6 +133,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Kapa Energies 1000 (Gel Battery)",
+    slug: "kapa-energies-1000-gel-battery",
     category: "Portable",
     description: "An affordable 1000W portable power station with a durable Gel battery.",
     price: "K 10,086.16",
@@ -129,6 +143,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "PV Combiner Box 5kW",
+    slug: "pv-combiner-box-5kw",
     category: "Accessories",
     description: "Essential protection for a 5kW solar array.",
     price: "K 5,603.18",
@@ -138,6 +153,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "PV Combiner Box 6kW",
+    slug: "pv-combiner-box-6kw",
     category: "Accessories",
     description: "Essential protection for a 6kW solar array.",
     price: "K 5,603.18",
@@ -146,9 +162,10 @@ export const PRODUCTS: Product[] = [
     aiHint: "electrical box"
   },
   {
-    name: "PV Combiner Box 8kW",
+    name: "PC Combiner box 8kw",
+    slug: "pc-combiner-box-8kw",
     category: "Accessories",
-    description: "Essential protection for an 8kW solar array.",
+    description: "Essential protection for an 8kW solar array. Note: Typo from user, assuming 'PC' is 'PV'.",
     price: "K 5,603.18",
     features: ["Suits 8kW systems", "Overcurrent & Surge Protection", "Weatherproof Enclosure", "Easy Installation"],
     image: "/images/products/combiner-box.jpg",
@@ -156,6 +173,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "DB Combiner Box 5kW",
+    slug: "db-combiner-box-5kw",
     category: "Accessories",
     description: "Distribution board combiner box for 5kW systems.",
     price: "K 5,759.98",
@@ -165,6 +183,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "DB Combiner Box 6kW",
+    slug: "db-combiner-box-6kw",
     category: "Accessories",
     description: "Distribution board combiner box for 6kW systems.",
     price: "K 5,759.98",
@@ -173,7 +192,8 @@ export const PRODUCTS: Product[] = [
     aiHint: "circuit breaker"
   },
   {
-    name: "DB Combiner Box 8kW",
+    name: "DB Combiner Box 8KW",
+    slug: "db-combiner-box-8kw",
     category: "Accessories",
     description: "Distribution board combiner box for 8kW systems.",
     price: "K 5,759.98",
@@ -183,6 +203,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Battery Cable with Lug",
+    slug: "battery-cable-with-lug",
     category: "Accessories",
     description: "High-quality copper cable with pre-attached lugs for secure battery connections.",
     price: "K 1,542.39",
@@ -192,6 +213,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Disconnect Box 160A 48VDC",
+    slug: "disconnect-box-160a-48vdc",
     category: "Accessories",
     description: "Safety disconnect switch for your 48V battery system.",
     price: "K 1,679.99",
@@ -201,6 +223,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Riken Fuse 160A",
+    slug: "riken-fuse-160a",
     category: "Accessories",
     description: "Reliable 160A fuse for protecting your solar components.",
     price: "K 169.60",
@@ -209,7 +232,8 @@ export const PRODUCTS: Product[] = [
     aiHint: "electrical fuse"
   },
   {
-    name: "IBR / Corrugated Mounting Structure",
+    name: "IBR / CORR / HARVEY - 4P - MOUNTING STRUCTURE",
+    slug: "ibr-corr-harvey-4p-mounting-structure",
     category: "Accessories",
     description: "Mounting structure for 4 panels on IBR, Corrugated, or Harvey tile roofs.",
     price: "K 2,815.99",
@@ -218,7 +242,8 @@ export const PRODUCTS: Product[] = [
     aiHint: "metal rack"
   },
   {
-    name: "Tile Roof Mounting Structure",
+    name: "TILE - 4P - MOUNTING STRUCTURE",
+    slug: "tile-4p-mounting-structure",
     category: "Accessories",
     description: "Specialized mounting structure for 4 panels on tile roofs.",
     price: "K 4,614.38",
@@ -227,7 +252,8 @@ export const PRODUCTS: Product[] = [
     aiHint: "roof mount"
   },
   {
-    name: "200M Black 6mm PV Cable",
+    name: "200M-BLACK - 6mm PV Cable",
+    slug: "200m-black-6mm-pv-cable",
     category: "Accessories",
     description: "200-meter roll of black 6mm solar PV cable.",
     price: "K 5,605.20",
@@ -236,7 +262,8 @@ export const PRODUCTS: Product[] = [
     aiHint: "black wire"
   },
   {
-    name: "200M Red 6mm PV Cable",
+    name: "200M RED - 6mm PV Cable",
+    slug: "200m-red-6mm-pv-cable",
     category: "Accessories",
     description: "200-meter roll of red 6mm solar PV cable.",
     price: "K 5,605.20",
@@ -245,7 +272,8 @@ export const PRODUCTS: Product[] = [
     aiHint: "red wire"
   },
   {
-    name: "1M PV Cable - Red (Per Meter)",
+    name: "1M-PV Cable-RED Per Meter",
+    slug: "1m-pv-cable-red-per-meter",
     category: "Accessories",
     description: "Red 6mm solar PV cable sold by the meter.",
     price: "K 35.00",
@@ -254,7 +282,8 @@ export const PRODUCTS: Product[] = [
     aiHint: "red wire"
   },
   {
-    name: "1M PV Cable - Black (Per Meter)",
+    name: "1M- PV Cable-Black Per Meter",
+    slug: "1m-pv-cable-black-per-meter",
     category: "Accessories",
     description: "Black 6mm solar PV cable sold by the meter.",
     price: "K 35.00",
@@ -264,6 +293,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "MC4 Male & Female Connector",
+    slug: "mc4-male-female-connector",
     category: "Accessories",
     description: "Standard MC4 connectors for secure, weatherproof PV cable connections.",
     price: "K 35.20",
@@ -273,6 +303,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     name: "Eclipse Wall Mount Steel Bracket",
+    slug: "eclipse-wall-mount-steel-bracket",
     category: "Accessories",
     description: "Sturdy steel wall mounting bracket for batteries or inverters.",
     price: "K 480.00",
@@ -280,17 +311,19 @@ export const PRODUCTS: Product[] = [
     image: "/images/products/wall-bracket.jpg",
     aiHint: "metal bracket"
   },
-  {
-    name: "SSRE Battery to Battery Cable",
+{
+    name: "SSRE Cable - Battery to Battery",
+    slug: "ssre-cable-battery-to-battery",
     category: "Accessories",
     description: "Short cable for safely connecting SSRE batteries in parallel.",
     price: "K 2,398.39",
     features: ["For Battery Interconnection", "Proper Gauge", "Pre-crimped Lugs", "Ensures safe connection"],
     image: "/images/products/battery-interconnect.jpg",
     aiHint: "short cable"
-  },
-  {
+},
+{
     name: "SSRE Cable Kit with lugs",
+    slug: "ssre-cable-kit-with-lugs",
     category: "Accessories",
     description: "Complete cable kit for connecting your SSRE battery bank to an inverter.",
     price: "K 3,013.20",

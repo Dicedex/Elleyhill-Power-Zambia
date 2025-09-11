@@ -50,46 +50,38 @@ export default function ProductsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProducts.map((product) => (
-              <Card key={product.name} className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg">
-                <div className="relative h-56 w-full">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    width={600}
-                    height={400}
-                    className="object-cover w-full h-full"
-                    data-ai-hint={product.aiHint}
-                  />
-                   <div className="absolute top-2 right-2">
-                     <Badge variant="secondary">{product.category}</Badge>
-                   </div>
-                </div>
-                <CardHeader>
-                    <CardTitle>{product.name}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col">
-                  <CardDescription className="flex-grow">{product.description}</CardDescription>
-                  <div className="mt-4">
-                    <h4 className="font-semibold mb-2 text-sm">Key Features:</h4>
-                    <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                      {product.features.map((feature, i) => (
-                        <li key={i}>{feature}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </CardContent>
-                <CardFooter className="flex flex-col items-start gap-4 bg-muted/50 p-4 mt-auto">
-                    <div>
-                        <p className="text-sm text-muted-foreground">Price</p>
-                        <p className="text-2xl font-bold text-primary">{product.price}</p>
+              <Link key={product.slug} href={`/products/${product.slug}`} className="group flex">
+                <Card className="flex flex-col w-full overflow-hidden transition-all duration-300 group-hover:shadow-lg">
+                  <div className="relative h-56 w-full">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={600}
+                      height={400}
+                      className="object-cover w-full h-full"
+                      data-ai-hint={product.aiHint}
+                    />
+                    <div className="absolute top-2 right-2">
+                      <Badge variant="secondary">{product.category}</Badge>
                     </div>
-                    <Button asChild className="w-full">
-                        <Link href="/contact">
-                            Get a Quote <ArrowRight className="ml-2"/>
-                        </Link>
-                    </Button>
-                </CardFooter>
-              </Card>
+                  </div>
+                  <CardHeader>
+                      <CardTitle>{product.name}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow flex flex-col">
+                    <CardDescription className="flex-grow">{product.description}</CardDescription>
+                  </CardContent>
+                  <CardFooter className="flex items-center justify-between bg-muted/50 p-4 mt-auto">
+                      <div>
+                          <p className="text-sm text-muted-foreground">Price</p>
+                          <p className="text-2xl font-bold text-primary">{product.price}</p>
+                      </div>
+                      <Button variant="ghost" className="text-primary group-hover:translate-x-1 transition-transform">
+                          View Details <ArrowRight className="ml-2"/>
+                      </Button>
+                  </CardFooter>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>
