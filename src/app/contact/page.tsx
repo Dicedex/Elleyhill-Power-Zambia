@@ -12,15 +12,20 @@ import { Mail, MapPin, Phone } from "lucide-react";
 export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
 
   const handleSendMessage = () => {
+    let body = `Name: ${name}\nEmail: ${email}`;
+    if (phone) {
+      body += `\nPhone: ${phone}`;
+    }
+    body += `\n\nMessage:\n${message}`;
+    
     const mailtoLink = `mailto:ezzy@greenrich.co.za?subject=${encodeURIComponent(
       `[Contact Form] ${subject}`
-    )}&body=${encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-    )}`;
+    )}&body=${encodeURIComponent(body)}`;
     window.location.href = mailtoLink;
   };
 
@@ -49,6 +54,7 @@ export default function ContactPage() {
                   <Input placeholder="Your Name" value={name} onChange={(e) => setName(e.target.value)} />
                   <Input type="email" placeholder="Your Email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
+                 <Input type="tel" placeholder="Phone Number (Optional)" value={phone} onChange={(e) => setPhone(e.target.value)} />
                 <Input placeholder="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} />
                 <Textarea placeholder="Your Message" rows={6} value={message} onChange={(e) => setMessage(e.target.value)} />
                 <Button onClick={handleSendMessage} size="lg" className="w-full">Send Message</Button>

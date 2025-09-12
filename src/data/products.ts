@@ -24,7 +24,7 @@ export const PRODUCTS: Product[] = [
     features: ["545W High Power Output", "Monocrystalline Cells", "High Module Efficiency", "Durable and Weather-Resistant"],
     whatsInTheBox: ["1 x 545W Solar Panel", "Product Manual"],
     warranty: "25-Year Linear Performance Warranty, 12-Year Product Warranty.",
-    image: "/images/products/solar-panels.jpg",
+    image: "/images/products/panels.png",
     aiHint: "solar panels"
   },
   {
@@ -37,7 +37,7 @@ export const PRODUCTS: Product[] = [
     features: ["4.8kWh Nominal Energy", "51.2V System", "100Ah Capacity", "Long Cycle Life (6000+ cycles)", "CAN/RS485 Communication"],
     whatsInTheBox: ["1 x Greenrich UP5000 Battery Module", "1 x Inter-battery connection cable set", "1 x User Manual"],
     warranty: "10-Year Manufacturer's Warranty.",
-    image: "/images/products/greenrich-up5000.jpg",
+    image: "/images/products/UP5000.png",
     aiHint: "solar battery"
   },
   {
@@ -49,7 +49,7 @@ export const PRODUCTS: Product[] = [
     features: ["4.8kWh Nominal Energy", "Wall-Mount Design", "Integrated BMS", "Parallel Connection up to 16 units"],
     whatsInTheBox: ["1 x Greenrich WM5000 Battery", "1 x Wall mounting bracket", "Communication Cables", "User Manual"],
     warranty: "10-Year Manufacturer's Warranty.",
-    image: "/images/products/greenrich-wm5000.jpg",
+    image: "/images/products/Battery.png",
     aiHint: "wall battery"
   },
   {
@@ -59,7 +59,7 @@ export const PRODUCTS: Product[] = [
     description: "A higher capacity 6.1kWh lithium battery for more demanding energy needs.",
     price: "K 23,939.00",
     features: ["6.1kWh Nominal Energy", "51.2V System", "120Ah Capacity", "High-Performance Cells"],
-    image: "/images/products/greenrich-up6100.jpg",
+    image: "/images/products/UP6100.png",
     aiHint: "solar battery"
   },
   {
@@ -69,7 +69,7 @@ export const PRODUCTS: Product[] = [
     description: "A high-capacity 10kWh battery from SSRE, ideal for larger homes and small businesses.",
     price: "K 37,878.00",
     features: ["10.24kWh Nominal Energy", "51.2V System", "200Ah Capacity", "Robust and reliable"],
-    image: "/images/products/ssre-eu10k.jpg",
+    image: "/images/products/10k.png",
     aiHint: "large battery"
   },
   {
@@ -81,7 +81,7 @@ export const PRODUCTS: Product[] = [
     features: ["5kW Power Output", "48V System", "High PV input voltage", "Built-in MPPT controller", "Parallel capability up to 6 units"],
     whatsInTheBox: ["1 x Growatt SPF5000 Inverter", "1 x User Manual & Installation Guide", "Wi-Fi Dongle (optional)"],
     warranty: "5-Year Standard Manufacturer Warranty.",
-    image: "/images/products/growatt-spf5000.jpg",
+    image: "/images/products/growatt.png",
     aiHint: "power inverter"
   },
   {
@@ -91,7 +91,7 @@ export const PRODUCTS: Product[] = [
     description: "A powerful 6kW hybrid inverter from Greenrich, perfect for residential and small commercial use.",
     price: "K 26,000.00",
     features: ["6kW Hybrid Inverter", "48V System", "Pure Sine Wave", "Parallel capability"],
-    image: "/images/products/greenrich-hybrid-6kw.jpg",
+    image: "/images/products/Greenrich inverter.jpg",
     aiHint: "hybrid inverter"
   },
   {
@@ -101,7 +101,7 @@ export const PRODUCTS: Product[] = [
     description: "An 8kW hybrid inverter from Greenrich, offering high performance for larger systems.",
     price: "K 39,500.00",
     features: ["8kW Hybrid Inverter", "48V System", "Advanced MPPT tracking", "Grid-tie with backup"],
-    image: "/images/products/greenrich-hybrid-8kw.jpg",
+    image: "/images/products/Greenrich inverter.jpg",
     aiHint: "large inverter"
   },
   {
@@ -111,7 +111,7 @@ export const PRODUCTS: Product[] = [
     description: "Compact and lightweight power station for camping, and emergencies.",
     price: "K 4,303.43",
     features: ["300W Output", "Multiple Charging Ports", "Solar Charging Ready", "Easy to carry"],
-    image: "/images/products/kapa-q300.jpg",
+    image: "/images/products/Q300.png",
     aiHint: "portable power"
   },
   {
@@ -121,7 +121,7 @@ export const PRODUCTS: Product[] = [
     description: "A versatile and powerful portable power station for all your outdoor adventures.",
     price: "K 7,620.66",
     features: ["600W Output", "AC/DC/USB Ports", "LCD Display", "Fast Recharging"],
-    image: "/images/products/kapa-q600.jpg",
+    image: "/images/products/Q600.png",
     aiHint: "portable power"
   },
   {
@@ -131,7 +131,7 @@ export const PRODUCTS: Product[] = [
     description: "High-capacity power station to run demanding appliances and tools off-grid.",
     price: "K 26,896.44",
     features: ["2400W High Power Output", "Large Battery Capacity", "UPS Functionality", "Pure Sine Wave"],
-    image: "/images/products/kapa-q2400.jpg",
+    image: "/images/products/Q2400.png",
     aiHint: "large powerstation"
   },
   {
@@ -141,7 +141,7 @@ export const PRODUCTS: Product[] = [
     description: "A reliable lithium-based portable power solution with a built-in inverter.",
     price: "K 15,689.59",
     features: ["1000W Inverter", "Lithium Battery", "Compact Design", "Solar Compatible"],
-    image: "/images/products/kapa-li-1000.jpg",
+    image: "/images/products/Kapa+Li.png",
     aiHint: "power station"
   },
   {
@@ -151,7 +151,7 @@ export const PRODUCTS: Product[] = [
     description: "An affordable 1000W portable power station with a durable Gel battery.",
     price: "K 10,086.16",
     features: ["1000W Inverter", "Deep Cycle Gel Battery", "Multiple Outputs", "Cost-Effective"],
-    image: "/images/products/kapa-gel-1000.jpg",
+    image: "/images/products/gel.jpg",
     aiHint: "power station"
   },
   {
@@ -161,7 +161,7 @@ export const PRODUCTS: Product[] = [
     description: "Essential protection for a 5kW solar array.",
     price: "K 5,603.18",
     features: ["Suits 5kW systems", "Overcurrent & Surge Protection", "Weatherproof Enclosure", "Easy Installation"],
-    image: "/images/products/combiner-box.jpg",
+    image: "/images/products/pv.jpg",
     aiHint: "electrical box"
   },
   {
@@ -171,17 +171,17 @@ export const PRODUCTS: Product[] = [
     description: "Essential protection for a 6kW solar array.",
     price: "K 5,603.18",
     features: ["Suits 6kW systems", "Overcurrent & Surge Protection", "Weatherproof Enclosure", "Easy Installation"],
-    image: "/images/products/combiner-box.jpg",
+    image: "/images/products/pv.jpg",
     aiHint: "electrical box"
   },
   {
-    name: "PC Combiner box 8kw",
-    slug: "pc-combiner-box-8kw",
+    name: "PV Combiner box 8kw",
+    slug: "pv-combiner-box-8kw",
     category: "Accessories",
     description: "Essential protection for an 8kW solar array. Note: Typo from user, assuming 'PC' is 'PV'.",
     price: "K 5,603.18",
     features: ["Suits 8kW systems", "Overcurrent & Surge Protection", "Weatherproof Enclosure", "Easy Installation"],
-    image: "/images/products/combiner-box.jpg",
+    image: "/images/products/pv.jpg",
     aiHint: "electrical box"
   },
   {
@@ -191,7 +191,7 @@ export const PRODUCTS: Product[] = [
     description: "Distribution board combiner box for 5kW systems.",
     price: "K 5,759.98",
     features: ["Suits 5kW systems", "AC/DC Protection", "Circuit Breakers Included", "Organized Wiring"],
-    image: "/images/products/db-box.jpg",
+    image: "/images/products/combiner-box1.jpeg",
     aiHint: "circuit breaker"
   },
   {
@@ -201,7 +201,7 @@ export const PRODUCTS: Product[] = [
     description: "Distribution board combiner box for 6kW systems.",
     price: "K 5,759.98",
     features: ["Suits 6kW systems", "AC/DC Protection", "Circuit Breakers Included", "Organized Wiring"],
-    image: "/images/products/db-box.jpg",
+    image: "/images/products/combiner-box1.jpeg",
     aiHint: "circuit breaker"
   },
   {
@@ -211,7 +211,7 @@ export const PRODUCTS: Product[] = [
     description: "Distribution board combiner box for 8kW systems.",
     price: "K 5,759.98",
     features: ["Suits 8kW systems", "AC/DC Protection", "Circuit Breakers Included", "Organized Wiring"],
-    image: "/images/products/db-box.jpg",
+    image: "/images/products/combiner-box1.jpeg",
     aiHint: "circuit breaker"
   },
   {
@@ -221,7 +221,7 @@ export const PRODUCTS: Product[] = [
     description: "High-quality copper cable with pre-attached lugs for secure battery connections.",
     price: "K 1,542.39",
     features: ["Flexible Copper Wire", "Corrosion-Resistant Lugs", "Available in various lengths", "Ensures minimal power loss"],
-    image: "/images/products/battery-cable.jpg",
+    image: "/images/products/bat with lugs.png",
     aiHint: "copper cable"
   },
   {
@@ -231,7 +231,7 @@ export const PRODUCTS: Product[] = [
     description: "Safety disconnect switch for your 48V battery system.",
     price: "K 1,679.99",
     features: ["160A Rating", "48V DC Compatible", "Lockable Handle", "Essential Safety Device"],
-    image: "/images/products/disconnect-box.jpg",
+    image: "/images/products/disconnector box.png",
     aiHint: "switch box"
   },
   {
@@ -241,7 +241,7 @@ export const PRODUCTS: Product[] = [
     description: "Reliable 160A fuse for protecting your solar components.",
     price: "K 169.60",
     features: ["160A Current Rating", "High-quality construction", "Protects against overcurrents", "Essential for system safety"],
-    image: "/images/products/fuse.jpg",
+    image: "/images/products/fuse.png",
     aiHint: "electrical fuse"
   },
   {
@@ -251,7 +251,7 @@ export const PRODUCTS: Product[] = [
     description: "Mounting structure for 4 panels on IBR, Corrugated, or Harvey tile roofs.",
     price: "K 2,815.99",
     features: ["For 4 Panels", "Suits metal sheet roofs", "Durable Aluminum", "Weather Resistant"],
-    image: "/images/products/mounting-racks.jpg",
+    image: "/images/products/ibr.jpg",
     aiHint: "metal rack"
   },
   {
@@ -271,7 +271,7 @@ export const PRODUCTS: Product[] = [
     description: "200-meter roll of black 6mm solar PV cable.",
     price: "K 5,605.20",
     features: ["200m Length", "6mm Gauge", "UV Resistant", "Double Insulated"],
-    image: "/images/products/pv-cable-black.jpg",
+    image: "/images/products/pv black.jpeg",
     aiHint: "black wire"
   },
   {
@@ -281,7 +281,7 @@ export const PRODUCTS: Product[] = [
     description: "200-meter roll of red 6mm solar PV cable.",
     price: "K 5,605.20",
     features: ["200m Length", "6mm Gauge", "UV Resistant", "Double Insulated"],
-    image: "/images/products/pv-cable-red.jpg",
+    image: "/images/products/pv red.jpg",
     aiHint: "red wire"
   },
   {
@@ -291,7 +291,7 @@ export const PRODUCTS: Product[] = [
     description: "Red 6mm solar PV cable sold by the meter.",
     price: "K 35.00",
     features: ["Sold Per Meter", "6mm Gauge", "UV Resistant", "For custom lengths"],
-    image: "/images/products/pv-cable-red.jpg",
+    image: "/images/products/1m red.jpeg",
     aiHint: "red wire"
   },
   {
@@ -301,7 +301,7 @@ export const PRODUCTS: Product[] = [
     description: "Black 6mm solar PV cable sold by the meter.",
     price: "K 35.00",
     features: ["Sold Per Meter", "6mm Gauge", "UV Resistant", "For custom lengths"],
-    image: "/images/products/pv-cable-black.jpg",
+    image: "/images/products/1m black.png",
     aiHint: "black wire"
   },
   {
@@ -311,7 +311,7 @@ export const PRODUCTS: Product[] = [
     description: "Standard MC4 connectors for secure, weatherproof PV cable connections.",
     price: "K 35.20",
     features: ["Male & Female Pair", "IP67 Waterproof", "Easy to install", "Universal compatibility"],
-    image: "/images/products/mc4-connector.jpg",
+    image: "/images/products/mc4-set.jpg",
     aiHint: "electrical connector"
   },
   {
@@ -321,7 +321,7 @@ export const PRODUCTS: Product[] = [
     description: "Sturdy steel wall mounting bracket for batteries or inverters.",
     price: "K 480.00",
     features: ["Heavy-duty Steel", "Wall Mountable", "Saves floor space", "Durable powder coating"],
-    image: "/images/products/wall-bracket.jpg",
+    image: "/images/products/brackets.jpg",
     aiHint: "metal bracket"
   },
 {
@@ -331,7 +331,7 @@ export const PRODUCTS: Product[] = [
     description: "Short cable for safely connecting SSRE batteries in parallel.",
     price: "K 2,398.39",
     features: ["For Battery Interconnection", "Proper Gauge", "Pre-crimped Lugs", "Ensures safe connection"],
-    image: "/images/products/battery-interconnect.jpg",
+    image: "/images/products/ssre bat.jpeg",
     aiHint: "short cable"
 },
 {
@@ -341,7 +341,7 @@ export const PRODUCTS: Product[] = [
     description: "Complete cable kit for connecting your SSRE battery bank to an inverter.",
     price: "K 3,013.20",
     features: ["Complete Kit", "Inverter to Battery", "Includes Lugs", "Simplifies Installation"],
-    image: "/images/products/cable-kit.jpg",
+    image: "/images/products/ssre kit.jpeg",
     aiHint: "cable kit"
   }
 ];
