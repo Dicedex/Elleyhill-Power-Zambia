@@ -43,7 +43,7 @@ export default function ContactPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form action="https://formsubmit.co/ezzy@greenrich.co.za" method="POST" className="space-y-4">
+              <form action="https://formsubmit.co/7b330c3d5b665b1fb37af057d9f2ffa8" method="POST" className="space-y-4">
                 {/* Formsubmit.co hidden fields */}
                 <input type="hidden" name="_subject" value="New submission from Elleyhill Website!" />
                 <input type="hidden" name="_captcha" value="false" />
