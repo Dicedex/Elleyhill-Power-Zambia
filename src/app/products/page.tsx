@@ -66,7 +66,7 @@ export default function ProductsPage() {
                       alt={product.name}
                       width={600}
                       height={400}
-                      className="object-cover w-full h-full"
+                      className="object-contain w-full h-full"
                       data-ai-hint={product.aiHint}
                     />
                     <div className="absolute top-2 right-2">

@@ -37,7 +37,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               src={product.image}
               alt={product.name}
               fill
-              className="object-cover"
+              className="object-contain"
               data-ai-hint={product.aiHint}
             />
           </div>

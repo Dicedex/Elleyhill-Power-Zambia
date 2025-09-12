@@ -44,7 +44,7 @@ export default function Home() {
             </div>
             <div className="relative h-80 rounded-lg overflow-hidden shadow-lg">
                 <Image 
-                    src="https://picsum.photos/600/400"
+                    src="/images/home.jpg"
                     alt="Elleyhill team"
                     fill
                     style={{objectFit: 'cover'}}
