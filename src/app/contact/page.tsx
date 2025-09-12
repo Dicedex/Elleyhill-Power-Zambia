@@ -48,6 +48,7 @@ export default function ContactPage() {
                 <input type="hidden" name="_subject" value="New submission from Elleyhill Website!" />
                 <input type="hidden" name="_captcha" value="false" />
                 <input type="hidden" name="_next" value="/contact/success" />
+                <input type="text" name="_honey" style={{display: 'none'}} />
                 
                 <div className="grid sm:grid-cols-2 gap-4">
                   {/* Name */}
