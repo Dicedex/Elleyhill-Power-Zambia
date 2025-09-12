@@ -1,6 +1,6 @@
+
 "use client";
 
-import { useForm } from "@formspree/react";
 import { SiteLayout } from "@/components/layout";
 import {
   Card,
@@ -16,25 +16,6 @@ import { Mail, MapPin, Phone, User, MessageSquare, CheckCircle } from "lucide-re
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function ContactPage() {
-  // IMPORTANT: Replace with your Formspree endpoint
-  const [state, handleSubmit] = useForm("YOUR_FORM_ID");
-
-  if (state.succeeded) {
-    return (
-      <SiteLayout>
-        <div className="container py-16 md:py-24 flex items-center justify-center">
-            <Alert className="max-w-xl border-green-500">
-                <CheckCircle className="h-5 w-5 text-green-500"/>
-                <AlertTitle className="font-headline text-xl">Thank you for your message!</AlertTitle>
-                <AlertDescription>
-                    We've received your submission and will get back to you as soon as possible.
-                </AlertDescription>
-            </Alert>
-        </div>
-      </SiteLayout>
-    );
-  }
-
   return (
     <SiteLayout>
       <div className="container py-16 md:py-24">
@@ -62,7 +43,11 @@ export default function ContactPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form action="https://formsubmit.co/ezzy@greenrich.co.za" method="POST" className="space-y-4">
+                {/* Formsubmit.co hidden fields */}
+                <input type="hidden" name="_subject" value="New submission from Elleyhill Website!" />
+                <input type="hidden" name="_captcha" value="false" />
+                
                 <div className="grid sm:grid-cols-2 gap-4">
                   {/* Name */}
                   <div className="relative">
@@ -129,9 +114,8 @@ export default function ContactPage() {
                   type="submit"
                   size="lg"
                   className="w-full"
-                  disabled={state.submitting}
                 >
-                  {state.submitting ? "Sending..." : "Send Message"}
+                  Send Message
                 </Button>
               </form>
             </CardContent>
