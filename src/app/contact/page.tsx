@@ -46,9 +46,10 @@ export default function ContactPage() {
               <form action="https://formsubmit.co/7b330c3d5b665b1fb37af057d9f2ffa8" method="POST" className="space-y-4">
                 {/* Formsubmit.co hidden fields */}
                 <input type="hidden" name="_subject" value="New submission from Elleyhill Website!" />
-                <input type="hidden" name="_captcha" value="false" />
                 <input type="hidden" name="_next" value="/contact/success" />
                 <input type="text" name="_honey" style={{display: 'none'}} />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_blacklist" value="spam, free, win, viagra, crypto, loan" />
                 
                 <div className="grid sm:grid-cols-2 gap-4">
                   {/* Name */}
