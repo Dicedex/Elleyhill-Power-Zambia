@@ -49,12 +49,12 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               <p className="mt-2 text-lg text-muted-foreground">{product.description}</p>
             </div>
 
-            <div className="p-6 bg-muted/50 rounded-lg flex items-center justify-between">
+            <div className="p-6 bg-muted/50 rounded-lg flex flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-4">
               <div>
                 <p className="text-sm text-muted-foreground">Price</p>
-                <p className="text-3xl font-bold text-primary">{product.price}</p>
+                <p className="text-2xl md:text-3xl font-bold text-primary">{product.price}</p>
               </div>
-              <Button asChild size="lg">
+              <Button asChild size="lg" className="w-full sm:w-auto">
                 <Link href="/contact">
                   Get a Quote <ArrowRight className="ml-2" />
                 </Link>

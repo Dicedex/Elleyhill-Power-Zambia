@@ -71,7 +71,7 @@ function ProductsContent() {
               <CardFooter className="flex items-center justify-between bg-muted/50 p-4 mt-auto">
                   <div>
                       <p className="text-sm text-muted-foreground">Price</p>
-                      <p className="text-2xl font-bold text-primary">{product.price}</p>
+                      <p className="text-xl md:text-2xl font-bold text-primary">{product.price}</p>
                   </div>
                   <Button variant="ghost" className="text-primary group-hover:translate-x-1 transition-transform">
                       View Details <ArrowRight className="ml-2"/>
