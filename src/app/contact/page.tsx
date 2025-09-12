@@ -49,7 +49,8 @@ export default function ContactPage() {
                 <input type="hidden" name="_next" value="/contact/success" />
                 <input type="text" name="_honey" style={{display: 'none'}} />
                 <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_blacklist" value="spam, free, win, viagra, crypto, loan" />
+                <input type="hidden" name="_blacklist" value="viagra, cialis, porn, sex, adult, dating, casino, gambling, bitcoin, crypto, loan, credit card, payday, free money, work from home, make money fast, click here, buy now, cheap, seo services" />
+
                 
                 <div className="grid sm:grid-cols-2 gap-4">
                   {/* Name */}
