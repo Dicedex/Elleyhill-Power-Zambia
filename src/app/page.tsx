@@ -8,26 +8,82 @@ import { Mail, MapPin, Phone, ArrowRight, Sun, Battery, Zap } from "lucide-react
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { SiteLayout } from "@/components/layout";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import Autoplay from "embla-carousel-autoplay"
 
 
 export default function Home() {
+  const carouselItems = [
+    {
+      image: "/images/home-2.jpg",
+      headline: "Powering a Brighter, Greener Future",
+      subheadline: "Top-tier solar solutions for your home and business.",
+      aiHint: "solar panels roof"
+    },
+    {
+      image: "/images/home-3.jpg",
+      headline: "Energy Independence is Here",
+      subheadline: "Store excess power with our advanced battery systems.",
+      aiHint: "modern house"
+    },
+    {
+      image: "/images/home-4.jpg",
+      headline: "Built for Zambian Conditions",
+      subheadline: "Durable and reliable products you can count on.",
+      aiHint: "solar installation"
+    },
+  ];
   return (
     <SiteLayout>
         {/* Hero Section */}
-        <section className="relative h-[60vh] flex items-center justify-center text-center bg-primary text-primary-foreground">
-          <div className="container px-4">
-            <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
-              Powering a Brighter, Greener Future
-            </h1>
-            <p className="max-w-3xl mx-auto mt-4 text-lg md:text-xl">
-              Elleyhill provides top-tier solar solutions, from high-efficiency panels to robust battery systems, tailored for your home and business.
-            </p>
-            <div className="mt-8">
-              <Button size="lg" variant="secondary" onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}>
-                Estimate Your Needs <ArrowRight className="ml-2" />
-              </Button>
-            </div>
-          </div>
+        <section className="relative">
+          <Carousel
+            opts={{ loop: true }}
+            plugins={[
+              Autoplay({
+                delay: 5000,
+              }),
+            ]}
+          >
+            <CarouselContent>
+              {carouselItems.map((item, index) => (
+                <CarouselItem key={index}>
+                  <div className="relative h-[70vh] w-full">
+                    <Image
+                      src={item.image}
+                      alt={item.headline}
+                      fill
+                      className="object-cover brightness-50"
+                      data-ai-hint={item.aiHint}
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center text-center text-white">
+                      <div className="container px-4">
+                        <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
+                          {item.headline}
+                        </h1>
+                        <p className="max-w-3xl mx-auto mt-4 text-lg md:text-xl">
+                          {item.subheadline}
+                        </p>
+                        <div className="mt-8">
+                          <Button size="lg" variant="secondary" onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}>
+                            Estimate Your Needs <ArrowRight className="ml-2" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
+            <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
+          </Carousel>
         </section>
 
         {/* About Us Section */}
