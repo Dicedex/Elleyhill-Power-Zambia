@@ -38,6 +38,12 @@ export default function Home() {
       subheadline: "Durable and reliable products you can count on.",
       aiHint: "solar installation"
     },
+    {
+      image: "/images/home-5.jpg",
+      headline: "Maximize Your Investment",
+      subheadline: "Keep your panels performing at their best with our professional cleaning service.",
+      aiHint: "solar panel cleaning"
+    },
   ];
   return (
     <SiteLayout>
