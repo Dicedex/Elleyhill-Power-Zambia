@@ -76,9 +76,16 @@ export default function Home() {
                         <p className="max-w-3xl mx-auto mt-4 text-lg md:text-xl">
                           {item.subheadline}
                         </p>
-                        <div className="mt-8">
-                          <Button size="lg" variant="secondary" onClick={() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' })}>
-                            Estimate Your Needs <ArrowRight className="ml-2" />
+                        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                          <Button size="lg" variant="secondary" asChild>
+                            <Link href="/#about">
+                              About Us
+                            </Link>
+                          </Button>
+                          <Button size="lg" variant="outline" asChild className="border-white bg-transparent text-white hover:bg-white hover:text-black">
+                            <Link href="/contact">
+                              Contact Us
+                            </Link>
                           </Button>
                         </div>
                       </div>
