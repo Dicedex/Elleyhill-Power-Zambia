@@ -44,6 +44,12 @@ export default function Home() {
       subheadline: "Keep your panels performing at their best with our professional cleaning service.",
       aiHint: "solar panel cleaning"
     },
+    {
+      image: "/images/home-6.jpg",
+      headline: "Power On-The-Go with Kapa Energie",
+      subheadline: "Reliable portable power stations for any adventure or emergency.",
+      aiHint: "portable power station"
+    },
   ];
   return (
     <SiteLayout>
@@ -82,7 +88,7 @@ export default function Home() {
                               About Us
                             </Link>
                           </Button>
-                          <Button size="lg" variant="outline" asChild className="border-white bg-transparent text-white hover:bg-white hover:text-black">
+                          <Button size="lg" variant="ghost" asChild className="border border-white bg-transparent text-white hover:bg-white hover:text-black">
                             <Link href="/contact">
                               Contact Us
                             </Link>
