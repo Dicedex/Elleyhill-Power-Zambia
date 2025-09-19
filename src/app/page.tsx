@@ -21,19 +21,25 @@ import Autoplay from "embla-carousel-autoplay"
 export default function Home() {
   const carouselItems = [
     {
-      image: "/images/home-2.jpg",
+      image: "/images/banner/2.png",
       headline: "Powering a Brighter, Greener Future",
       subheadline: "Top-tier solar solutions for your home and business.",
       aiHint: "solar panels roof"
     },
     {
-      image: "/images/home-3.jpg",
+      image: "/images/products/panels.png",
+      headline: "High-Efficiency 545W Haitai Solar Panels",
+      subheadline: "Maximize your energy generation with top-of-the-line Haitai solar panels.",
+      aiHint: "solar panels"
+    },
+    {
+      image: "/images/home-3.png",
       headline: "Reliable Power with Greenrich Batteries",
       subheadline: "Store excess power with advanced and dependable Greenrich battery systems.",
       aiHint: "solar battery"
     },
     {
-      image: "/images/products/Greenrich inverter.jpg",
+      image: "/images/banner/inverter.png",
       headline: "Efficient Power with Greenrich Inverters",
       subheadline: "Convert solar energy into usable power with our high-performance Greenrich inverters.",
       aiHint: "power inverter"
