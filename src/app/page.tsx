@@ -33,10 +33,10 @@ export default function Home() {
       aiHint: "solar battery"
     },
     {
-      image: "/images/home-4.jpg",
-      headline: "Built for Zambian Conditions",
-      subheadline: "Durable and reliable products you can count on.",
-      aiHint: "solar installation"
+      image: "/images/products/Greenrich inverter.jpg",
+      headline: "Efficient Power with Greenrich Inverters",
+      subheadline: "Convert solar energy into usable power with our high-performance Greenrich inverters.",
+      aiHint: "power inverter"
     },
     {
       image: "/images/home-5.jpg",
