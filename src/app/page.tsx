@@ -27,7 +27,7 @@ export default function Home() {
       aiHint: "solar panels roof"
     },
     {
-      image: "/images/products/panels.png",
+      image: "/images/ba/1.png",
       headline: "High-Efficiency 545W Haitai Solar Panels",
       subheadline: "Maximize your energy generation with top-of-the-line Haitai solar panels.",
       aiHint: "solar panels"
