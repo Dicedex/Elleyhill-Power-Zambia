@@ -17,6 +17,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { PRODUCTS } from "@/data/products";
+import { ThemeToggle } from "./theme-toggle";
 
 const productCategories = [...Array.from(new Set(PRODUCTS.map((p) => p.category)))];
 
@@ -119,11 +120,14 @@ export function SiteFooter() {
                     <p className="text-sm text-muted-foreground">
                         Powering a Brighter, Greener Future with top-tier solar solutions.
                     </p>
-                    <div className="mt-4 text-center md:text-left">
+                    <div className="mt-4 space-y-2">
+                      <ThemeToggle />
+                      <div className="text-center md:text-left">
                         <p className="text-balance text-xs text-muted-foreground">© 2024 Elleyhill Power Zambia. All rights reserved.</p>
-                        <p className="text-balance text-sm leading-loose text-muted-foreground">
-                            Developed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">Webco</a>.
-                        </p>
+                          <p className="text-balance text-sm leading-loose text-muted-foreground">
+                              Designed by <a href="https://webco-2003.web.app" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">Webco</a>.
+                          </p>
+                      </div>
                     </div>
                 </div>
                  <div>
