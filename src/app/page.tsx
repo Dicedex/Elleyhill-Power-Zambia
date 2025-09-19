@@ -28,9 +28,9 @@ export default function Home() {
     },
     {
       image: "/images/home-3.jpg",
-      headline: "Energy Independence is Here",
-      subheadline: "Store excess power with our advanced battery systems.",
-      aiHint: "modern house"
+      headline: "Reliable Power with Greenrich Batteries",
+      subheadline: "Store excess power with advanced and dependable Greenrich battery systems.",
+      aiHint: "solar battery"
     },
     {
       image: "/images/home-4.jpg",
