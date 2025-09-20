@@ -17,8 +17,8 @@ const spaceGrotesk = Space_Grotesk({
 
 // Metadata for the page
 export const metadata: Metadata = {
-  title: 'Elleyhill Calculator',
-  description: 'Calculate your solar power needs with Elleyhill',
+  title: 'Elleyhill Power Zambia',
+  description: 'Your solar power needs with Elleyhill',
   icons: {
     icon: '/favicon.png',
   },
