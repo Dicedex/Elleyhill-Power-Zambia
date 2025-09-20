@@ -21,13 +21,13 @@ import Autoplay from "embla-carousel-autoplay"
 export default function Home() {
   const carouselItems = [
     {
-      image: "/images/banner/2.png",
+      image: "/images/banner/.png",
       headline: "Powering a Brighter, Greener Future",
       subheadline: "Top-tier solar solutions for your home and business.",
       aiHint: "solar panels roof"
     },
     {
-      image: "/images/ba/1.png",
+      image: "/images/banner/1.png",
       headline: "High-Efficiency 545W Haitai Solar Panels",
       subheadline: "Maximize your energy generation with top-of-the-line Haitai solar panels.",
       aiHint: "solar panels"
@@ -45,13 +45,13 @@ export default function Home() {
       aiHint: "power inverter"
     },
     {
-      image: "/images/home-5.jpg",
+      image: "/images/banner/3.png",
       headline: "Maximize Your Investment",
       subheadline: "Keep your panels performing at their best with our professional cleaning service.",
       aiHint: "solar panel cleaning"
     },
     {
-      image: "/images/home-6.jpg",
+      image: "/images/banner/4.png",
       headline: "Power On-The-Go with Kapa Energie",
       subheadline: "Reliable portable power stations for any adventure or emergency.",
       aiHint: "portable power station"
@@ -77,7 +77,7 @@ export default function Home() {
                       src={item.image}
                       alt={item.headline}
                       fill
-                      className="object-cover brightness-50"
+                      className="object-cover brightness-60"
                       data-ai-hint={item.aiHint}
                     />
                     <div className="absolute inset-0 flex items-center justify-center text-center text-white">
@@ -94,7 +94,7 @@ export default function Home() {
                               About Us
                             </Link>
                           </Button>
-                          <Button size="lg" variant="ghost" asChild className="border border-white bg-transparent text-white hover:bg-white hover:text-black">
+                          <Button size="lg" asChild>
                             <Link href="/contact">
                               Contact Us
                             </Link>
