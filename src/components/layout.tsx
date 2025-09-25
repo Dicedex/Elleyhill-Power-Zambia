@@ -50,6 +50,9 @@ export function SiteHeader() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
+            <Link href="/services" className="text-muted-foreground transition-colors hover:text-foreground">
+              Services
+            </Link>
             <Link href="/#calculator" className="text-muted-foreground transition-colors hover:text-foreground">
               Calculator
             </Link>
@@ -93,6 +96,7 @@ export function SiteHeader() {
                       </AccordionContent>
                     </AccordionItem>
                   </Accordion>
+                  <Link href="/services" className="font-medium text-lg">Services</Link>
                   <Link href="/#calculator" className="font-medium text-lg">Calculator</Link>
                   <Link href="/#about" className="font-medium text-lg">About</Link>
                   <Link href="/contact" className="font-medium text-lg">Contact</Link>
@@ -150,6 +154,7 @@ export function SiteFooter() {
                      <ul className="space-y-2 text-sm">
                         <li><Link href="/#about" className="text-muted-foreground hover:text-primary">About Us</Link></li>
                         <li><Link href="/products" className="text-muted-foreground hover:text-primary">Products</Link></li>
+                        <li><Link href="/services" className="text-muted-foreground hover:text-primary">Services</Link></li>
                         <li><Link href="/#calculator" className="text-muted-foreground hover:text-primary">Solar Calculator</Link></li>
                         <li><Link href="/contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
                     </ul>
