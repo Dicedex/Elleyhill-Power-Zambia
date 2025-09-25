@@ -21,7 +21,7 @@ import Autoplay from "embla-carousel-autoplay"
 export default function Home() {
   const carouselItems = [
     {
-      image: "/images/banner/2.png",
+      image: "/images/banner/7.png",
       headline: "Powering a Brighter, Greener Future",
       subheadline: "Top-tier solar solutions for your home and business.",
       aiHint: "solar panels roof"
@@ -33,13 +33,13 @@ export default function Home() {
       aiHint: "solar panels"
     },
     {
-      image: "/images/home-3.png",
+      image: "/images/banner/6.png",
       headline: "Reliable Power with Greenrich Batteries",
       subheadline: "Store excess power with advanced and dependable Greenrich battery systems.",
       aiHint: "solar battery"
     },
     {
-      image: "/images/banner/inverter.png",
+      image: "/images/banner/5.png",
       headline: "Efficient Power with Greenrich Inverters",
       subheadline: "Convert solar energy into usable power with our high-performance Greenrich inverters.",
       aiHint: "power inverter"

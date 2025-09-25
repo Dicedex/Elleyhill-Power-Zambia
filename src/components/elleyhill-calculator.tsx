@@ -184,12 +184,12 @@ export function ElleyhillCalculator() {
                           transition={{ duration: 0.3 }}
                           className="flex items-start gap-2 p-3 bg-background rounded-lg border"
                         >
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-grow">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-grow">
                              <FormField
                                 control={form.control}
                                 name={`appliances.${index}.name`}
                                 render={({ field }) => (
-                                <FormItem className="flex flex-col md:col-span-2">
+                                <FormItem className="flex flex-col sm:col-span-2">
                                   <FormLabel>Appliance</FormLabel>
                                   <Select
                                     onValueChange={(value) => {
@@ -271,7 +271,7 @@ export function ElleyhillCalculator() {
                   <CardTitle className="font-headline text-2xl flex items-center gap-2"><Zap className="text-primary"/>System Configuration</CardTitle>
                   <CardDescription>Tell us about your power needs and system preferences.</CardDescription>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                    <FormField
                         control={form.control}
                         name="backupDuration"
@@ -449,7 +449,7 @@ export function ElleyhillCalculator() {
                         </Button>
                          <Dialog open={summaryDialogOpen} onOpenChange={setSummaryDialogOpen}>
                             <DialogTrigger asChild>
-                                <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
                                 <FileDown className="mr-2 h-4 w-4" /> View Summary
                                 </Button>
                             </DialogTrigger>
@@ -615,7 +615,7 @@ const SummaryReport = ({ values, results, onClose }: { values: CalculatorValues,
             </div>
             <div className="flex-shrink-0 flex justify-end gap-2 p-6 border-t bg-background">
                  <Button variant="outline" onClick={onClose}>Close</Button>
-                <Button onClick={handleDownloadPdf} disabled={isGenerating} className="bg-accent text-accent-foreground hover:bg-accent/90">
+                <Button onClick={handleDownloadPdf} disabled={isGenerating} className="bg-primary text-primary-foreground hover:bg-primary/90">
                     {isGenerating ? (<><Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> Generating...</>) : (<><FileDown className="mr-2 h-4 w-4" /> Save as PDF</>)}
                 </Button>
             </div>

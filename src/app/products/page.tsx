@@ -45,7 +45,7 @@ function ProductsContent() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredProducts.map((product) => (
           <Link key={product.slug} href={`/products/${product.slug}`} className="group flex">
             <Card className="flex flex-col w-full overflow-hidden transition-all duration-300 group-hover:shadow-lg">
@@ -93,7 +93,7 @@ function ProductsLoading() {
           <Skeleton key={category} className="h-10 w-24 rounded-md" />
         ))}
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {[...Array(6)].map((_, i) => (
           <Card key={i} className="flex flex-col w-full overflow-hidden">
             <Skeleton className="h-56 w-full" />

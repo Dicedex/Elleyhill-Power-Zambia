@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -59,7 +60,7 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 gap-y-16">
+        <div className="grid lg:grid-cols-2 gap-12 gap-y-16">
           {/* Contact Form */}
           <Card>
             <CardHeader>
