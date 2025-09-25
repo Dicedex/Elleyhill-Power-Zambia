@@ -1,3 +1,4 @@
+
 import { z } from "zod";
 
 // Schema for a single appliance
@@ -32,4 +33,5 @@ export type CalculationResults = {
     systemVoltage: number;
     solarArraySizeKW: number;
     numberOfPanels: number;
+    depthOfDischarge: number;
 }
