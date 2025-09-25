@@ -1,32 +1,11 @@
 
 import { SiteLayout } from "@/components/layout";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Wrench, Sun, Wind, ShieldCheck, Leaf } from "lucide-react";
+import { Wrench, Sun, ShieldCheck, Leaf, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { SERVICES } from "@/data/services";
 
-const services = [
-  {
-    icon: <Wrench className="h-10 w-10 text-primary" />,
-    title: "Solar Panel Installation",
-    description: "Expert installation of high-efficiency solar panel systems for residential, commercial, and industrial clients. We handle everything from design to commissioning."
-  },
-  {
-    icon: <Sun className="h-10 w-10 text-primary" />,
-    title: "Solar Panel Cleaning",
-    description: "Maximize your system's efficiency with our professional panel cleaning service. Dirty panels can significantly reduce power output. We'll get them sparkling clean."
-  },
-  {
-    icon: <ShieldCheck className="h-10 w-10 text-primary" />,
-    title: "System Maintenance & Support",
-    description: "Ensure your solar investment lasts. We offer comprehensive maintenance packages and prompt support to keep your system running at peak performance."
-  },
-  {
-    icon: <Leaf className="h-10 w-10 text-primary" />,
-    title: "Energy Auditing & Consultation",
-    description: "Not sure where to start? Our experts can audit your energy usage and provide a detailed consultation to design the perfect solar solution for your needs."
-  }
-];
 
 export default function ServicesPage() {
   return (
@@ -44,18 +23,25 @@ export default function ServicesPage() {
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-          {services.map((service, index) => (
-            <Card key={index} className="flex flex-col">
-              <CardHeader className="items-center text-center">
-                <div className="p-4 bg-primary/10 rounded-full mb-4">
-                    {service.icon}
-                </div>
-                <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex-grow text-center">
-                <CardDescription>{service.description}</CardDescription>
-              </CardContent>
-            </Card>
+          {SERVICES.map((service) => (
+            <Link key={service.slug} href={`/services/${service.slug}`} className="group flex">
+              <Card className="flex flex-col w-full transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1">
+                <CardHeader className="items-center text-center">
+                  <div className="p-4 bg-primary/10 rounded-full mb-4">
+                      {service.icon}
+                  </div>
+                  <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow text-center">
+                  <CardDescription>{service.description}</CardDescription>
+                </CardContent>
+                <CardFooter className="justify-center">
+                    <Button variant="ghost" className="text-primary">
+                        Learn More <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                </CardFooter>
+              </Card>
+            </Link>
           ))}
         </div>
 
