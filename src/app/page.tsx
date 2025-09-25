@@ -21,7 +21,7 @@ import Autoplay from "embla-carousel-autoplay"
 export default function Home() {
   const carouselItems = [
     {
-      image: "/images/banner/.png",
+      image: "/images/banner/2.png",
       headline: "Powering a Brighter, Greener Future",
       subheadline: "Top-tier solar solutions for your home and business.",
       aiHint: "solar panels roof"
@@ -95,7 +95,7 @@ export default function Home() {
                             </Link>
                           </Button>
                           <Button size="lg" asChild>
-                            <Link href="/contact">
+                            <Link href="/contact" className="bg-primary text-primary-foreground hover:bg-primary/90">
                               Contact Us
                             </Link>
                           </Button>
