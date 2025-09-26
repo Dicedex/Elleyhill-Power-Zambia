@@ -6,6 +6,7 @@ export type Service = {
     icon: React.ReactNode;
     title: string;
     description: string;
+    price?: string;
     details: {
         introduction: string;
         keyAspects: string[];
@@ -48,6 +49,7 @@ export const SERVICES: Service[] = [
     icon: <Sun className="h-10 w-10 text-primary" />,
     title: "Solar Panel Cleaning",
     description: "Maximize your system's efficiency with our professional panel cleaning service to ensure peak power output.",
+    price: "K60 per panel",
     details: {
         introduction: "Dust, dirt, and bird droppings can significantly reduce your solar system's energy output. Our professional cleaning service uses specialized equipment and techniques to safely and effectively clean your panels, ensuring they operate at maximum efficiency and protecting your investment.",
         keyAspects: [

@@ -34,6 +34,9 @@ export default function ServicesPage() {
                 </CardHeader>
                 <CardContent className="flex-grow text-center">
                   <CardDescription>{service.description}</CardDescription>
+                  {service.price && (
+                    <p className="text-primary font-bold text-lg mt-4">{service.price}</p>
+                  )}
                 </CardContent>
                 <CardFooter className="justify-center">
                     <Button variant="ghost" className="text-primary">

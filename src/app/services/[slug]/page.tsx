@@ -35,6 +35,9 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
             <p className="max-w-3xl mx-auto mt-4 text-lg text-muted-foreground">
                 {service.details.introduction}
             </p>
+             {service.price && (
+              <p className="text-primary font-bold text-2xl mt-4">{service.price}</p>
+            )}
         </div>
         
         <div className="grid md:grid-cols-2 gap-12 items-start">
