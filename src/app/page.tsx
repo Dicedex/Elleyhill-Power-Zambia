@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ElleyhillCalculator } from "@/components/elleyhill-calculator";
 import { Mail, MapPin, Phone, ArrowRight, Sun, Battery, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { SiteLayout } from "@/components/layout";
 import {
   Carousel,
@@ -16,6 +16,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import Autoplay from "embla-carousel-autoplay"
+import { SERVICES } from "@/data/services";
 
 
 export default function Home() {
@@ -193,6 +194,50 @@ export default function Home() {
                     </Button>
                 </div>
             </div>
+        </section>
+
+        {/* Our Services Section */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="container">
+            <div className="text-center mb-12">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Services</h2>
+              <p className="max-w-2xl mx-auto mt-4 text-lg text-muted-foreground">
+                From installation to maintenance, we offer a complete range of services to support your solar journey.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+              {SERVICES.slice(0, 4).map((service) => (
+                <Link key={service.slug} href={`/services/${service.slug}`} className="group flex">
+                  <Card className="flex flex-col w-full transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1">
+                    <CardHeader className="items-center text-center">
+                      <div className="p-4 bg-primary/10 rounded-full mb-4">
+                          {service.icon}
+                      </div>
+                      <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow text-center">
+                      <CardDescription>{service.description}</CardDescription>
+                       {service.price && (
+                        <p className="text-primary font-bold text-lg mt-4">{service.price}</p>
+                      )}
+                    </CardContent>
+                    <CardFooter className="justify-center">
+                        <Button variant="ghost" className="text-primary">
+                            Learn More <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                        </Button>
+                    </CardFooter>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+            <div className="text-center mt-12">
+                <Button size="lg" asChild>
+                    <Link href="/services">
+                        View All Services <ArrowRight className="ml-2" />
+                    </Link>
+                </Button>
+            </div>
+          </div>
         </section>
 
         {/* Calculator Section */}
