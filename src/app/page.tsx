@@ -205,7 +205,7 @@ export default function Home() {
                 From installation to maintenance, we offer a complete range of services to support your solar journey.
               </p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {SERVICES.slice(0, 4).map((service) => (
                 <Link key={service.slug} href={`/services/${service.slug}`} className="group flex">
                   <Card className="flex flex-col w-full transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1">
