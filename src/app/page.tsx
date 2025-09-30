@@ -25,33 +25,51 @@ export default function Home() {
       headline: "Powering a Brighter, Greener Future",
       subheadline: "Top-tier solar solutions for your home and business.",
     },
+    {
+      headline: "Reliable Energy, Day and Night",
+      subheadline: "Secure your power supply with our advanced battery storage.",
+    },
   ];
   return (
     <SiteLayout>
         {/* Hero Section */}
-        <section className="relative bg-[#1b1b20]">
-          <div className="h-[70vh] w-full flex items-center justify-center text-center text-white">
-            <div className="container px-4">
-              <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
-                {carouselItems[0].headline}
-              </h1>
-              <p className="max-w-3xl mx-auto mt-4 text-lg md:text-xl">
-                {carouselItems[0].subheadline}
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button size="lg" variant="secondary" asChild>
-                  <Link href="/#about">
-                    About Us
-                  </Link>
-                </Button>
-                <Button size="lg" asChild>
-                  <Link href="/contact" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                    Contact Us
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
+        <section className="relative">
+          <Carousel 
+              plugins={[Autoplay({ delay: 5000, stopOnInteraction: true })]}
+              className="w-full"
+              opts={{ loop: true }}
+          >
+              <CarouselContent>
+                  {carouselItems.map((item, index) => (
+                      <CarouselItem key={index} className="bg-[#1b1b20]">
+                          <div className="h-[70vh] w-full flex items-center justify-center text-center text-white">
+                              <div className="container px-4">
+                                  <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
+                                      {item.headline}
+                                  </h1>
+                                  <p className="max-w-3xl mx-auto mt-4 text-lg md:text-xl">
+                                      {item.subheadline}
+                                  </p>
+                                  <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                                      <Button size="lg" variant="secondary" asChild>
+                                          <Link href="/#about">
+                                              About Us
+                                          </Link>
+                                      </Button>
+                                      <Button size="lg" asChild>
+                                          <Link href="/contact" className="bg-primary text-primary-foreground hover:bg-primary/90">
+                                              Contact Us
+                                          </Link>
+                                      </Button>
+                                  </div>
+                              </div>
+                          </div>
+                      </CarouselItem>
+                  ))}
+              </CarouselContent>
+              <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white" />
+              <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white" />
+          </Carousel>
         </section>
 
         {/* About Us Section */}
