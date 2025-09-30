@@ -138,7 +138,7 @@ export function SiteFooter() {
                                 <span className="sr-only">TikTok</span>
                             </a>
                              <a href="https://www.threads.com/@greenrich_zm" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7h-2a5 5 0 0 1-5 5v2Z"/><path d="M12 2a7 7 0 0 1 7 7h-2a5 5 0 0 0-5-5V2Z"/><path d="M22 12a10 10 0 0 0-10-10v2a8 8 0 0 1 8 8h2Z"/><path d="M2 12a10 10 0 0 1 10 10v-2a8 8 0 0 0-8-8H2Z"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22a7 7 0 0 0 7-7h-2a5 5 0 0 1-5 5v2Z"/><path d="M12 2a7 7 0 0 1 7 7h-2a5 5 0 0 0-5-5V2Z"/><path d="M22 12a10 10 0 0 0-10-10v2a8 8 0 0 1 8 8h2Z"/><path d="M2 12a10 10 0 0 1 10 10v-2a8 8 0 0 0-8-8H2Z"/></svg>
                                 <span className="sr-only">Threads</span>
                             </a>
                         </div>
@@ -203,3 +203,5 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         </div>
     );
 }
+
+    
