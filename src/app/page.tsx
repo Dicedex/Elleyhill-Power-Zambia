@@ -24,10 +24,42 @@ export default function Home() {
     {
       headline: "Powering a Brighter, Greener Future",
       subheadline: "Top-tier solar solutions for your home and business.",
+      buttons: [
+        { text: "About Us", href: "/#about", variant: "secondary" },
+        { text: "Contact Us", href: "/contact" },
+      ]
     },
     {
-      headline: "Reliable Energy, Day and Night",
-      subheadline: "Secure your power supply with our advanced battery storage.",
+      headline: "High-Efficiency Solar Panels",
+      subheadline: "Maximize your energy generation with our powerful and durable solar panels.",
+      buttons: [
+        { text: "View Panels", href: "/products?category=Panels", variant: "secondary" },
+        { text: "Get a Quote", href: "/contact" },
+      ]
+    },
+    {
+      headline: "Store Power with Greenrich Batteries",
+      subheadline: "Energy independence, day and night, with advanced lithium storage solutions.",
+       buttons: [
+        { text: "Explore Batteries", href: "/products?category=Batteries", variant: "secondary" },
+        { text: "Get a Quote", href: "/contact" },
+      ]
+    },
+    {
+      headline: "High-Performance Greenrich Inverters",
+      subheadline: "The heart of your solar system, delivering reliable and efficient power conversion.",
+       buttons: [
+        { text: "View Inverters", href: "/products?category=Inverters", variant: "secondary" },
+        { text: "Get a Quote", href: "/contact" },
+      ]
+    },
+    {
+      headline: "Boost Output with Panel Cleaning",
+      subheadline: "Increase your system's efficiency by up to 30% with our professional cleaning service.",
+       buttons: [
+        { text: "Learn More", href: "/services/solar-panel-cleaning", variant: "secondary" },
+        { text: "Book Now", href: "/contact" },
+      ]
     },
   ];
   return (
@@ -51,16 +83,13 @@ export default function Home() {
                                       {item.subheadline}
                                   </p>
                                   <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-                                      <Button size="lg" variant="secondary" asChild>
-                                          <Link href="/#about">
-                                              About Us
-                                          </Link>
-                                      </Button>
-                                      <Button size="lg" asChild>
-                                          <Link href="/contact" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                                              Contact Us
-                                          </Link>
-                                      </Button>
+                                      {item.buttons.map((button) => (
+                                          <Button key={button.href} size="lg" variant={button.variant === 'secondary' ? 'secondary' : 'default'} asChild>
+                                              <Link href={button.href}>
+                                                  {button.text}
+                                              </Link>
+                                          </Button>
+                                      ))}
                                   </div>
                               </div>
                           </div>
