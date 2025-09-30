@@ -22,94 +22,36 @@ import { SERVICES } from "@/data/services";
 export default function Home() {
   const carouselItems = [
     {
-      image: "/images/banner/7.png",
       headline: "Powering a Brighter, Greener Future",
       subheadline: "Top-tier solar solutions for your home and business.",
-      aiHint: "solar panels roof"
-    },
-    {
-      image: "/images/banner/1.png",
-      headline: "High-Efficiency 545W Haitai Solar Panels",
-      subheadline: "Maximize your energy generation with top-of-the-line Haitai solar panels.",
-      aiHint: "solar panels"
-    },
-    {
-      image: "/images/banner/6.png",
-      headline: "Reliable Power with Greenrich Batteries",
-      subheadline: "Store excess power with advanced and dependable Greenrich battery systems.",
-      aiHint: "solar battery"
-    },
-    {
-      image: "/images/banner/5.png",
-      headline: "Efficient Power with Greenrich Inverters",
-      subheadline: "Convert solar energy into usable power with our high-performance Greenrich inverters.",
-      aiHint: "power inverter"
-    },
-    {
-      image: "/images/banner/3.png",
-      headline: "Maximize Your Investment",
-      subheadline: "Keep your panels performing at their best with our professional cleaning service.",
-      aiHint: "solar panel cleaning"
-    },
-    {
-      image: "/images/banner/4.png",
-      headline: "Power On-The-Go with Kapa Energie",
-      subheadline: "Reliable portable power stations for any adventure or emergency.",
-      aiHint: "portable power station"
     },
   ];
   return (
     <SiteLayout>
         {/* Hero Section */}
-        <section className="relative">
-          <Carousel
-            opts={{ loop: true }}
-            plugins={[
-              Autoplay({
-                delay: 5000,
-              }),
-            ]}
-          >
-            <CarouselContent>
-              {carouselItems.map((item, index) => (
-                <CarouselItem key={index}>
-                  <div className="relative h-[70vh] w-full">
-                    <Image
-                      src={item.image}
-                      alt={item.headline}
-                      fill
-                      className="object-cover brightness-60"
-                      data-ai-hint={item.aiHint}
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center text-center text-white">
-                      <div className="container px-4">
-                        <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
-                          {item.headline}
-                        </h1>
-                        <p className="max-w-3xl mx-auto mt-4 text-lg md:text-xl">
-                          {item.subheadline}
-                        </p>
-                        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-                          <Button size="lg" variant="secondary" asChild>
-                            <Link href="/#about">
-                              About Us
-                            </Link>
-                          </Button>
-                          <Button size="lg" asChild>
-                            <Link href="/contact" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                              Contact Us
-                            </Link>
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
-            <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
-          </Carousel>
+        <section className="relative bg-[#1b1b20]">
+          <div className="h-[70vh] w-full flex items-center justify-center text-center text-white">
+            <div className="container px-4">
+              <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
+                {carouselItems[0].headline}
+              </h1>
+              <p className="max-w-3xl mx-auto mt-4 text-lg md:text-xl">
+                {carouselItems[0].subheadline}
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Button size="lg" variant="secondary" asChild>
+                  <Link href="/#about">
+                    About Us
+                  </Link>
+                </Button>
+                <Button size="lg" asChild>
+                  <Link href="/contact" className="bg-primary text-primary-foreground hover:bg-primary/90">
+                    Contact Us
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* About Us Section */}
