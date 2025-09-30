@@ -59,9 +59,6 @@ export function SiteHeader() {
             <Link href="/#about" className="text-muted-foreground transition-colors hover:text-foreground">
               About
             </Link>
-             <Link href="/contact" className="text-muted-foreground transition-colors hover:text-foreground">
-              Contact
-            </Link>
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild className="hidden md:inline-flex">
