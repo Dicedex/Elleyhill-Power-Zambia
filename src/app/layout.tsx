@@ -1,3 +1,4 @@
+
 import type {Metadata} from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google'
 import './globals.css';
@@ -17,8 +18,8 @@ const spaceGrotesk = Space_Grotesk({
 
 // Metadata for the page
 export const metadata: Metadata = {
-  title: 'Elleyhill Power Zambia',
-  description: 'Your solar power needs with Elleyhill',
+  title: 'Elleyhill Power | Solar Products & Installation in Zambia',
+  description: 'Elleyhill Power Zambia is your trusted source for high-quality solar products, including solar panels, Greenrich inverters, and lithium batteries. We offer expert solar installation, cleaning, and maintenance services across Zambia.',
   icons: {
     icon: '/favicon.png',
   },
