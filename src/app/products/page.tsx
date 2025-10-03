@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { PRODUCTS } from "@/data/products";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
@@ -85,39 +85,6 @@ function ProductsContent() {
   );
 }
 
-function ProductsLoading() {
-  return (
-    <>
-      <div className="flex justify-center gap-2 mb-12 flex-wrap">
-        {productCategories.map((category) => (
-          <Skeleton key={category} className="h-10 w-24 rounded-md" />
-        ))}
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {[...Array(6)].map((_, i) => (
-          <Card key={i} className="flex flex-col w-full overflow-hidden">
-            <Skeleton className="h-56 w-full" />
-            <CardHeader>
-              <Skeleton className="h-6 w-3/4" />
-            </CardHeader>
-            <CardContent>
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-5/6 mt-2" />
-            </CardContent>
-            <CardFooter className="flex items-center justify-between bg-muted/50 p-4 mt-auto">
-              <div>
-                <Skeleton className="h-4 w-12 mb-2" />
-                <Skeleton className="h-8 w-24" />
-              </div>
-              <Skeleton className="h-10 w-32" />
-            </CardFooter>
-          </Card>
-        ))}
-      </div>
-    </>
-  )
-}
-
 export default function ProductsPage() {
   return (
     <SiteLayout>
@@ -132,9 +99,7 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <Suspense fallback={<ProductsLoading />}>
-            <ProductsContent />
-          </Suspense>
+          <ProductsContent />
 
         </div>
       </div>
