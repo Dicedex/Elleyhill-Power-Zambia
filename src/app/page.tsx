@@ -4,7 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ElleyhillCalculator } from "@/components/elleyhill-calculator";
-import { Mail, MapPin, Phone, ArrowRight, Sun, Battery, Zap } from "lucide-react";
+import { Mail, MapPin, Phone, ArrowRight, Sun, Battery, Zap, Wallet, CalendarClock, Percent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { SiteLayout } from "@/components/layout";
@@ -247,6 +247,68 @@ export default function Home() {
             <ElleyhillCalculator />
           </div>
         </section>
+
+        {/* Payment Options Section */}
+        <section className="py-16 md:py-24 bg-secondary">
+            <div className="container">
+                <div className="text-center mb-12">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold">Flexible Payment Options</h2>
+                    <p className="max-w-2xl mx-auto mt-4 text-lg text-secondary-foreground">
+                        We offer a variety of payment plans to make your transition to solar power as smooth as possible.
+                    </p>
+                </div>
+                <div className="grid md:grid-cols-3 gap-8">
+                    <Card>
+                        <CardHeader className="items-center text-center">
+                            <div className="p-4 bg-primary/10 rounded-full mb-4">
+                                <Wallet className="h-10 w-10 text-primary" />
+                            </div>
+                            <CardTitle>Upfront Payment</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <CardDescription className="text-center">
+                                Pay for your entire solar system upfront and enjoy the benefits of clean energy from day one with no monthly installments.
+                            </CardDescription>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader className="items-center text-center">
+                            <div className="p-4 bg-primary/10 rounded-full mb-4">
+                                <CalendarClock className="h-10 w-10 text-primary" />
+                            </div>
+                            <CardTitle>Lay-By Plan</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <CardDescription className="text-center">
+                                Secure your solar equipment by paying it off over a period of time. Once the full amount is paid, we'll install your system.
+                            </CardDescription>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader className="items-center text-center">
+                            <div className="p-4 bg-primary/10 rounded-full mb-4">
+                                <Percent className="h-10 w-10 text-primary" />
+                            </div>
+                            <CardTitle>70/30 Payment Plan</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <CardDescription className="text-center">
+                                Get started with a 70% down payment. The remaining 30% is payable over the next two months, making your investment more manageable.
+                            </CardDescription>
+                        </CardContent>
+                    </Card>
+                </div>
+                 <div className="text-center mt-12">
+                    <Button size="lg" asChild>
+                        <Link href="/contact">
+                            Discuss Your Options <ArrowRight className="ml-2" />
+                        </Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
     </SiteLayout>
   );
 }
+
+    
