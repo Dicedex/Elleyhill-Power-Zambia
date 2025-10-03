@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { PRODUCTS } from "@/data/products";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
@@ -85,6 +85,28 @@ function ProductsContent() {
   );
 }
 
+function ProductsSkeleton() {
+    return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[...Array(6)].map((_, i) => (
+                <Card key={i} className="flex flex-col w-full overflow-hidden">
+                    <Skeleton className="h-56 w-full" />
+                    <CardHeader>
+                        <Skeleton className="h-6 w-3/4" />
+                    </CardHeader>
+                    <CardContent>
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-1/2 mt-2" />
+                    </CardContent>
+                    <CardFooter className="bg-muted/50 p-4 mt-auto">
+                        <Skeleton className="h-8 w-1/3" />
+                    </CardFooter>
+                </Card>
+            ))}
+        </div>
+    );
+}
+
 export default function ProductsPage() {
   return (
     <SiteLayout>
@@ -99,7 +121,9 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <ProductsContent />
+          <Suspense fallback={<ProductsSkeleton />}>
+            <ProductsContent />
+          </Suspense>
 
         </div>
       </div>
