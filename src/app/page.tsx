@@ -229,25 +229,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Calculator Section */}
-        <section id="calculator" className="py-16 md:py-24 bg-background">
-          <div className="container mx-auto">
-            {/* Section for the main heading and description */}
-            <div className="text-center mb-12">
-              {/* Main heading for the page */}
-              <h2 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter">
-                Your Solar Power Journey Starts Here
-              </h2>
-              {/* Description paragraph */}
-              <p className="max-w-3xl mx-auto mt-4 text-lg text-muted-foreground">
-                Easily estimate your solar energy requirements. Add your appliances, specify your needs, and get an instant, detailed report on the ideal inverter and battery setup for you.
-              </p>
-            </div>
-            {/* Elleyhill Calculator component */}
-            <ElleyhillCalculator />
-          </div>
-        </section>
-
         {/* Payment Options Section */}
         <section className="py-16 md:py-24 bg-secondary">
             <div className="container">
@@ -306,6 +287,25 @@ export default function Home() {
                     </Button>
                 </div>
             </div>
+        </section>
+
+        {/* Calculator Section */}
+        <section id="calculator" className="py-16 md:py-24 bg-background">
+          <div className="container mx-auto">
+            {/* Section for the main heading and description */}
+            <div className="text-center mb-12">
+              {/* Main heading for the page */}
+              <h2 className="font-headline text-4xl md:text-5xl font-bold tracking-tighter">
+                Your Solar Power Journey Starts Here
+              </h2>
+              {/* Description paragraph */}
+              <p className="max-w-3xl mx-auto mt-4 text-lg text-muted-foreground">
+                Easily estimate your solar energy requirements. Add your appliances, specify your needs, and get an instant, detailed report on the ideal inverter and battery setup for you.
+              </p>
+            </div>
+            {/* Elleyhill Calculator component */}
+            <ElleyhillCalculator />
+          </div>
         </section>
     </SiteLayout>
   );
